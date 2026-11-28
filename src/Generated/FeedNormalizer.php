@@ -28,7 +28,8 @@ final class FeedNormalizer
      */
     public static function normalize(array $feed, string $platform, string $selfId): ?array
     {
-        // Vertrag v1: pro Plattform ein schmaler Feed ohne Bilder, Downloads oder Repository-Adressen.
+        // Vertrag v1: pro Plattform ein schmaler, ausschließlich redaktioneller Feed.
+        // Keine fremden Bilder, Downloads oder Repository-Adressen gelangen in die Admin-Oberfläche.
         if (($feed['schema'] ?? null) === 1 && ($feed['platform'] ?? null) === $platform && is_array($feed['items'] ?? null)) {
             return self::recommendations($feed, $platform);
         }

@@ -6,7 +6,7 @@ namespace MichaThemeV5\Plugin;
 
 /**
  * Holt die Plugin-Empfehlungen. Regeln: nur https, feste Adresse, keine Weiterleitungen (macht der http-Callback), 5 s, 512 KB.
- * Cache 15 Minuten passend zum zentralen Empfehlungsvertrag, bei Fehler 5 Minuten Pause und die letzte gute Liste (bis 7 Tage) mit Hinweis, "Aktualisieren" höchstens 1 x pro Minute.
+ * Cache 15 Minuten passend zum ETag-/Cache-Vertrag, bei Fehler 5 Minuten Pause und die letzte gute Liste (bis 7 Tage) mit Hinweis, "Aktualisieren" höchstens 1 x pro Minute.
  * Fehler sind leise: kein Wurf, keine Warnung, nur ein freundlicher Hinweis in der Oberfläche. Im Shop (Frontend) wird nie abgerufen.
  *
  * Callbacks (von der Plattform):

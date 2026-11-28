@@ -1,7 +1,8 @@
-# Version 2.1.2
+# Version 2.3.0
 
-Sicherheits-Patch für die Lizenzprüfung.
+Neuer gemeinsamer MGD-Baukasten.
 
 ## Was ist neu?
 
-- Lizenzprüfung: Plugin-Lizenzen schalten keine Themes mehr frei. Nur eine Theme-Lizenz für Shopware 6 gilt.
+- Baukasten 1.18: Updates, „Weitere Plugins“ und Anmeldung bei theme.michael-gahn.de auf dem neuesten Stand.
+- Deine Einstellungen und die Lizenz bleiben, wie sie sind.

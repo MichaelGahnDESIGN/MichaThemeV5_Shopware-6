@@ -1,4 +1,4 @@
 <?php
 /** AUTOMATISCH ERZEUGT (php bin/build-plugin.php). Nicht von Hand ändern. */
 
-return ['version' => '2.1.2', 'edition' => 'free', 'platform' => 'shopware'];
+return ['version' => '2.3.0', 'edition' => 'free', 'platform' => 'shopware'];
