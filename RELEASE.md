@@ -1,12 +1,14 @@
-# Version 2.4.0
+# Version 2.5.0
 
-Neu: die Karte „Konto“.
+Neu: die Einstellungsseiten im MGD-Design, hell und dunkel.
 
 ## Was ist neu?
 
-- Du kannst deinen Shop jetzt mit deinem Kundenkonto auf theme.michael-gahn.de verbinden (Gemeinsamer MGD-Baukasten 1.20.0).
-- Der Knopf erscheint nur, wenn „Installation melden“ an ist. Ein Wartungsmodus blockiert die Prüfung, das ist so gewollt.
-- Deine Einstellungen und die Lizenz bleiben, wie sie sind.
+- Neues MGD-Design für die Einstellungsseiten: dunkler Kopf in Anthrazit mit leichtem Rot, Umschalter Automatisch · Hell · Dunkel, ein roter Hauptknopf.
+- Ruhiger gestaltet: keine farbigen Streifen links, keine Kästen im Kasten.
+- Die eigene Admin-Schrift „Inter“ ist raus, auf sehr schmalen Handys ragt nichts mehr seitlich raus.
+- Gemeinsamer MGD-Baukasten 1.21.8.
+- Dein Shop (das, was Kunden sehen) ändert sich nicht.
 
 ## So aktualisierst du
 
