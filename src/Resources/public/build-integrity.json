@@ -2,7 +2,7 @@
   "sources": {
     "scripts/build-assets.py": "f2a6f111aed7f6bd60da881e80bf6877426e93c78cc4fb4b4347829c10928909",
     "src/Resources/app/administration/src/main.js": "bd590bd6afd147d3db557e2e97603781bf1a46ca69c674f859c9d373f8f9c3a3",
-    "src/Resources/app/administration/src/module/mgd-notification-center/index.js": "f0c0e52e6bf038e06b78d1ec9c883a8eb77ca30f3fd7d1a6a1f73b342248c5de",
+    "src/Resources/app/administration/src/module/mgd-notification-center/index.js": "dfa5c13437186bddc6cf2173882c65950d1822d45c39a782c70d717a9d306674",
     "src/Resources/app/administration/src/module/mgd-notification-center/page/mgd-notification-center/index.js": "e2b17d02289edbd003c6e1400005c60047e102ea306a816ffebcd598200a3f31",
     "src/Resources/app/administration/src/module/mgd-notification-center/page/mgd-notification-center/mgd-notification-center.html.twig": "cfd86e4af6123d54afa1f44022e9e7617a2df138d902339be9a37c6d29ffd5fa",
     "src/Resources/app/administration/src/module/michatheme-v5/acl.js": "185168ac13b979e406f5ce2a3693eee03a4c0f47bd91fe5d3c6b11782c33e668",
