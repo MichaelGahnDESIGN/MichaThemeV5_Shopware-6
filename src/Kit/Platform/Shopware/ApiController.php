@@ -76,6 +76,19 @@ final class ApiController
         return self::json($this->kit->handler()->license(self::context($request), $b['action'] ?? null, $b['token'] ?? null));
     }
 
+    // Konto verbinden (Kit 1.20)
+    #[Route(path: self::PREFIX . '/account', name: 'api.action.mgd_kit.michatheme_v5_shopware.account', defaults: ['_acl' => ['system_config:read']], methods: ['GET'])]
+    public function account(Request $request): JsonResponse
+    {
+        return self::json($this->kit->handler()->account(self::context($request), $request->query->get('fresh') === '1'));
+    }
+
+    #[Route(path: self::PREFIX . '/account', name: 'api.action.mgd_kit.michatheme_v5_shopware.account_action', defaults: ['_acl' => ['system_config:update', 'system.plugin_maintain']], methods: ['POST'])]
+    public function accountAction(Request $request): JsonResponse
+    {
+        return self::json($this->kit->handler()->accountAction(self::context($request), self::body($request)['do'] ?? null));
+    }
+
     // Shopware legt den Context als Request-Attribut ab (PlatformRequest::ATTRIBUTE_CONTEXT_OBJECT)
     private static function context(Request $request): object
     {

@@ -35,5 +35,9 @@
         <service id="MichaThemeV5\Kit\Platform\Shopware\ApiController" public="true">
             <argument type="service" id="MichaThemeV5\Kit\Platform\Shopware\ShopwareKit"/>
         </service>
+        <!-- Domain-Rückruf Konto verbinden -->
+        <service id="MichaThemeV5\Kit\Platform\Shopware\VerifyController" public="true">
+            <argument type="service" id="MichaThemeV5\Kit\Platform\Shopware\ShopwareKit"/>
+        </service>
     </services>
 </container>

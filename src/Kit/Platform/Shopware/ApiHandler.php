@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MichaThemeV5\Kit\Platform\Shopware;
 
 use MichaThemeV5\Kit\Install\{InstallClient, Settings};
+use MichaThemeV5\Kit\Account\{Account, AccountTexts};
 use MichaThemeV5\Kit\Catalog\{CatalogItems, MediaCache, Recommendations};
 use MichaThemeV5\Kit\License\LicenseClient;
 
@@ -30,6 +31,7 @@ final class ApiHandler
         private readonly LicenseClient $license,
         private readonly string $installSwitchKey = '',
         private readonly ?MediaCache $media = null,
+        private readonly ?Account $account = null,
     ) {
     }
 
@@ -174,6 +176,53 @@ final class ApiHandler
 
             return [200, ['message' => $msg, 'license' => $this->licenseData()]];
         });
+    }
+
+    /** Konto-Karte: Stand (eigener Abruf, damit status() nicht auf die Plattform wartet) @return array{0:int,1:array<string,mixed>} */
+    public function account(object $context, bool $fresh = false): array
+    {
+        if (!Acl::allowed($context, Acl::READ)) {
+            return self::denied();
+        }
+        if ($this->account === null) {
+            return [200, ['account' => ['state' => 'none', 'name' => null]] + self::accountTexts()];
+        }
+
+        return self::guard(fn (): array => [200, ['account' => $this->account->status($fresh)] + self::accountTexts()]);
+    }
+
+    /** connect > url für den Knopf "Im Konto bestätigen", disconnect > neuer Stand @return array{0:int,1:array<string,mixed>} */
+    public function accountAction(object $context, mixed $do): array
+    {
+        // Verbinden/Trennen nur mit Plugin-Recht, nicht jeder mit Einstellungs-Recht (Befund Review)
+        if (!Acl::allowed($context, array_merge(Acl::WRITE, Acl::PLUGIN))) {
+            return self::denied();
+        }
+        if ($this->account === null || !in_array($do, ['connect', 'disconnect'], true)) {
+            return [400, ['message' => self::ERROR]];
+        }
+
+        return self::guard(function () use ($do): array {
+            if ($do === 'disconnect') {
+                $ok = $this->account->disconnect();
+
+                return [200, ['ok' => $ok, 'message' => $ok ? AccountTexts::DISCONNECTED : AccountTexts::FAIL, 'account' => $ok ? ['state' => 'open', 'name' => null] : $this->account->status()]];
+            }
+            $r = $this->account->connect();
+
+            return isset($r['url']) ? [200, ['ok' => true, 'url' => $r['url'], 'message' => AccountTexts::READY]] : [200, ['ok' => false, 'message' => (string) $r['error']]];
+        });
+    }
+
+    // Texte für die Karte kommen vom Server (eine Quelle für alle Systeme)
+    private static function accountTexts(): array
+    {
+        return ['texts' => [
+            'title' => AccountTexts::TITLE, 'connected' => AccountTexts::CONNECTED, 'openText' => AccountTexts::OPEN_TEXT,
+            'connect' => AccountTexts::CONNECT, 'register' => AccountTexts::REGISTER, 'open' => AccountTexts::OPEN,
+            'disconnect' => AccountTexts::DISCONNECT, 'needReport' => AccountTexts::NEED_REPORT, 'offline' => AccountTexts::OFFLINE,
+            'confirm' => AccountTexts::CONFIRM,
+        ], 'links' => ['register' => Account::BASE . '/registrieren', 'open' => Account::BASE . '/app/updates']];
     }
 
     public static function encode(array $data): string

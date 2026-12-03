@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MichaThemeV5\Kit\Platform\Shopware;
 
 use MichaThemeV5\Kit\Install\{CallbackStore, CurlTransport, InstallClient, Transport};
+use MichaThemeV5\Kit\Account\{Account, AccountFiles};
 use MichaThemeV5\Kit\Catalog\{MediaCache, Recommendations};
 use MichaThemeV5\Kit\License\{CurlPost, HttpPost, LicenseClient};
 
@@ -17,7 +18,7 @@ final class ShopwareKit
     public const VERSION_RE = '/^[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}$/D';
 
     // alles was das Kit in der SystemConfig ablegt
-    public const CONFIG_NAMES = ['installState', 'installReport', 'mgdKitUpdates', 'mgdKitRecommendations', 'mgdKitLicense'];
+    public const CONFIG_NAMES = ['installState', 'installReport', 'mgdKitUpdates', 'mgdKitRecommendations', 'mgdKitLicense', 'mgdKitAccount'];
 
     private ?ApiHandler $handler = null;
 
@@ -166,6 +167,41 @@ final class ShopwareKit
         return $done;
     }
 
+    // Konto verbinden (Kit 1.20), Ausweis aus dem Install-Zustand. Cache in der SystemConfig, Prüfwort als Datei
+    public function account(): Account
+    {
+        $shop = $this->shop;
+        $key = $this->stateKey('mgdKitAccount');
+        $files = new AccountFiles('', $this->verifyDir());
+        $isVerify = static fn (string $n): bool => str_starts_with($n, Account::VERIFY_PREFIX);
+
+        return new Account(Account::credentials($this->store('installState')->load(), $this->product),
+            static fn (string $n): mixed => $isVerify($n) ? $files->get($n) : Account::unpack($shop->get($key)),
+            static function (string $n, mixed $v, int $ttl) use ($shop, $key, $files, $isVerify): void {
+                $isVerify($n) ? $files->set($n, $v, $ttl) : $shop->set($key, Account::pack($v, $ttl));
+            },
+            static function (string $n) use ($shop, $key, $files, $isVerify): void {
+                $isVerify($n) ? $files->del($n) : $shop->set($key, null);
+            },
+            $this->post, 'MGDKit/1.0 (shopware6)');
+    }
+
+    /** Antwort für /mgd-kit/verify/{id}, null = 404. Nur lesen */
+    public function verifyAnswer(string $id): ?array
+    {
+        $dir = $this->verifyDir();
+
+        return $dir === '' ? null : Account::verifyAnswer($id, (new AccountFiles('', $dir))->get(...));
+    }
+
+    // <projekt>/var/mgd-kit/verify, shopweit für alle MGD-Plugins
+    private function verifyDir(): string
+    {
+        $cat = $this->shop instanceof CatalogMediaDir ? $this->shop->catalogMediaDir($this->product) : '';
+
+        return $cat !== '' ? dirname($cat, 2) . '/' . AccountFiles::VERIFY_FOLDER : '';
+    }
+
     public function license(): LicenseClient
     {
         $on = $this->licenseEnabled;
@@ -179,7 +215,7 @@ final class ShopwareKit
         $updates = new UpdateService($client, $this->store('mgdKitUpdates'), $this->product, $this->rootDir);
         $updater = new PluginUpdater($this->shop, $updates, $this->download ?? new CurlDownload('MGDKit/1.0 (shopware6)'), $this->technicalName, $this->rootDir);
 
-        return new ApiHandler($this->pluginName, $this->technicalName, $this->shop, $updates, $updater, $this->recommendations(), $client, $this->license(), $this->configKey('installReport'), $this->mediaCache());
+        return new ApiHandler($this->pluginName, $this->technicalName, $this->shop, $updates, $updater, $this->recommendations(), $client, $this->license(), $this->configKey('installReport'), $this->mediaCache(), $this->account());
     }
 
     // Katalog-Bilder im privaten var/-Ordner, raus nur als data:-URI über die Admin-API

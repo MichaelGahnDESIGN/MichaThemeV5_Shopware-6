@@ -128,6 +128,23 @@
         '          <p class="mgd-kit-small">{{ status.install.hint }}</p>',
         '          <p class="mgd-kit-small" role="status">{{ status.install.status }}</p>',
         '        </sw-card>',
+        // Konto verbinden (Kit 1.20), Texte kommen vom Server
+        '        <sw-card v-if="account" :title="accountTexts.title || \'Konto\'">',
+        '          <template v-if="account.state === \'connected\'">',
+        '            <p>{{ accountTexts.connected }} <strong>{{ account.name }}</strong></p>',
+        '            <a class="sw-button" :href="accountLinks.open" target="_blank" rel="noopener noreferrer">{{ accountTexts.open }}</a>',
+        '            <sw-button :disabled="isSaving" @click="accountDo(\'disconnect\')">{{ accountTexts.disconnect }}</sw-button>',
+        '          </template>',
+        '          <template v-else-if="account.state === \'open\'">',
+        '            <p>{{ accountTexts.openText }}</p>',
+        '            <a v-if="accountUrl" class="sw-button sw-button--primary" :href="accountUrl" target="_blank" rel="noopener noreferrer" @click="accountOpened">{{ accountTexts.confirm }}</a>',
+        '            <sw-button v-else variant="primary" :disabled="isSaving" @click="accountDo(\'connect\')">{{ accountTexts.connect }}</sw-button>',
+        '            <a class="sw-button" :href="accountLinks.register" target="_blank" rel="noopener noreferrer">{{ accountTexts.register }}</a>',
+        '          </template>',
+        '          <p v-else-if="account.state === \'off\'">{{ accountTexts.offline }}</p>',
+        '          <p v-else>{{ accountTexts.needReport }}</p>',
+        '          <p v-if="accountMessage" class="mgd-kit-small" role="status">{{ accountMessage }}</p>',
+        '        </sw-card>',
         '        <sw-card v-if="status.license" title="Lizenz">',
         '          <label :for="licenseId">Lizenzschlüssel</label>',
         '          <input :id="licenseId" v-model="licenseToken" type="password" autocomplete="off" spellcheck="false">',
@@ -197,7 +214,8 @@
                 status: {}, recommendations: [], recStale: false, recCentral: true, recChecked: '',
                 media: {}, search: '', price: 'all', category: 'all', pickedTags: [], dialogItem: null, trigger: null,
                 message: '', messageKey: '', messageOk: false, fallback: null,
-                licenseToken: '', licenseMessage: ''
+                licenseToken: '', licenseMessage: '',
+                account: null, accountTexts: {}, accountLinks: {}, accountUrl: '', accountMessage: ''
             };
         },
         computed: {
@@ -386,6 +404,7 @@
                 return vm.http().get(API + '/status', vm.opts()).then(function (r) {
                     vm.status = r && r.data ? r.data : {};
                     vm.loadError = false;
+                    vm.loadAccount();
 
                     return vm.http().get(API + '/recommendations', vm.opts()).then(function (r2) {
                         vm.setRecommendations(r2 && r2.data ? r2.data : {});
@@ -466,6 +485,53 @@
                     vm.status.install = Object.assign({}, vm.status.install, { status: 'Das Speichern hat nicht geklappt.' });
                 }).then(function () {
                     vm.isSaving = false;
+                });
+            },
+            // Konto-Karte separat laden, Plattform langsam = Seite trotzdem da
+            loadAccount: function (fresh) {
+                var vm = this;
+
+                return vm.http().get(API + '/account' + (fresh === true ? '?fresh=1' : ''), vm.opts()).then(function (r) {
+                    var d = r && r.data ? r.data : {};
+                    vm.accountTexts = d.texts || {};
+                    vm.accountLinks = d.links || {};
+                    vm.account = d.account || null;
+                }).catch(function () {
+                    vm.account = null;
+                });
+            },
+            accountDo: function (what) {
+                var vm = this;
+                if (vm.isSaving) {
+                    return null;
+                }
+                vm.isSaving = true;
+                vm.accountMessage = '';
+
+                return vm.http().post(API + '/account', { do: what }, vm.opts()).then(function (r) {
+                    var d = r && r.data ? r.data : {};
+                    vm.accountMessage = d.message || '';
+                    // nur https://theme.michael-gahn.de/... als Link zulassen
+                    vm.accountUrl = typeof d.url === 'string' && d.url.indexOf('https://theme.michael-gahn.de/') === 0 ? d.url : '';
+                    if (d.account) {
+                        vm.account = d.account;
+                    }
+                }).catch(function () {
+                    vm.accountMessage = 'Das hat nicht geklappt.';
+                }).then(function () {
+                    vm.isSaving = false;
+                });
+            },
+            // Code gilt nur 1x > Knopf weg, Stand nach Rückkehr neu laden
+            accountOpened: function () {
+                var vm = this;
+                setTimeout(function () {
+                    vm.accountUrl = '';
+                    vm.accountMessage = '';
+                }, 500);
+                window.addEventListener('focus', function once() {
+                    window.removeEventListener('focus', once);
+                    vm.loadAccount(true);
                 });
             },
             saveLicense: function (action) {
