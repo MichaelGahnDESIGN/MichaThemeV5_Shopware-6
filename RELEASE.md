@@ -1,13 +1,13 @@
-# Version 2.5.0
+# Version 2.5.1
 
-Neu: die Einstellungsseiten im MGD-Design, hell und dunkel.
+Neu: der MGD-Kopf mit Logo auf den Einstellungsseiten.
 
 ## Was ist neu?
 
-- Neues MGD-Design für die Einstellungsseiten: dunkler Kopf in Anthrazit mit leichtem Rot, Umschalter Automatisch · Hell · Dunkel, ein roter Hauptknopf.
-- Ruhiger gestaltet: keine farbigen Streifen links, keine Kästen im Kasten.
-- Die eigene Admin-Schrift „Inter“ ist raus, auf sehr schmalen Handys ragt nichts mehr seitlich raus.
-- Gemeinsamer MGD-Baukasten 1.21.9.
+- Die Einstellungsseiten im Admin haben jetzt das MGD-Logo im Kopf, wie alle MGD-Plugins.
+- Die Symbolfarben im Admin sind nur noch Rot oder Grau.
+- Im Modus „Einfach“ erklärt eine leere Gruppe jetzt, dass dort nur Einstellungen für Experten liegen.
+- Gemeinsamer MGD-Baukasten 1.22.1.
 - Dein Shop (das, was Kunden sehen) ändert sich nicht.
 
 ## So aktualisierst du

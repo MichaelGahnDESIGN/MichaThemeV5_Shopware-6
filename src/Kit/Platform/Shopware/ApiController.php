@@ -21,7 +21,8 @@ final class ApiController
     #[Route(path: self::PREFIX . '/status', name: 'api.action.mgd_kit.michatheme_v5_shopware.status', defaults: ['_acl' => ['system_config:read']], methods: ['GET'])]
     public function status(Request $request): JsonResponse
     {
-        return self::json($this->kit->handler()->status(self::context($request), gmdate('Y-m-d')));
+        // fresh=1 = Knopf Jetzt prüfen im Kopf
+        return self::json($this->kit->handler()->status(self::context($request), gmdate('Y-m-d'), $request->query->get('fresh') === '1'));
     }
 
     #[Route(path: self::PREFIX . '/recommendations', name: 'api.action.mgd_kit.michatheme_v5_shopware.recommendations', defaults: ['_acl' => ['system_config:read']], methods: ['GET'])]
@@ -74,6 +75,19 @@ final class ApiController
         $b = self::body($request);
 
         return self::json($this->kit->handler()->license(self::context($request), $b['action'] ?? null, $b['token'] ?? null));
+    }
+
+    // Schlüssel auf Anfrage (Kit 1.22), POST damit nichts im Verlauf/Cache landet, Schreibrecht wie die Lizenz
+    #[Route(path: self::PREFIX . '/free-key', name: 'api.action.mgd_kit.michatheme_v5_shopware.free_key', defaults: ['_acl' => ['system_config:update']], methods: ['POST'])]
+    public function freeKey(Request $request): JsonResponse
+    {
+        return self::json($this->kit->handler()->freeKey(self::context($request)));
+    }
+
+    #[Route(path: self::PREFIX . '/license-key', name: 'api.action.mgd_kit.michatheme_v5_shopware.license_key', defaults: ['_acl' => ['system_config:update']], methods: ['POST'])]
+    public function licenseKey(Request $request): JsonResponse
+    {
+        return self::json($this->kit->handler()->licenseKey(self::context($request)));
     }
 
     // Konto verbinden (Kit 1.20)

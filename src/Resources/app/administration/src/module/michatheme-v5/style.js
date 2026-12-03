@@ -14,7 +14,7 @@
         var el = document.createElement('style');
         el.id = STYLE_ID;
         // MGD Tokens + Bausteine setzt scripts/build-admin.py hier ein
-        el.textContent = '{{MGD_UI_CSS}}' + CSS;
+        el.textContent = '@@MGD_UI_CSS@@' + CSS;
         document.head.appendChild(el);
     };
 })();

@@ -1,5 +1,13 @@
 # Änderungen
 
+## [2.5.1] - 2026-12-03
+
+- Die Einstellungsseiten im Admin haben jetzt das MGD-Logo im Kopf, wie alle MGD-Plugins.
+- Die Symbolfarben im Admin sind nur noch Rot oder Grau.
+- Im Modus „Einfach“ erklärt eine leere Gruppe jetzt, dass dort nur Einstellungen für Experten liegen.
+- Gemeinsamer MGD-Baukasten 1.22.1.
+- Dein Shop (das, was Kunden sehen) ändert sich nicht.
+
 ## [2.5.0] - 2026-12-03
 
 - Neues MGD-Design für die Einstellungsseiten: dunkler Kopf in Anthrazit mit leichtem Rot, Umschalter Automatisch · Hell · Dunkel, ein roter Hauptknopf.

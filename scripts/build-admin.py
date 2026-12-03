@@ -48,7 +48,7 @@ def build():
     code = head + "(function () {\n'use strict';\n" + '\n'.join(parts) + "})();\n"
     # MGD Tokens + Bausteine aus dem Baukasten, eine Quelle
     ui = ''.join((ROOT / 'src/Kit/Ui/assets' / n).read_text(encoding='utf-8') + '\n' for n in ('mgd-tokens.css', 'mgd-ui.css'))
-    return code.replace("'{{MGD_UI_CSS}}'", json.dumps(ui, ensure_ascii=False).replace('</', '<\\/'))
+    return code.replace("'@@MGD_UI_CSS@@'", json.dumps(ui, ensure_ascii=False).replace('</', '<\\/'))
 
 
 ENTRYPOINTS_JSON = json.dumps({

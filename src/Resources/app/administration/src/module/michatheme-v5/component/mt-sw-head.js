@@ -9,6 +9,8 @@
     Shopware.Component.register('mt-sw-head', {
         template: `
 <header class="mgd-ui-head">
+    <!-- Logo-Kachel wie im Baukasten -->
+    <svg class="mgd-tools-mark mgd-ui-mark" width="44" height="44" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#ce1517"/><path d="M7 23V9h3l6 7.5L22 9h3v14h-3v-9l-6 7.4L10 14v9z" fill="#ffffff"/></svg>
     <div class="mgd-ui-head__text"><h1>{{ title }}</h1><p>{{ sub }}</p></div>
     <div class="mgd-ui-head__actions">
         <div class="mgd-ui-mode" role="group" :aria-label="$tc('michatheme-v5.head.mode')">

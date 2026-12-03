@@ -215,7 +215,7 @@ final class ShopwareKit
         $updates = new UpdateService($client, $this->store('mgdKitUpdates'), $this->product, $this->rootDir);
         $updater = new PluginUpdater($this->shop, $updates, $this->download ?? new CurlDownload('MGDKit/1.0 (shopware6)'), $this->technicalName, $this->rootDir);
 
-        return new ApiHandler($this->pluginName, $this->technicalName, $this->shop, $updates, $updater, $this->recommendations(), $client, $this->license(), $this->configKey('installReport'), $this->mediaCache(), $this->account());
+        return new ApiHandler($this->pluginName, $this->technicalName, $this->shop, $updates, $updater, $this->recommendations(), $client, $this->license(), $this->configKey('installReport'), $this->mediaCache(), $this->account(), $this->store('installState'));
     }
 
     // Katalog-Bilder im privaten var/-Ordner, raus nur als data:-URI über die Admin-API

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace MichaThemeV5\Kit\Platform\Shopware;
 
-use MichaThemeV5\Kit\Install\{InstallClient, Settings};
+use MichaThemeV5\Kit\Install\{InstallClient, Settings, Store};
 use MichaThemeV5\Kit\Account\{Account, AccountTexts};
 use MichaThemeV5\Kit\Catalog\{CatalogItems, MediaCache, Recommendations};
-use MichaThemeV5\Kit\License\LicenseClient;
+use MichaThemeV5\Kit\License\{FreeLicense, FreeLicenseTexts, LicenseCardTexts, LicenseClient, LicenseStatus};
 
 // Logik hinter den Admin-API-Routen, ohne Symfony testbar. Antwort immer [HTTP-Status, Daten]
 // Rechte werden hier nochmal geprüft (zusätzlich _acl an der Route)
@@ -32,25 +32,28 @@ final class ApiHandler
         private readonly string $installSwitchKey = '',
         private readonly ?MediaCache $media = null,
         private readonly ?Account $account = null,
+        // Free-Lizenz (Kit 1.22): Zustand vom Install-Client, ohne Store keine Zeile
+        private readonly ?Store $installStore = null,
     ) {
     }
 
     /** @return array{0:int,1:array<string,mixed>} */
-    public function status(object $context, string $today): array
+    public function status(object $context, string $today, bool $fresh = false): array
     {
         if (!Acl::allowed($context, Acl::READ)) {
             return self::denied();
         }
 
-        return self::guard(function () use ($context, $today): array {
+        return self::guard(function () use ($context, $today, $fresh): array {
             $installed = (string) ($this->shop->plugin($this->technicalName, $context)['version'] ?? '');
             $out = [200, [
                 'name' => $this->pluginName,
-                'updates' => $this->updates->status($installed, $today),
+                'updates' => $this->updates->status($installed, $today, $fresh),
                 'canUpdate' => $this->updater->canUpdate($context),
                 'fallbackSteps' => PluginUpdater::STEPS,
                 'install' => $this->installData(),
                 'license' => $this->licenseData(),
+                'free' => $this->freeData(),
             ]];
             // Ersatz falls kein Scheduler läuft: erst NACH der Update-Prüfung (die meldet schon, setzt last_ping) > nie 2 Anfragen
             try {
@@ -154,6 +157,37 @@ final class ApiHandler
         });
     }
 
+    /**
+     * Free-Schlüssel nur auf ausdrückliche Anfrage (Anzeigen/Kopieren), Schreibrecht wie die Lizenz-Route. Nie loggen
+     * @return array{0:int,1:array<string,mixed>}
+     */
+    public function freeKey(object $context): array
+    {
+        if (!Acl::allowed($context, Acl::WRITE)) {
+            return self::denied();
+        }
+
+        return self::guard(function (): array {
+            $key = $this->installStore !== null ? FreeLicense::key($this->installStore->load()) : '';
+
+            return $key !== '' ? [200, ['key' => $key]] : [404, ['message' => FreeLicenseTexts::WAIT]];
+        });
+    }
+
+    /** Pro-Schlüssel kopieren (Status-Karte), gleiche Rechte, nur wenn Lizenz an @return array{0:int,1:array<string,mixed>} */
+    public function licenseKey(object $context): array
+    {
+        if (!Acl::allowed($context, Acl::WRITE)) {
+            return self::denied();
+        }
+
+        return self::guard(function (): array {
+            $key = $this->license->tokenForCopy();
+
+            return $key !== '' ? [200, ['key' => $key]] : [404, ['message' => self::ERROR]];
+        });
+    }
+
     /** @return array{0:int,1:array<string,mixed>} */
     public function license(object $context, mixed $action, mixed $token): array
     {
@@ -248,7 +282,25 @@ final class ApiHandler
             return null;
         }
 
-        return ['status' => $this->license->status(), 'hasToken' => $this->license->hasToken(), 'hint' => $this->license->tokenHint(), 'pro' => $this->license->isPro()];
+        return ['status' => $this->license->status(), 'hasToken' => $this->license->hasToken(), 'hint' => $this->license->tokenHint(), 'pro' => $this->license->isPro(),
+            'card' => LicenseStatus::of($this->license), 'cardTexts' => LicenseCardTexts::forScript()];
+    }
+
+    // Free-Lizenz immer (ohne Opt-in): Zeile verdeckt (nur letzte Zeichen), nie der volle Schlüssel
+    private function freeData(): array
+    {
+        $st = [];
+        try {
+            $st = $this->installStore?->load() ?? [];
+        } catch (\Throwable) {
+        }
+        $row = FreeLicense::describe($st, $this->install?->product() ?? '', $this->pluginName, $this->shop->domain());
+
+        return ['row' => $row, 'noPro' => $this->license->enabled() ? '' : FreeLicenseTexts::NO_PRO, 'texts' => FreeLicenseTexts::forScript() + [
+            'title' => FreeLicenseTexts::TITLE, 'intro' => FreeLicenseTexts::INTRO, 'colId' => FreeLicenseTexts::COL_ID, 'colLast' => FreeLicenseTexts::COL_LAST,
+            'colKey' => FreeLicenseTexts::COL_KEY, 'domain' => FreeLicenseTexts::DOMAIN, 'copy' => FreeLicenseTexts::COPY, 'off' => FreeLicenseTexts::OFF,
+            'wait' => FreeLicenseTexts::WAIT, 'secs' => FreeLicense::SHOW_SECONDS,
+        ]];
     }
 
     private static function result(array $r): array
