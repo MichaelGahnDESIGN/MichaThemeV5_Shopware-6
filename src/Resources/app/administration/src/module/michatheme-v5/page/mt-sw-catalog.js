@@ -14,14 +14,14 @@
     Shopware.Component.register('mt-sw-catalog', {
         template: `
 <sw-page class="mt-sw-page">
-    <template #smart-bar-header><h2>{{ $tc('michatheme-v5.menuTitle') }} · {{ $tc('michatheme-v5.catalog.title') }}</h2></template>
+    <template #smart-bar-header><h2>{{ $tc('michatheme-v5.menuTitle') }} {{ $tc('michatheme-v5.catalog.title') }}</h2></template>
     <template #smart-bar-actions>
         <sw-button :disabled="loading" @click="load(true)">{{ $tc('michatheme-v5.catalog.refresh') }}</sw-button>
     </template>
     <template #content>
         <sw-card-view>
             <div class="mt-sw-root mgd-ui">
-                <mt-sw-head :title="$tc('michatheme-v5.menuTitle') + ' · ' + $tc('michatheme-v5.catalog.title')" :sub="$tc('michatheme-v5.head.catalog')"></mt-sw-head>
+                <mt-sw-head :title="$tc('michatheme-v5.menuTitle') + ' ' + $tc('michatheme-v5.catalog.title')" :sub="$tc('michatheme-v5.head.catalog')"></mt-sw-head>
                 <mt-sw-nav></mt-sw-nav>
                 <mt-sw-card :title="$tc('michatheme-v5.catalog.title')">
                     <p>{{ $tc('michatheme-v5.catalog.intro') }}</p>
@@ -30,7 +30,7 @@
                     <template v-if="!loading">
                         <p v-if="items.length === 0 && !notice" class="mt-sw-note mt-sw-note--info">{{ $tc('michatheme-v5.catalog.empty') }}</p>
                         <div v-if="items.length" class="mt-sw-cat">
-                            <article v-for="item in items" :key="item.id" class="mt-sw-cat__item" :style="accentStyle(item)">
+                            <article v-for="item in items" :key="item.id" class="mt-sw-cat__item">
                                 <img v-if="isImage(item.image_url)" class="mt-sw-cat__image" :src="item.image_url" :alt="item.image_alt || ''" loading="lazy" referrerpolicy="no-referrer">
                                 <div class="mt-sw-cat__head">
                                     <img v-if="isImage(item.icon_url)" class="mt-sw-cat__icon" :src="item.icon_url" alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer">
@@ -106,10 +106,6 @@
             },
             isImage: function (u) {
                 return typeof u === 'string' && u.indexOf(IMAGE_PREFIX) === 0;
-            },
-            // Farbe nur als Rand und nur wenn genau #rrggbb
-            accentStyle: function (item) {
-                return typeof item.accent === 'string' && /^#[0-9a-f]{6}$/.test(item.accent) ? { '--mt-sw-accent': item.accent } : null;
             }
         }
     });

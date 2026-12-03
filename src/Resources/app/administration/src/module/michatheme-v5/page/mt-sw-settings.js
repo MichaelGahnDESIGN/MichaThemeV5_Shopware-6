@@ -13,7 +13,7 @@
     Shopware.Component.register('mt-sw-settings', {
         template: `
 <sw-page class="mt-sw-page">
-    <template #smart-bar-header><h2>{{ $tc('michatheme-v5.menuTitle') }} · {{ $tc('michatheme-v5.settings.title') }}</h2></template>
+    <template #smart-bar-header><h2>{{ $tc('michatheme-v5.menuTitle') }} {{ $tc('michatheme-v5.settings.title') }}</h2></template>
     <template #smart-bar-actions>
         <span v-if="dirtyCount" class="mt-sw-muted" role="status">{{ $tc('michatheme-v5.settings.unsaved', dirtyCount, { count: dirtyCount }) }}</span>
         <sw-button variant="primary" :disabled="!dirtyCount || saving || !canEdit" :is-loading="saving" @click="save">{{ $tc('michatheme-v5.settings.save') }}</sw-button>
@@ -21,7 +21,7 @@
     <template #content>
         <sw-card-view>
             <div class="mt-sw-root mgd-ui">
-                <mt-sw-head :title="$tc('michatheme-v5.menuTitle') + ' · ' + $tc('michatheme-v5.settings.title')" :sub="$tc('michatheme-v5.head.settings')"></mt-sw-head>
+                <mt-sw-head :title="$tc('michatheme-v5.menuTitle') + ' ' + $tc('michatheme-v5.settings.title')" :sub="$tc('michatheme-v5.head.settings')"></mt-sw-head>
                 <mt-sw-nav></mt-sw-nav>
                 <p v-if="loading" role="status">{{ $tc('michatheme-v5.common.loading') }}</p>
                 <p v-else-if="!available" class="mt-sw-note mt-sw-note--bad" role="alert">{{ error ? $tc('michatheme-v5.common.loadFailed') : $tc('michatheme-v5.common.noTheme') }}</p>
@@ -88,7 +88,7 @@
                             <h3>{{ $tc('michatheme-v5.colors.warnings') }}</h3>
                             <p class="mt-sw-help">{{ $tc('michatheme-v5.colors.warningsHint') }}</p>
                             <ul class="mt-sw-warn" aria-live="polite">
-                                <li v-for="w in warnings" :key="w.key" :class="w.ok ? 'mt-sw-good' : 'mt-sw-bad'">{{ w.ok ? '✔ ' : '✖ ' }}{{ w.text }}</li>
+                                <li v-for="w in warnings" :key="w.key" :class="w.ok ? 'mt-sw-good' : 'mt-sw-bad'">{{ w.text }}</li>
                                 <li v-if="!warnings.length" class="mt-sw-muted">{{ $tc('michatheme-v5.colors.warnNone') }}</li>
                             </ul>
                             <div class="mt-sw-previews" aria-hidden="true">

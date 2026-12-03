@@ -11,11 +11,11 @@
     Shopware.Component.register('mt-sw-info', {
         template: `
 <sw-page class="mt-sw-page">
-    <template #smart-bar-header><h2>{{ $tc('michatheme-v5.menuTitle') }} · {{ $tc('michatheme-v5.info.title') }}</h2></template>
+    <template #smart-bar-header><h2>{{ $tc('michatheme-v5.menuTitle') }} {{ $tc('michatheme-v5.info.title') }}</h2></template>
     <template #content>
         <sw-card-view>
             <div class="mt-sw-root mgd-ui">
-                <mt-sw-head :title="$tc('michatheme-v5.menuTitle') + ' · ' + $tc('michatheme-v5.info.title')" :sub="$tc('michatheme-v5.head.info')"></mt-sw-head>
+                <mt-sw-head :title="$tc('michatheme-v5.menuTitle') + ' ' + $tc('michatheme-v5.info.title')" :sub="$tc('michatheme-v5.head.info')"></mt-sw-head>
                 <mt-sw-nav></mt-sw-nav>
                 <p v-if="loading" role="status">{{ $tc('michatheme-v5.common.loading') }}</p>
                 <p v-else-if="failed" class="mt-sw-note mt-sw-note--bad" role="alert">{{ $tc('michatheme-v5.common.loadFailed') }}</p>
