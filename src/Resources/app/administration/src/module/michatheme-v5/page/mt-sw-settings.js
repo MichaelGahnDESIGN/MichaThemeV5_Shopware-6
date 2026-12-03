@@ -20,7 +20,8 @@
     </template>
     <template #content>
         <sw-card-view>
-            <div class="mt-sw-root">
+            <div class="mt-sw-root mgd-ui">
+                <mt-sw-head :title="$tc('michatheme-v5.menuTitle') + ' · ' + $tc('michatheme-v5.settings.title')" :sub="$tc('michatheme-v5.head.settings')"></mt-sw-head>
                 <mt-sw-nav></mt-sw-nav>
                 <p v-if="loading" role="status">{{ $tc('michatheme-v5.common.loading') }}</p>
                 <p v-else-if="!available" class="mt-sw-note mt-sw-note--bad" role="alert">{{ error ? $tc('michatheme-v5.common.loadFailed') : $tc('michatheme-v5.common.noTheme') }}</p>
@@ -29,7 +30,7 @@
                     <p v-if="status.text" class="mt-sw-note" :class="'mt-sw-note--' + status.kind" role="status">{{ status.text }}</p>
                     <input id="mt-sw-palette-field" type="hidden" :value="paletteJson" @change="onPaletteChange($event.target.value)">
 
-                    <sw-card :title="$tc('michatheme-v5.presets.title')" position-identifier="michatheme-v5-presets">
+                    <mt-sw-card :title="$tc('michatheme-v5.presets.title')">
                         <p>{{ $tc('michatheme-v5.presets.intro') }}</p>
                         <div v-if="themes.length > 1" class="mt-sw-field">
                             <label for="mt-sw-theme">{{ $tc('michatheme-v5.common.themeSelect') }}</label>
@@ -45,9 +46,9 @@
                                 <button type="button" class="mt-sw-btn" :disabled="!canEdit" :aria-label="$tc('michatheme-v5.presets.applyNamed', 0, { name: presetLabel(p) })" @click="applyPreset(p)">{{ $tc('michatheme-v5.presets.apply') }}</button>
                             </li>
                         </ul>
-                    </sw-card>
+                    </mt-sw-card>
 
-                    <sw-card :title="$tc('michatheme-v5.filter.title')" position-identifier="michatheme-v5-filter">
+                    <mt-sw-card :title="$tc('michatheme-v5.filter.title')">
                         <div class="mt-sw-bar" role="search">
                             <div class="mt-sw-field" style="flex:1 1 280px">
                                 <label for="mt-sw-search">{{ $tc('michatheme-v5.filter.search') }}</label>
@@ -65,9 +66,9 @@
                         <p class="mt-sw-help" aria-live="polite">{{ resultText }}</p>
                         <p v-if="mode === 'simple'" class="mt-sw-help">{{ $tc('michatheme-v5.filter.simpleHint') }}</p>
                         <p class="mt-sw-help">{{ $tc('michatheme-v5.settings.intro') }}</p>
-                    </sw-card>
+                    </mt-sw-card>
 
-                    <sw-card v-for="g in cards" :key="g.id" :title="g.label" :position-identifier="'michatheme-v5-group-' + g.id">
+                    <mt-sw-card v-for="g in cards" :key="g.id" :title="g.label">
                         <template v-if="g.id === colorGroupId">
                             <p>{{ $tc('michatheme-v5.colors.intro') }}</p>
                             <table class="mt-sw-table">
@@ -110,7 +111,7 @@
                             </div>
                             <p v-if="g.id === 'colors' && accentWarning" class="mt-sw-note" :class="accentWarning.ok ? 'mt-sw-note--ok' : 'mt-sw-note--bad'" role="status">{{ accentWarning.text }}</p>
                         </template>
-                    </sw-card>
+                    </mt-sw-card>
                 </template>
             </div>
         </sw-card-view>

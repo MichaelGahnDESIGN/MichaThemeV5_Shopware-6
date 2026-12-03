@@ -220,6 +220,16 @@
       "installing": "Downloading and verifying the update …",
       "installFailed": "The update could not be installed. The current version is unchanged.",
       "installed": "Version {version} is prepared. Last step: go to Extensions, My extensions and click “Update” for MichaThemeV5."
+    },
+    "head": {
+      "settings": "Theme colours, fonts and layout",
+      "license": "Theme licence code",
+      "catalog": "More plugins",
+      "info": "Versions, changes and links",
+      "mode": "Appearance",
+      "auto": "Automatic",
+      "light": "Light",
+      "dark": "Dark"
     }
   }
 }

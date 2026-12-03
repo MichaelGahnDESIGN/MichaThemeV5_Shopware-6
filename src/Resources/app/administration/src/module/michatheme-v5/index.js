@@ -5,6 +5,7 @@ import './core.js';
 import './style.js';
 import './locale.js';
 import './acl.js';
+import './component/mt-sw-head.js';
 import './component/mt-sw-nav.js';
 import './component/mt-sw-color.js';
 import './component/mt-sw-field.js';

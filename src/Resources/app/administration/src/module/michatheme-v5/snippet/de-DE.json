@@ -220,6 +220,16 @@
       "installing": "Update wird geladen und geprüft …",
       "installFailed": "Das Update konnte nicht eingespielt werden. Die bisherige Version ist unverändert.",
       "installed": "Version {version} ist vorbereitet. Letzter Schritt: unter Erweiterungen, Meine Erweiterungen bei MichaThemeV5 auf „Aktualisieren“ klicken."
+    },
+    "head": {
+      "settings": "Farben, Schrift und Layout vom Theme",
+      "license": "Lizenzcode für das Theme",
+      "catalog": "Weitere Plugins",
+      "info": "Versionen, Änderungen und Links",
+      "mode": "Darstellung",
+      "auto": "Automatisch",
+      "light": "Hell",
+      "dark": "Dunkel"
     }
   }
 }

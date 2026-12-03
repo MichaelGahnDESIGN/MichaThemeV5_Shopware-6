@@ -20,9 +20,10 @@
     </template>
     <template #content>
         <sw-card-view>
-            <div class="mt-sw-root">
+            <div class="mt-sw-root mgd-ui">
+                <mt-sw-head :title="$tc('michatheme-v5.menuTitle') + ' · ' + $tc('michatheme-v5.catalog.title')" :sub="$tc('michatheme-v5.head.catalog')"></mt-sw-head>
                 <mt-sw-nav></mt-sw-nav>
-                <sw-card :title="$tc('michatheme-v5.catalog.title')" position-identifier="michatheme-v5-catalog">
+                <mt-sw-card :title="$tc('michatheme-v5.catalog.title')">
                     <p>{{ $tc('michatheme-v5.catalog.intro') }}</p>
                     <p v-if="loading" role="status">{{ $tc('michatheme-v5.catalog.loading') }}</p>
                     <p v-else-if="notice" class="mt-sw-note" :class="'mt-sw-note--' + notice.kind" role="status">{{ notice.text }}</p>
@@ -53,7 +54,7 @@
                         <p v-if="updatedText" class="mt-sw-help">{{ $tc('michatheme-v5.catalog.updatedAt') }} {{ updatedText }}</p>
                     </template>
                     <p class="mt-sw-help">{{ $tc('michatheme-v5.catalog.privacy') }}</p>
-                </sw-card>
+                </mt-sw-card>
             </div>
         </sw-card-view>
     </template>

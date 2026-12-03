@@ -14,33 +14,34 @@
     <template #smart-bar-header><h2>{{ $tc('michatheme-v5.menuTitle') }} · {{ $tc('michatheme-v5.info.title') }}</h2></template>
     <template #content>
         <sw-card-view>
-            <div class="mt-sw-root">
+            <div class="mt-sw-root mgd-ui">
+                <mt-sw-head :title="$tc('michatheme-v5.menuTitle') + ' · ' + $tc('michatheme-v5.info.title')" :sub="$tc('michatheme-v5.head.info')"></mt-sw-head>
                 <mt-sw-nav></mt-sw-nav>
                 <p v-if="loading" role="status">{{ $tc('michatheme-v5.common.loading') }}</p>
                 <p v-else-if="failed" class="mt-sw-note mt-sw-note--bad" role="alert">{{ $tc('michatheme-v5.common.loadFailed') }}</p>
                 <template v-else>
-                    <sw-card :title="$tc('michatheme-v5.info.versions')" position-identifier="michatheme-v5-info-versions">
+                    <mt-sw-card :title="$tc('michatheme-v5.info.versions')">
                         <dl class="mt-sw-dl">
                             <dt>{{ $tc('michatheme-v5.info.plugin') }}</dt><dd>{{ info.pluginVersion || '-' }}</dd>
                             <dt>{{ $tc('michatheme-v5.info.schema') }}</dt><dd>{{ info.schemaVersion || '-' }}</dd>
                             <dt>{{ $tc('michatheme-v5.info.shopware') }}</dt><dd>{{ info.shopwareVersion || '-' }}</dd>
                             <dt>{{ $tc('michatheme-v5.info.php') }}</dt><dd>{{ info.phpVersion || '-' }}</dd>
                         </dl>
-                    </sw-card>
-                    <sw-card :title="$tc('michatheme-v5.info.channels')" position-identifier="michatheme-v5-info-channels">
+                    </mt-sw-card>
+                    <mt-sw-card :title="$tc('michatheme-v5.info.channels')">
                         <ul v-if="info.channels && info.channels.length"><li v-for="c in info.channels" :key="c">{{ c }}</li></ul>
                         <p v-else>{{ $tc('michatheme-v5.info.channelsNone') }}</p>
                         <p><router-link :to="{ name: 'sw.theme.manager.index' }">{{ $tc('michatheme-v5.info.channelsOpen') }}</router-link></p>
-                    </sw-card>
-                    <sw-card :title="$tc('michatheme-v5.info.changelog')" position-identifier="michatheme-v5-info-changelog">
+                    </mt-sw-card>
+                    <mt-sw-card :title="$tc('michatheme-v5.info.changelog')">
                         <pre v-if="info.changelog" class="mt-sw-pre" tabindex="0">{{ info.changelog }}</pre>
                         <p v-else>{{ $tc('michatheme-v5.info.changelogNone') }}</p>
-                    </sw-card>
-                    <sw-card :title="$tc('michatheme-v5.info.links')" position-identifier="michatheme-v5-info-links">
+                    </mt-sw-card>
+                    <mt-sw-card :title="$tc('michatheme-v5.info.links')">
                         <ul class="mt-sw-links">
                             <li v-for="l in links" :key="l.key"><a :href="l.url" target="_blank" rel="noopener noreferrer">{{ l.text }}<span class="mt-sw-sr"> {{ $tc('michatheme-v5.common.newTab') }}</span></a></li>
                         </ul>
-                    </sw-card>
+                    </mt-sw-card>
                 </template>
             </div>
         </sw-card-view>

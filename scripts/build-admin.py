@@ -45,7 +45,10 @@ def build():
     collect(ENTRY, set(), parts)
     head = ('/* MichaThemeV5 Admin-Modul - AUTOMATISCH GEBAUT (python3 scripts/build-admin.py), nicht von Hand ändern.\n'
             ' * Quelle: src/Resources/app/administration/src/module/michatheme-v5. Kein Build beim Händler nötig. */\n')
-    return head + "(function () {\n'use strict';\n" + '\n'.join(parts) + "})();\n"
+    code = head + "(function () {\n'use strict';\n" + '\n'.join(parts) + "})();\n"
+    # MGD Tokens + Bausteine aus dem Baukasten, eine Quelle
+    ui = ''.join((ROOT / 'src/Kit/Ui/assets' / n).read_text(encoding='utf-8') + '\n' for n in ('mgd-tokens.css', 'mgd-ui.css'))
+    return code.replace("'{{MGD_UI_CSS}}'", json.dumps(ui, ensure_ascii=False).replace('</', '<\\/'))
 
 
 ENTRYPOINTS_JSON = json.dumps({
