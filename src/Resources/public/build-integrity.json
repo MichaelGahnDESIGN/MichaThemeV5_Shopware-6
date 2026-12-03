@@ -20,7 +20,7 @@
     "src/Resources/app/administration/src/module/michatheme-v5/register.js": "4d30178f714dfadb25edb705fa8eee64cc12732213bd972837622ccad544b810",
     "src/Resources/app/administration/src/module/michatheme-v5/snippet/de-DE.json": "fe4be2a07c5c1db2256ff6b6d8edbd3bb74d2f318dac18d95d41a8811018149c",
     "src/Resources/app/administration/src/module/michatheme-v5/snippet/en-GB.json": "b5680d31a994128f44e90196eb56f7f8b150346c005dc5139ca167aef476c71f",
-    "src/Resources/app/administration/src/module/michatheme-v5/style.js": "216d2b2e2ff13129998fc0eb0c1f799d65a3b48ab92403648ad7fad59cb63ddd",
+    "src/Resources/app/administration/src/module/michatheme-v5/style.js": "b51fe7bf55475471f11361160274aa11e3811a541cc859425c16925ff60afc12",
     "src/Resources/app/storefront/dist/storefront/js/micha-theme-v5/micha-theme-v5.js": "7b560ec0cfb8ec7c80cac02a49f484594029243114932a04c66e0ca544294142",
     "src/Resources/app/storefront/src/assets/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "src/Resources/app/storefront/src/assets/mt-favicon-mgd.png": "60b36cfde86ff6d7932db3147ab490301e84cf9ec0e2fa588fa26eff129f7a1c",
@@ -32,7 +32,7 @@
   },
   "outputs": {
     "administration/.vite/entrypoints.json": "0f9c468a8cc9e00b0017aefc268094e9b204dc3c8e1c4e5608b76c9dbfd1fb31",
-    "administration/js/micha-theme-v5.js": "730e9c283f8ab9f70ccfe7096e674efc976669cf21cc91c083f241b5bb11afcb",
+    "administration/js/micha-theme-v5.js": "5ba5d4ab0d46ffb1c132baa3d12fc529663aa171ecdec76e9865356ed16451b2",
     "administration/mt/fonts/LICENSE-inter.txt": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
     "administration/mt/fonts/inter-latin-400-normal.woff2": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
     "administration/mt/fonts/inter-latin-700-normal.woff2": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
