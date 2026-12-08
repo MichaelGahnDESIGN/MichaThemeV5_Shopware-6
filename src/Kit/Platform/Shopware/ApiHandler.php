@@ -34,6 +34,7 @@ final class ApiHandler
         private readonly ?Account $account = null,
         // Free-Lizenz (Kit 1.22): Zustand vom Install-Client, ohne Store keine Zeile
         private readonly ?Store $installStore = null,
+        private readonly bool $ownPro = false,
     ) {
     }
 
@@ -296,7 +297,9 @@ final class ApiHandler
         }
         $row = FreeLicense::describe($st, $this->install?->product() ?? '', $this->pluginName, $this->shop->domain());
 
-        return ['row' => $row, 'noPro' => $this->license->enabled() ? '' : FreeLicenseTexts::NO_PRO, 'texts' => FreeLicenseTexts::forScript() + [
+        $satz = $this->ownPro ? sprintf(FreeLicenseTexts::OWN_PRO, $this->pluginName) : FreeLicenseTexts::NO_PRO;
+
+        return ['row' => $row, 'noPro' => $this->license->enabled() ? '' : $satz, 'texts' => FreeLicenseTexts::forScript() + [
             'title' => FreeLicenseTexts::TITLE, 'intro' => FreeLicenseTexts::INTRO, 'colId' => FreeLicenseTexts::COL_ID, 'colLast' => FreeLicenseTexts::COL_LAST,
             'colKey' => FreeLicenseTexts::COL_KEY, 'domain' => FreeLicenseTexts::DOMAIN, 'copy' => FreeLicenseTexts::COPY, 'off' => FreeLicenseTexts::OFF,
             'wait' => FreeLicenseTexts::WAIT, 'secs' => FreeLicense::SHOW_SECONDS,

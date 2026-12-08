@@ -1,5 +1,10 @@
 # Änderungen
 
+## [2.5.2] - 2026-12-07
+
+- Die Lizenz-Übersicht verweist jetzt richtig auf den Reiter „Lizenzen“, statt „keine Pro-Funktionen“ zu sagen.
+- Gemeinsamer MGD-Baukasten 1.22.7.
+
 ## [2.5.1] - 2026-12-03
 
 - Die Einstellungsseiten im Admin haben jetzt das MGD-Logo im Kopf, wie alle MGD-Plugins.

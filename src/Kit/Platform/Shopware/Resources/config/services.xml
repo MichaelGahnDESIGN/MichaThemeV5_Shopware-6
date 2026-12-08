@@ -21,6 +21,8 @@
             <argument>MichaThemeV5</argument>
             <argument>plugin-michatheme-v5-shopware</argument>
             <argument>false</argument>
+            <!-- eigener Reiter "Lizenzen" (Theme) -->
+            <call method="setOwnPro"><argument>true</argument></call>
         </service>
         <!-- tägliche Aktiv-Meldung, Shopware hat keinen WP-Cron -->
         <service id="MichaThemeV5\Kit\Platform\Shopware\PingTask">
