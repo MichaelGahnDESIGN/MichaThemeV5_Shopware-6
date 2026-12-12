@@ -1,12 +1,10 @@
-# Version 2.5.2
+# Version 2.5.3
 
-Kleine Korrektur auf den Einstellungsseiten.
+Kleines Update mit neuem Baukasten.
 
 ## Was ist neu?
 
-- Die Lizenz-Übersicht verweist jetzt richtig auf den Reiter „Lizenzen“.
-- Gemeinsamer MGD-Baukasten 1.22.7.
-- Dein Shop (das, was Kunden sehen) ändert sich nicht.
+- Gemeinsamer MGD-Baukasten 1.23.0: kleine Verbesserungen bei der Konto-Verbindung und bei Link-Farben im Admin. Dein Shop (das, was Kunden sehen) ändert sich nicht.
 
 ## So aktualisierst du
 

@@ -2,7 +2,7 @@
 
 Theme von Michael Gahn DESIGN mit Hell-/Dunkelmodus, vielen Optionen und rechtssicherer Ausrichtung für DE und EU.
 
-**Status:** fertige Version 2.5.2. Vor jedem Update bitte eine Sicherung des Shops machen.
+**Status:** fertige Version 2.5.3. Vor jedem Update bitte eine Sicherung des Shops machen.
 
 <!-- MGD-RELATED:START -->
 ## Skill-Empfehlungen

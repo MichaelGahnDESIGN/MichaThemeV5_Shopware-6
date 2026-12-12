@@ -183,7 +183,9 @@ final class ShopwareKit
         $files = new AccountFiles('', $this->verifyDir());
         $isVerify = static fn (string $n): bool => str_starts_with($n, Account::VERIFY_PREFIX);
 
-        return new Account(Account::credentials($this->store('installState')->load(), $this->product),
+        $st = $this->store('installState')->load();
+
+        return new Account(Account::credentials($st, $this->product),
             static fn (string $n): mixed => $isVerify($n) ? $files->get($n) : Account::unpack($shop->get($key)),
             static function (string $n, mixed $v, int $ttl) use ($shop, $key, $files, $isVerify): void {
                 $isVerify($n) ? $files->set($n, $v, $ttl) : $shop->set($key, Account::pack($v, $ttl));
@@ -191,7 +193,7 @@ final class ShopwareKit
             static function (string $n) use ($shop, $key, $files, $isVerify): void {
                 $isVerify($n) ? $files->del($n) : $shop->set($key, null);
             },
-            $this->post, 'MGDKit/1.0 (shopware6)');
+            $this->post, 'MGDKit/1.0 (shopware6)', Account::reports($st));
     }
 
     /** Antwort für /mgd-kit/verify/{id}, null = 404. Nur lesen */

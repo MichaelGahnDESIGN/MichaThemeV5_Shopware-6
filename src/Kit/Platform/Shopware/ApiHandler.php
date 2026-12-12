@@ -258,6 +258,7 @@ final class ApiHandler
             'disconnect' => AccountTexts::DISCONNECT, 'needReport' => AccountTexts::NEED_REPORT, 'offline' => AccountTexts::OFFLINE,
             'confirm' => AccountTexts::CONFIRM, 'hint' => AccountTexts::HINT, 'leadConnected' => AccountTexts::LEAD_CONNECTED,
             'pillConnected' => AccountTexts::PILL_CONNECTED, 'pillOpen' => AccountTexts::PILL_OPEN, 'pillOff' => AccountTexts::PILL_OFF, 'pillNone' => AccountTexts::PILL_NONE,
+            'pillWait' => AccountTexts::PILL_WAIT, 'needKey' => AccountTexts::NEED_KEY,
         ], 'links' => ['register' => Account::BASE . '/registrieren', 'open' => Account::BASE . '/app/updates']];
     }
 

@@ -105,6 +105,7 @@
         '                <p class="mgd-ui-hint">{{ accountTexts.hint }}</p>',
         '              </template>',
         '              <p v-else-if="accState === \'off\'" class="mgd-ui-acc__lead">{{ accountTexts.offline }}</p>',
+        '              <p v-else-if="accState === \'wait\'" class="mgd-ui-acc__lead">{{ accountTexts.needKey }}</p>',
         '              <p v-else class="mgd-ui-acc__lead">{{ accountTexts.needReport }}</p>',
         '              <p v-if="accountMessage" class="mgd-ui-wait" role="status">{{ accountMessage }}</p>',
         '            </div>',
@@ -328,14 +329,14 @@
             },
             accState: function () {
                 var st = this.account && this.account.state;
-                return st === 'connected' || st === 'open' || st === 'off' ? st : 'none';
+                return st === 'connected' || st === 'open' || st === 'off' || st === 'wait' ? st : 'none';
             },
             pillText: function () {
                 var t = this.accountTexts || {};
-                return { connected: t.pillConnected, open: t.pillOpen, off: t.pillOff, none: t.pillNone }[this.accState] || '';
+                return { connected: t.pillConnected, open: t.pillOpen, off: t.pillOff, wait: t.pillWait, none: t.pillNone }[this.accState] || '';
             },
             pillClass: function () {
-                var tone = { connected: 'ok', open: 'accent', off: 'warn', none: '' }[this.accState];
+                var tone = { connected: 'ok', open: 'accent', off: 'warn', wait: '', none: '' }[this.accState];
                 return tone ? ['mgd-ui-pill', 'mgd-ui-pill--' + tone] : ['mgd-ui-pill'];
             },
             licenseId: function () {
