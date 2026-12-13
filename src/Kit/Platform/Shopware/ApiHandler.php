@@ -245,7 +245,7 @@ final class ApiHandler
             }
             $r = $this->account->connect();
 
-            return isset($r['url']) ? [200, ['ok' => true, 'url' => $r['url'], 'message' => AccountTexts::READY]] : [200, ['ok' => false, 'message' => (string) $r['error']]];
+            return isset($r['url']) ? [200, ['ok' => true, 'url' => $r['url'], 'message' => AccountTexts::STEP2]] : [200, ['ok' => false, 'message' => (string) $r['error']]];
         });
     }
 
@@ -256,7 +256,7 @@ final class ApiHandler
             'title' => AccountTexts::TITLE, 'connected' => AccountTexts::CONNECTED, 'openText' => AccountTexts::OPEN_TEXT,
             'connect' => AccountTexts::CONNECT, 'register' => AccountTexts::REGISTER, 'open' => AccountTexts::OPEN,
             'disconnect' => AccountTexts::DISCONNECT, 'needReport' => AccountTexts::NEED_REPORT, 'offline' => AccountTexts::OFFLINE,
-            'confirm' => AccountTexts::CONFIRM, 'hint' => AccountTexts::HINT, 'leadConnected' => AccountTexts::LEAD_CONNECTED,
+            'confirm' => AccountTexts::CONFIRM, 'step2' => AccountTexts::STEP2, 'step2Hint' => AccountTexts::STEP2_HINT, 'hint' => AccountTexts::HINT, 'leadConnected' => AccountTexts::LEAD_CONNECTED,
             'pillConnected' => AccountTexts::PILL_CONNECTED, 'pillOpen' => AccountTexts::PILL_OPEN, 'pillOff' => AccountTexts::PILL_OFF, 'pillNone' => AccountTexts::PILL_NONE,
             'pillWait' => AccountTexts::PILL_WAIT, 'needKey' => AccountTexts::NEED_KEY,
         ], 'links' => ['register' => Account::BASE . '/registrieren', 'open' => Account::BASE . '/app/updates']];
@@ -303,7 +303,7 @@ final class ApiHandler
         return ['row' => $row, 'noPro' => $this->license->enabled() ? '' : $satz, 'texts' => FreeLicenseTexts::forScript() + [
             'title' => FreeLicenseTexts::TITLE, 'intro' => FreeLicenseTexts::INTRO, 'colId' => FreeLicenseTexts::COL_ID, 'colLast' => FreeLicenseTexts::COL_LAST,
             'colKey' => FreeLicenseTexts::COL_KEY, 'domain' => FreeLicenseTexts::DOMAIN, 'copy' => FreeLicenseTexts::COPY, 'off' => FreeLicenseTexts::OFF,
-            'wait' => FreeLicenseTexts::WAIT, 'secs' => FreeLicense::SHOW_SECONDS,
+            'wait' => FreeLicenseTexts::WAIT, 'fold' => FreeLicenseTexts::FOLD, 'secs' => FreeLicense::SHOW_SECONDS,
         ]];
     }
 

@@ -1,10 +1,10 @@
-# Version 2.5.3
+# Version 2.5.4
 
 Kleines Update mit neuem Baukasten.
 
 ## Was ist neu?
 
-- Gemeinsamer MGD-Baukasten 1.23.0: kleine Verbesserungen bei der Konto-Verbindung und bei Link-Farben im Admin. Dein Shop (das, was Kunden sehen) ändert sich nicht.
+- Neues Design für MGD Tools: übersichtliche Lizenz-Karte mit Dein Stand, Free-Lizenz einklappbar. Baukasten 1.24.0. Dein Shop (das, was Kunden sehen) ändert sich nicht.
 
 ## So aktualisierst du
 
