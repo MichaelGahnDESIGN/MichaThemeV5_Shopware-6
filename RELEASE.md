@@ -1,10 +1,11 @@
-# Version 2.5.4
+# Version 2.5.5
 
 Kleines Update mit neuem Baukasten.
 
 ## Was ist neu?
 
-- Neues Design für MGD Tools: übersichtliche Lizenz-Karte mit Dein Stand, Free-Lizenz einklappbar. Baukasten 1.24.0. Dein Shop (das, was Kunden sehen) ändert sich nicht.
+- Neuer Baukasten 1.25.0: Wenn der Lizenzserver mal nicht erreichbar ist, bleibt Pro jetzt 7 Tage lang an (vorher 2 Tage). Danach läuft das Plugin mit den Free-Funktionen weiter.
+- Klarere Hinweise im Lizenzmenü, zum Beispiel bei zu vielen Domains.
 
 ## So aktualisierst du
 

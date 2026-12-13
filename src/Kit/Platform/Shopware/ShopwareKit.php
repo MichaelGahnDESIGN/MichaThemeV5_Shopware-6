@@ -18,11 +18,16 @@ final class ShopwareKit
     public const VERSION_RE = '/^[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}$/D';
 
     // alles was das Kit in der SystemConfig ablegt
-    public const CONFIG_NAMES = ['installState', 'installReport', 'mgdKitUpdates', 'mgdKitRecommendations', 'mgdKitLicense', 'mgdKitAccount'];
+    public const CONFIG_NAMES = ['installState', 'installReport', 'mgdKitUpdates', 'mgdKitRecommendations', 'mgdKitLicense', 'mgdKitAccount', 'mgdKitIntegrity'];
 
     private ?ApiHandler $handler = null;
     // eigener Reiter "Lizenzen" (Theme), kommt per <call> aus services.xml. Konstruktor bleibt wie er ist
     private bool $ownPro = false;
+    // Tagescheck (Kit 1.25.0), nur wenn das Plugin ihn einschaltet: SKU des Pro-Pakets, feste öffentliche Schlüssel, Plugin-Ordner
+    private string $integritySku = '';
+    /** @var array<string,string> */
+    private array $integrityKeys = [];
+    private string $integrityDir = '';
 
     /**
      * @param string $rootDir Ordner in der ZIP / in custom/plugins, '' = technischer Name
@@ -52,6 +57,44 @@ final class ShopwareKit
     {
         $this->ownPro = $on;
         $this->handler = null;
+    }
+
+    /**
+     * Prüfsummen + Tagescheck einschalten (per <call> aus services.xml). Ohne Aufruf bleibt alles wie vorher
+     * @param array<string,string> $keys kid => öffentlicher Schlüssel base64, fest im Plugin
+     */
+    public function setIntegrity(string $sku, array $keys, string $pluginDir): void
+    {
+        if (preg_match(\MichaThemeV5\Kit\License\ChecksumList::SKU_RE, $sku) === 1) {
+            $this->integritySku = $sku;
+            $this->integrityKeys = $keys;
+            $this->integrityDir = $pluginDir;
+            $this->handler = null;
+        }
+    }
+
+    /** Für das Pro-Add-on (Dienst mgd.kit.<Produkt>): darf Pro mit dieser Berechtigung laufen? */
+    public function allows(string $entitlement): bool
+    {
+        return $this->license()->allows($entitlement);
+    }
+
+    /** vom PingTaskHandler, 1x am Tag. Wirft nie */
+    public function runDailyCheck(): void
+    {
+        try {
+            if ($this->integritySku === '' || !$this->licenseEnabled) {
+                return;
+            }
+            $version = (string) ($this->shop->plugin($this->technicalName)['version'] ?? '');
+            if (preg_match(self::VERSION_RE, $version) !== 1) {
+                return;
+            }
+            $check = new \MichaThemeV5\Kit\License\DailyCheck($this->license(), $this->store('mgdKitIntegrity'),
+                $this->http ?? new CurlTransport('MGDKit/1.0 (shopware6)'), $this->integrityKeys);
+            $check->run($this->integritySku, $version, $this->integrityDir);
+        } catch (\Throwable) {
+        }
     }
 
     public function handler(): ApiHandler
@@ -216,7 +259,15 @@ final class ShopwareKit
     {
         $on = $this->licenseEnabled;
 
-        return new LicenseClient($on ? ($this->post ?? new CurlPost('MGDKit/1.0 (shopware6)')) : null, $this->store('mgdKitLicense'), $on ? $this->shop->domain() : '', $on);
+        $client = new LicenseClient($on ? ($this->post ?? new CurlPost('MGDKit/1.0 (shopware6)')) : null, $this->store('mgdKitLicense'), $on ? $this->shop->domain() : '', $on);
+        if ($on && $this->integritySku !== '') {
+            // Dateien verändert > nur Pro aus
+            $state = $this->store('mgdKitIntegrity');
+            $client->withIntegrity(static fn (): bool => \MichaThemeV5\Kit\License\DailyCheck::changedIn($state));
+            $client->withWatermark(\MichaThemeV5\Kit\License\Watermark::read($this->integrityDir)['hint'] ?? '');
+        }
+
+        return $client;
     }
 
     private function build(): ApiHandler

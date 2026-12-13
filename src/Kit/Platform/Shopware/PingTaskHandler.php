@@ -23,5 +23,7 @@ final class PingTaskHandler extends ScheduledTaskHandler
             $this->kit->installClient()?->ping();
         } catch (\Throwable) {
         }
+        // Prüfsummen-Tagescheck (nur wenn das Plugin ihn eingeschaltet hat)
+        $this->kit->runDailyCheck();
     }
 }

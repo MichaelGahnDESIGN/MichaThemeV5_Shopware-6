@@ -24,6 +24,8 @@
             <!-- eigener Reiter "Lizenzen" (Theme) -->
             <call method="setOwnPro"><argument>true</argument></call>
         </service>
+        <!-- Brücke für ein Pro-Add-on: fragt hier nach der Lizenz (mgd.kit.<Produkt>) -->
+        <service id="mgd.kit.michatheme-v5-shopware" alias="MichaThemeV5\Kit\Platform\Shopware\ShopwareKit" public="true"/>
         <!-- tägliche Aktiv-Meldung, Shopware hat keinen WP-Cron -->
         <service id="MichaThemeV5\Kit\Platform\Shopware\PingTask">
             <tag name="shopware.scheduled.task"/>
