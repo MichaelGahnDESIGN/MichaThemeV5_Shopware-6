@@ -483,3 +483,33 @@ hr, .border, .border-top, .border-bottom { border-color: var(--mt-border) !impor
   }
 }
 /* keine Animationen im Glas-Block, reduced-motion muss nichts abschalten */
+
+/* Header 2.5.6 - wie JTL/Woo: ruhiges Menü, große Suche, am Handy eine Zeile + Suche drunter */
+.main-navigation-menu .main-navigation-link { font-weight: 400; padding-inline: .75rem; border-radius: var(--mt-r); }
+.main-navigation-menu .main-navigation-link:hover { color: var(--mt-text); background: var(--mt-surface-2); }
+.main-navigation-menu .main-navigation-link.active { color: var(--mt-text); font-weight: 700; }
+.main-navigation-menu .main-navigation-link .main-navigation-link-text,
+.main-navigation-menu .main-navigation-link.root.active .main-navigation-link-text { border-bottom-color: transparent; border-color: transparent; }
+:root:not([data-mt-header="centered"]) .main-navigation-menu-list > .nav-item:first-child > .main-navigation-link { margin-inline-start: -.75rem; }
+.header-search-input { min-height: 48px; background: var(--mt-surface-2); border-color: transparent; }
+.header-search-btn, .header-close-btn { min-height: 48px; background: var(--mt-surface-2); border-color: transparent; --bs-btn-bg: var(--mt-surface-2); --bs-btn-border-color: transparent; --bs-btn-hover-border-color: transparent; }
+.header-search-input:focus { background: var(--mt-surface); box-shadow: none; }
+.header-search-form:focus-within .input-group { outline: 2px solid var(--mt-focus); outline-offset: 2px; border-radius: var(--mt-r); }
+@media (max-width: 575.98px) {
+  .header-row { position: relative; align-items: center; row-gap: .5rem; margin-inline: -.75rem; }
+  .header-search-col { padding-inline: .5rem !important; }
+  .header-search-col > .row { margin-inline: 0; }
+  .header-search-col > .row > .col { padding-inline: 0; }
+  .header-actions-col, .header-actions-col > .row { display: contents; }
+  .header-actions-col > .row > .col { order: 0; flex: 0 0 auto; width: auto; }
+  .header-logo-col { order: 1; flex: 1 1 0; width: auto; min-width: 0; margin: 0 !important; padding: 0 .25rem !important; }
+  .header-logo-main { text-align: left !important; }
+  .header-logo-picture { margin: 0 !important; }
+  .header-logo-main, .header-logo-main-link, .header-logo-picture { display: block; max-width: 100%; min-width: 0; }
+  .header-logo-main-img, .header-logo-picture img { max-height: 1.75rem; width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
+  .header-search { margin-block: 0 !important; }
+  .header-actions-col > .row > .col-auto { order: 2; }
+  .header-actions-col > .row > .col-auto:has(.search-toggle) { display: none !important; }
+  .header-search-col { order: 3; flex: 0 0 100%; }
+  .header-search-col #searchCollapse { display: block; }
+}

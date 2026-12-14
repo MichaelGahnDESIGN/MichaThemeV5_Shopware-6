@@ -1,11 +1,10 @@
-# Version 2.5.5
+# Version 2.5.6
 
-Kleines Update mit neuem Baukasten.
+Neuer Kopfbereich im Shop.
 
 ## Was ist neu?
 
-- Neuer Baukasten 1.25.0: Wenn der Lizenzserver mal nicht erreichbar ist, bleibt Pro jetzt 7 Tage lang an (vorher 2 Tage). Danach läuft das Plugin mit den Free-Funktionen weiter.
-- Klarere Hinweise im Lizenzmenü, zum Beispiel bei zu vielen Domains.
+- Neuer Kopfbereich wie bei JTL und WooCommerce: Das Menü ist ruhiger (aktiver Punkt fett statt blau unterstrichen), die Suche ist größer. Am Handy stehen Menü-Knopf, Logo und Symbole in einer Zeile, die Suche direkt darunter.
 
 ## So aktualisierst du
 

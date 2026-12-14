@@ -1,5 +1,9 @@
 # Änderungen
 
+## [2.5.6] - 2026-12-14
+
+- Neuer Kopfbereich wie bei JTL und WooCommerce: Das Menü ist ruhiger (aktiver Punkt fett statt blau unterstrichen), die Suche ist größer. Am Handy stehen Menü-Knopf, Logo und Symbole in einer Zeile, die Suche direkt darunter.
+
 ## [2.5.5] - 2026-12-13
 
 - Neuer Baukasten 1.25.0: Wenn der Lizenzserver mal nicht erreichbar ist, bleibt Pro jetzt 7 Tage lang an (vorher 2 Tage). Danach läuft das Plugin mit den Free-Funktionen weiter.
