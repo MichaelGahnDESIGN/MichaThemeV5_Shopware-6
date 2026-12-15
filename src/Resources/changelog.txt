@@ -1,5 +1,9 @@
 # Änderungen
 
+## [2.5.10] - 2026-12-15
+
+- Produktseite: Der Kaufkasten (Gesamtpreis, Liefertermin) und die Kaufleiste am Handy arbeiten jetzt auch nach einem Variantenwechsel weiter. Shopware lädt den Kaufbereich dabei neu.
+
 ## [2.5.9] - 2026-12-15
 
 - Produktseite: Varianten (Größe, Farbe) sind jetzt ruhige Knöpfe, mindestens 44 Pixel groß. Nicht lieferbare Varianten bleiben sichtbar, aber durchgestrichen.

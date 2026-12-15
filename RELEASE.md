@@ -1,4 +1,10 @@
-# Version 2.5.9
+# Version 2.5.10
+
+Kleine Korrektur an der neuen Produktseite.
+
+- Der Kaufkasten (Gesamtpreis, Liefertermin) und die Kaufleiste am Handy arbeiten jetzt auch nach einem Variantenwechsel weiter. Shopware lädt den Kaufbereich dabei neu.
+
+## Davor: Version 2.5.9
 
 Neue Produktseite: Varianten als Knöpfe, Kaufkasten am Knopf, Kaufleiste am Handy.
 
