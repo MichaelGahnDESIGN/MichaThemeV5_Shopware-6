@@ -7,6 +7,11 @@
         <import resource="../../Kit/Platform/Shopware/Resources/config/services.xml"/>
     </imports>
     <services>
+        <!-- runde Kategorien Startseite -->
+        <service id="MichaThemeV5\Subscriber\HomeCategoriesSubscriber">
+            <argument type="service" id="Shopware\Core\Content\Category\Service\NavigationLoader"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
         <service id="MichaThemeV5\Twig\LicenseExtension">
             <argument type="service" id="request_stack"/>
             <argument type="service" id="cache.object"/>

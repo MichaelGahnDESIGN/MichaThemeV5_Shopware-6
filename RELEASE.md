@@ -1,10 +1,13 @@
-# Version 2.5.6
+# Version 2.5.7
 
-Neuer Kopfbereich im Shop.
+Neue Startseite und ruhigere Produktkarten.
 
 ## Was ist neu?
 
-- Neuer Kopfbereich wie bei JTL und WooCommerce: Das Menü ist ruhiger (aktiver Punkt fett statt blau unterstrichen), die Suche ist größer. Am Handy stehen Menü-Knopf, Logo und Symbole in einer Zeile, die Suche direkt darunter.
+- Schmale Vorteils-Leiste unter dem Kopf. Die Texte kommen aus den Vertrauens-Hinweisen (Theme-Einstellungen, Bereich Footer). Bitte nur Aussagen eintragen, die in deinem Shop stimmen.
+- Runde Hauptkategorien unter dem großen Bild. Das Bild der Kategorie kommt aus der Kategorie selbst.
+- Lieferstatus auf jeder Produktkarte. Er erscheint nur, wenn der Artikel wirklich lieferbar ist, mit der Lieferzeit vom Artikel.
+- Das Herz für Favoriten sitzt jetzt unten rechts im Bild.
 
 ## So aktualisierst du
 

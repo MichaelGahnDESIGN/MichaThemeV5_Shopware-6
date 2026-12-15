@@ -12,3 +12,18 @@
         } %}
     {% endif %}
 {% endblock %}
+
+{# Lieferstatus - nur echte Daten (verfuegbar + Lieferzeit am Artikel), Zeile immer da damit Preise auf einer Linie bleiben #}
+{% block component_product_box_price %}
+    {{ parent() }}
+    <p class="mt-card__stock">
+        {%- if product.available and product.availableStock >= product.minPurchase -%}
+            <span class="mt-card__dot" aria-hidden="true"></span>
+            {%- if product.deliveryTime -%}
+                {{ 'detail.deliveryTimeAvailable'|trans({ '%name%': product.deliveryTime.translation('name') })|sw_sanitize }}
+            {%- else -%}
+                Lieferbar
+            {%- endif -%}
+        {%- endif -%}
+    </p>
+{% endblock %}

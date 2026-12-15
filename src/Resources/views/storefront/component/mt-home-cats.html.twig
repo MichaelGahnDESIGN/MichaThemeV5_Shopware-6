@@ -1,0 +1,21 @@
+{# runde Hauptkategorien > Subscriber/HomeCategoriesSubscriber, max 8, erst ab 2 #}
+{% set mtCats = page.extensions.mtHomeCats.items ?? [] %}
+{% if mtCats|length >= 2 %}
+    <section class="container mt-tiles mt-tiles--round" aria-labelledby="mt-home-cats">
+        <h2 id="mt-home-cats">Kategorien</h2>
+        <ul class="mt-tiles__grid" role="list">
+            {% for mtCat in mtCats %}
+                <li class="mt-tiles__item">
+                    <a class="mt-tiles__link" href="{{ category_url(mtCat) }}">
+                        <span class="mt-tiles__media">
+                            {% if mtCat.media %}
+                                {% sw_thumbnails 'mt-tiles-thumb' with { media: mtCat.media, sizes: { default: '160px' }, attributes: { class: 'mt-tiles__img', alt: '', loading: 'lazy' } } %}
+                            {% endif %}
+                        </span>
+                        <span class="mt-tiles__title">{{ mtCat.translated.name }}</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endif %}

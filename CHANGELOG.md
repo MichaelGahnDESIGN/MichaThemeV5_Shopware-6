@@ -1,5 +1,9 @@
 # Änderungen
 
+## [2.5.7] - 2026-12-15
+
+- Startseite und Produktkarten: schmale Vorteils-Leiste unter dem Kopf (Texte aus den Vertrauens-Hinweisen), runde Hauptkategorien unter dem großen Bild, Lieferstatus auf jeder Karte (nur wenn der Artikel wirklich lieferbar ist, mit der Lieferzeit vom Artikel), Herz unten rechts im Bild.
+
 ## [2.5.6] - 2026-12-14
 
 - Neuer Kopfbereich wie bei JTL und WooCommerce: Das Menü ist ruhiger (aktiver Punkt fett statt blau unterstrichen), die Suche ist größer. Am Handy stehen Menü-Knopf, Logo und Symbole in einer Zeile, die Suche direkt darunter.
