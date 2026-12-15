@@ -563,3 +563,29 @@ hr, .border, .border-top, .border-bottom { border-color: var(--mt-border) !impor
 .mt-sticky-cart__button { width: 100%; }
 .mt-sticky-cart { transition: transform .2s ease-out, visibility 0s; }
 .mt-sticky-cart.is-away { transform: translateY(110%); visibility: hidden; transition: transform .2s ease-out, visibility 0s .2s; }
+
+/* Galerie - Bild gerahmt, Pfeile als runde Knöpfe im Bild, Vorschau als klare Kacheln mit Rahmen am aktiven Bild */
+.mt-buybox dt { white-space: nowrap; }
+.gallery-slider-col .gallery-slider { border-radius: var(--mt-r-lg); overflow: hidden; }
+.gallery-slider-item img, .gallery-slider-single-image img { border-radius: var(--mt-r-lg); }
+/* Hauptbild quadratisch und spaltenbreit statt fixer 430px Höhe (min-width 0, sonst rutscht die Vorschau-Spalte weg) */
+.gallery-slider-row > .gallery-slider-col { min-width: 0; }
+.gallery-slider-item.is-contain, .gallery-slider-single-image.is-contain { aspect-ratio: 1 / 1; height: auto; max-height: min(78vh, 720px); }
+.gallery-slider-item.is-contain img, .gallery-slider-single-image.is-contain img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+.gallery-slider-row .gallery-slider-controls-prev, .gallery-slider-row .gallery-slider-controls-next { width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: color-mix(in srgb, var(--mt-surface) 86%, transparent); border: 1px solid var(--mt-border); box-shadow: var(--mt-shadow-md); color: var(--mt-text); opacity: 0; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: opacity .15s ease-out, transform .15s ease-out; }
+.gallery-slider-row .gallery-slider-controls-prev { left: .75rem; }
+.gallery-slider-row .gallery-slider-controls-next { right: .75rem; }
+.gallery-slider-row:hover .gallery-slider-controls-prev, .gallery-slider-row:hover .gallery-slider-controls-next, .gallery-slider-row .gallery-slider-controls-prev:focus-visible, .gallery-slider-row .gallery-slider-controls-next:focus-visible { opacity: 1; }
+.gallery-slider-row .gallery-slider-controls-prev:hover, .gallery-slider-row .gallery-slider-controls-next:hover { transform: translateY(-50%) scale(1.06); color: var(--mt-text); border-color: var(--mt-border-strong); }
+.gallery-slider-row .gallery-slider-controls-prev[disabled], .gallery-slider-row .gallery-slider-controls-next[disabled] { visibility: hidden; }
+@media (hover: none) { .gallery-slider-row .gallery-slider-controls-prev, .gallery-slider-row .gallery-slider-controls-next { opacity: 1; } }
+.gallery-slider-thumbnails-item-inner { border: 0; outline: 1px solid var(--mt-border); outline-offset: -1px; border-radius: var(--mt-r); overflow: hidden; transition: outline-color .15s ease-out; }
+.gallery-slider-thumbnails-item-inner:hover { outline-color: var(--mt-border-strong); }
+.gallery-slider-thumbnails-item.tns-nav-active .gallery-slider-thumbnails-item-inner { outline: 2px solid var(--mt-text); outline-offset: 2px; }
+.gallery-slider-thumbnails-item { padding: 4px; }
+/* Desktop: Vorschau zeigt schon alles, Punkte weg. Handy: Punkte als schmale Pillen */
+@media (min-width: 768px) { .gallery-slider-row:not(.is-single-image) .base-slider-dots { display: none; } }
+.gallery-slider-row .base-slider-dots .base-slider-dot { width: 8px; height: 8px; min-height: 0; padding: 0; margin: 0 3px; border-radius: 999px; box-shadow: none; transition: width .2s ease-out; }
+.gallery-slider-row .base-slider-dots .base-slider-dot.tns-nav-active { width: 22px; background-color: var(--mt-text); box-shadow: none; }
+.gallery-slider-row .base-slider-dots .base-slider-dot:focus-visible { box-shadow: 0 0 0 2px var(--mt-surface), 0 0 0 4px var(--mt-text); }
+@media (prefers-reduced-motion: reduce) { .gallery-slider-row .gallery-slider-controls-prev, .gallery-slider-row .gallery-slider-controls-next, .gallery-slider-thumbnails-item-inner, .gallery-slider-row .base-slider-dots .base-slider-dot { transition: none; } }
