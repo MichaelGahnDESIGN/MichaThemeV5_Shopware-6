@@ -1,5 +1,8 @@
 # Änderungen
 
+## [2.5.21] - 2026-12-15
+
+
 ## [2.5.20] - 2026-12-15
 
 - Kopf der MichaThemeV5-Seiten im Admin: Umschalter Automatisch/Hell/Dunkel als Icons (halber Kreis, Sonne, Mond) statt Wörtern, Name als Hinweis beim Drüberfahren und für Screenreader.

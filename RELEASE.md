@@ -1,9 +1,11 @@
-# Version 2.5.20
+# Version 2.5.21
+
+Inhaltsseiten und 404: lange Texte aus den Erlebniswelten (ab 4 Zwischenüberschriften) bekommen ein ruhiges Lese-Layout mit Liste „Auf dieser Seite“, Tabellen am Handy wischbar; Fehlerseite 404 mit großer Suche, Hauptkategorien als Pillen und „Zur Startseite“. Eigenes 404-Layout aus den Einstellungen hat weiter Vorrang.
+
+
+## Davor: Version 2.5.20
 
 Hell/Dunkel-Umschalter als Icons.
-
-- Kopf der MichaThemeV5-Seiten im Admin: Umschalter Automatisch/Hell/Dunkel als Icons (halber Kreis, Sonne, Mond) statt Wörtern, Name als Hinweis beim Drüberfahren und für Screenreader.
-- Aktiver Knopf deutlicher: weißer Kreis mit rotem Ring (Baukasten 1.31.0).
 
 ## Davor: Version 2.5.19
 

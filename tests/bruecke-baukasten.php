@@ -191,9 +191,9 @@ ok(str_contains($plugin, "->installClient()?->ping(true)") && method_exists(Shop
 
 // 9) Version
 $composer = json_decode($read('composer.json'), true);
-ok($composer['version'] === '2.5.20', 'composer.json 2.5.20');
-ok((require $root . '/src/Generated/version.php')['version'] === '2.5.20', 'version.php 2.5.20');
-foreach (['mt-admin-schema.json', 'mt-admin-schema.en.json'] as $sf) { ok(json_decode($read('src/Generated/' . $sf), true)['version'] === '2.5.20', "$sf 2.5.20"); }
-ok(str_starts_with($read('RELEASE.md'), '# Version 2.5.20') && str_contains($read('CHANGELOG.md'), '## [2.5.20]') && str_contains($read('src/Resources/changelog.txt'), '## [2.5.20]'), 'RELEASE.md, CHANGELOG.md, changelog.txt für 2.5.20');
+ok($composer['version'] === '2.5.21', 'composer.json 2.5.21');
+ok((require $root . '/src/Generated/version.php')['version'] === '2.5.21', 'version.php 2.5.21');
+foreach (['mt-admin-schema.json', 'mt-admin-schema.en.json'] as $sf) { ok(json_decode($read('src/Generated/' . $sf), true)['version'] === '2.5.21', "$sf 2.5.21"); }
+ok(str_starts_with($read('RELEASE.md'), '# Version 2.5.21') && str_contains($read('CHANGELOG.md'), '## [2.5.21]') && str_contains($read('src/Resources/changelog.txt'), '## [2.5.21]'), 'RELEASE.md, CHANGELOG.md, changelog.txt für 2.5.21');
 echo "Brückenversion Baukasten geprüft.\n";
 }
