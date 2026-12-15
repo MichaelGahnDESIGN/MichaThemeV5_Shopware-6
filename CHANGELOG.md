@@ -1,5 +1,10 @@
 # Änderungen
 
+## [2.5.11] - 2026-12-15
+
+- MGD Tools: „Konto verbinden“ gibt jetzt Rückmeldung. Der Bestätigen-Link öffnet einen eigenen Tab, die Seite bleibt offen und zeigt danach ein Fenster „Erfolgreich verbunden“ (grüner Haken) oder „Upsi“ mit „Noch einmal verbinden“.
+- Der Umschalter Automatisch / Hell / Dunkel sieht auch neben Plugins mit älterem Baukasten richtig aus. Neuer Baukasten 1.29.3.
+
 ## [2.5.10] - 2026-12-15
 
 - Produktseite: Der Kaufkasten (Gesamtpreis, Liefertermin) und die Kaufleiste am Handy arbeiten jetzt auch nach einem Variantenwechsel weiter. Shopware lädt den Kaufbereich dabei neu.

@@ -1,4 +1,11 @@
-# Version 2.5.10
+# Version 2.5.11
+
+Konto verbinden mit Rückmeldung.
+
+- MGD Tools: „Konto verbinden“ gibt jetzt Rückmeldung. Der Bestätigen-Link öffnet einen eigenen Tab, die Seite bleibt offen und zeigt danach ein Fenster „Erfolgreich verbunden“ (grüner Haken) oder „Upsi“ mit „Noch einmal verbinden“.
+- Der Umschalter Automatisch / Hell / Dunkel sieht auch neben Plugins mit älterem Baukasten richtig aus. Neuer Baukasten 1.29.3.
+
+## Davor: Version 2.5.10
 
 Kleine Korrektur an der neuen Produktseite.
 
