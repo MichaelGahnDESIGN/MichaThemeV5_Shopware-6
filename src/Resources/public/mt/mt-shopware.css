@@ -826,11 +826,15 @@ hr, .border, .border-top, .border-bottom { border-color: var(--mt-border) !impor
 .mt-kprog__s.is-done .mt-kprog__n::before { content: ""; width: .8rem; height: .8rem; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / contain no-repeat; }
 @media (max-width: 600px) { .mt-kprog__s:not(.is-now) .mt-kprog__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 .checkout > .mt-kprog { margin-top: .5rem; }
+/* Shopware hat 70px Luft ueber der Kasse, mit Schrittleiste reicht weniger */
+.checkout:has(> .mt-kprog) { padding-top: 1.5rem; }
 
 /* schlanker Kassen-Kopf: Kontakt lesbar, Zurueck-Knopf als ruhige Pille */
+.header-minimal { background: var(--mt-bg); color: var(--mt-text); border-bottom: 1px solid var(--mt-border); }
 .header-minimal-contact, .header-minimal-contact small { color: var(--mt-text-muted); }
 .header-minimal-contact a { color: var(--mt-text); }
-.header-minimal-back-to-shop-button { border-radius: 999px; }
+.header-minimal-back-to-shop-button { border-radius: 999px; white-space: nowrap; }
+@media (max-width: 575px) { .header-minimal-back-to-shop-button { padding: .4rem .9rem; font-size: var(--mt-text-sm); } }
 
 /* Pruefen + Adresse: Inhalt links, Summe rechts und bleibt beim Scrollen stehen */
 @media (min-width: 992px) {
