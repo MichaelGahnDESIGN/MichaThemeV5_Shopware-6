@@ -1,4 +1,11 @@
-# Version 2.5.15
+# Version 2.5.16
+
+Suchleiste fest oben und Barrierefrei-Icon in MGD Tools.
+
+- MGD Tools Übersicht: Das Icon von MGD Barrierefrei wird wieder angezeigt (Baukasten 1.30.1).
+- MichaThemeV5 Einstellungen: Die Suchleiste mit Einfach/Experte und „Nur geänderte“ bleibt beim Scrollen fest oben, der Inhalt läuft darunter durch.
+
+## Davor: Version 2.5.15
 
 Moderne Kategorieseite und Suchergebnisse.
 

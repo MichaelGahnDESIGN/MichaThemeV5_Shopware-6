@@ -1464,7 +1464,7 @@
     // ==== MGD Tools (Kit 1.30): Menü unter Erweiterungen, Übersicht, Icons, Suche ====
     // jedes MGD-Plugin bringt das Kit mit > Menü, Übersicht + Overrides nur einmal (window-Flag)
     var TOOLS_NAV = 'mgd-tools';
-    var KIT_VERSION_TOOLS = '1.30.0';
+    var KIT_VERSION_TOOLS = '1.30.1';
     var TOOLS_MODULE = 'mgd-tools';
     // technischer Name > Kit-Produkt + Icon. Bekannte Shopware-Plugins, Rest bekommt das MGD-Zeichen
     var TOOLS = {
@@ -1498,6 +1498,20 @@
         }
         // unbekanntes Plugin von MGD > neutrales Zeichen, fremde Plugins bleiben unberührt
         return /michael gahn/i.test(String(author || '')) ? { product: '', icon: 'mgd' } : null;
+    }
+
+    // Plugin-Icon aus der DB: Typ am Anfang erkennen, Barrierefrei liefert SVG statt PNG (sonst kaputtes Bild)
+    var TOOLS_MIME = [['iVBOR', 'image/png'], ['/9j/', 'image/jpeg'], ['R0lG', 'image/gif'], ['UklG', 'image/webp'], ['PHN2', 'image/svg+xml'], ['PD94', 'image/svg+xml'], ['PCEt', 'image/svg+xml']];
+    function toolsImgSrc(b64, key) {
+        var raw = String(b64 || '').replace(/\s+/g, '');
+        if (raw && /^[A-Za-z0-9+\/]+={0,2}$/.test(raw)) {
+            for (var i = 0; i < TOOLS_MIME.length; i++) {
+                if (raw.indexOf(TOOLS_MIME[i][0]) === 0) {
+                    return 'data:' + TOOLS_MIME[i][1] + ';base64,' + raw;
+                }
+            }
+        }
+        return toolsIcon(key);
     }
 
     // SVG als data-URI für <img>, 96px damit es scharf bleibt
@@ -1670,7 +1684,7 @@
                         page = '';
                     }
                     return { id: p.id, name: p.name, label: p.label || p.name, version: p.version, active: !!p.active,
-                        installed: !!p.installedAt, page: page, img: p.icon ? 'data:image/png;base64,' + p.icon : toolsIcon(info.icon) };
+                        installed: !!p.installedAt, page: page, img: toolsImgSrc(p.icon, info.icon) };
                 });
             }).catch(function () { vm.plugins = []; }).finally(function () { vm.loading = false; });
         }
@@ -1754,7 +1768,7 @@
         } catch (e) { /* nie die Admin killen */ }
     }
 
-    var api = { PRODUCT: PRODUCT, TOOLS: TOOLS, toolsIcon: toolsIcon, toolsFilter: toolsFilter, toolsInfo: toolsInfo, colorBind: colorBind, MODULE: MODULE, TEXTS: TEXTS, CATALOG_CSS: CATALOG_CSS, isLink: isLink, detailsUrl: detailsUrl, isTheme: isTheme, priceLabel: priceLabel, mediaName: mediaName, isDataUri: isDataUri, normalize: normalize, component: component };
+    var api = { PRODUCT: PRODUCT, TOOLS: TOOLS, toolsIcon: toolsIcon, toolsImgSrc: toolsImgSrc, toolsFilter: toolsFilter, toolsInfo: toolsInfo, colorBind: colorBind, MODULE: MODULE, TEXTS: TEXTS, CATALOG_CSS: CATALOG_CSS, isLink: isLink, detailsUrl: detailsUrl, isTheme: isTheme, priceLabel: priceLabel, mediaName: mediaName, isDataUri: isDataUri, normalize: normalize, component: component };
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = api;
     }

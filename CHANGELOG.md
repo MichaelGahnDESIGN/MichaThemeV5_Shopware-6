@@ -1,5 +1,10 @@
 # Änderungen
 
+## [2.5.16] - 2026-12-15
+
+- MGD Tools Übersicht: Das Icon von MGD Barrierefrei wird wieder angezeigt (Baukasten 1.30.1).
+- MichaThemeV5 Einstellungen: Die Suchleiste mit Einfach/Experte und „Nur geänderte“ bleibt beim Scrollen fest oben, der Inhalt läuft darunter durch.
+
 ## [2.5.15] - 2026-12-15
 
 - Kategorieseite: Der Titel der Kategorie steht groß oben, auch wenn im Erlebniswelt-Element kein Text eingetragen ist.
