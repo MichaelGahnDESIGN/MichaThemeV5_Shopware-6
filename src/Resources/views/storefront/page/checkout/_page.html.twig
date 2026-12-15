@@ -1,0 +1,25 @@
+{% sw_extends '@Storefront/storefront/page/checkout/_page.html.twig' %}
+
+{# Kasse 2.5.22: Schrittleiste Warenkorb > Kasse > Bestaetigung ueber Adresse, Pruefen und Fertig. Nur Aussehen, Formulare bleiben von Shopware #}
+{% block page_checkout_container %}
+    {% set mtRoute = app.request.attributes.get('_route') %}
+    {% set mtStep = mtRoute in ['frontend.checkout.register.page', 'frontend.checkout.confirm.page'] ? 2 : (mtRoute == 'frontend.checkout.finish.page' ? 3 : 0) %}
+    {% if mtStep > 0 %}
+        {% set mtDe = (context.languageInfo.localeCode ?? 'de-DE') starts with 'de' %}
+        {% set mtSteps = mtDe ? ['Warenkorb', 'Kasse', 'Bestätigung'] : ['Cart', 'Checkout', 'Confirmation'] %}
+        <ol class="mt-kprog" aria-label="{{ mtDe ? 'Bestellschritte' : 'Order steps' }}">
+            {% for mtName in mtSteps %}
+                {% set mtNr = loop.index %}
+                {% set mtState = mtNr < mtStep ? 'done' : (mtNr == mtStep ? 'now' : 'next') %}
+                <li class="mt-kprog__s is-{{ mtState }}"{% if mtState == 'now' %} aria-current="step"{% endif %}>
+                    {% if mtNr == 1 and mtStep == 2 %}
+                        <a href="{{ path('frontend.checkout.cart.page') }}"><span class="mt-kprog__n" aria-hidden="true">{{ mtNr }}</span><span class="mt-kprog__t">{{ mtName }}</span></a>
+                    {% else %}
+                        <span class="mt-kprog__n" aria-hidden="true">{{ mtNr }}</span><span class="mt-kprog__t">{{ mtName }}</span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+    {{ parent() }}
+{% endblock %}

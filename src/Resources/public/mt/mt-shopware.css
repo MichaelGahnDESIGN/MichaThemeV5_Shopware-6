@@ -810,3 +810,80 @@ hr, .border, .border-top, .border-bottom { border-color: var(--mt-border) !impor
 .mt-404__search .btn { border-radius: 999px; min-height: 44px; padding-inline: 1.25rem; }
 .mt-404__home { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem; border: 1px solid var(--mt-text); border-radius: 999px; color: var(--mt-text); font-weight: 700; text-decoration: none; }
 .mt-404__home:hover { background: var(--mt-text); color: var(--mt-bg); }
+
+/* Kasse 2.5.22 - Schrittleiste, Pruefen zweispaltig mit Summe rechts, ruhige Flaechen statt Rahmen-Karten, Auswahl als Zeilen. Nur Aussehen, Formulare + Texte bleiben von Shopware */
+.mt-kprog { display: flex; align-items: center; gap: .5rem; list-style: none; margin: 0 0 1.75rem; padding: 0; font-size: var(--mt-text-sm); }
+.mt-kprog__s { display: flex; align-items: center; gap: .5rem; color: var(--mt-text-muted); }
+.mt-kprog__s + .mt-kprog__s::before { content: ""; width: clamp(1.5rem, 6vw, 4rem); height: 1px; background: var(--mt-border-strong); margin-right: .25rem; }
+.mt-kprog__s a { display: inline-flex; align-items: center; gap: .5rem; color: inherit; text-decoration: none; min-height: 44px; }
+.mt-kprog__s a:hover .mt-kprog__t { text-decoration: underline; text-underline-offset: 3px; }
+.mt-kprog__n { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--mt-border-strong); border-radius: 999px; font-weight: 700; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.mt-kprog__s.is-now { color: var(--mt-text); font-weight: 700; }
+.mt-kprog__s.is-now .mt-kprog__n { background: var(--mt-text); border-color: var(--mt-text); color: var(--mt-bg); }
+.mt-kprog__s.is-done { color: var(--mt-text); }
+/* fertig = Haken statt Zahl */
+.mt-kprog__s.is-done .mt-kprog__n { font-size: 0; border-color: var(--mt-text); }
+.mt-kprog__s.is-done .mt-kprog__n::before { content: ""; width: .8rem; height: .8rem; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+@media (max-width: 600px) { .mt-kprog__s:not(.is-now) .mt-kprog__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+.checkout > .mt-kprog { margin-top: .5rem; }
+
+/* schlanker Kassen-Kopf: Kontakt lesbar, Zurueck-Knopf als ruhige Pille */
+.header-minimal-contact, .header-minimal-contact small { color: var(--mt-text-muted); }
+.header-minimal-contact a { color: var(--mt-text); }
+.header-minimal-back-to-shop-button { border-radius: 999px; }
+
+/* Pruefen + Adresse: Inhalt links, Summe rechts und bleibt beim Scrollen stehen */
+@media (min-width: 992px) {
+  .is-act-confirmpage .checkout .checkout-main { flex: 0 0 auto; width: 66.666%; margin-left: 0; }
+  .is-act-confirmpage .checkout .checkout-aside { flex: 0 0 auto; width: 33.333%; margin-left: 0; }
+  .is-act-confirmpage .checkout .checkout-aside, .is-act-checkoutregisterpage .checkout .checkout-aside { position: sticky; top: 1.5rem; align-self: flex-start; }
+}
+.is-act-confirmpage .confirm-main-header, .is-act-checkoutregisterpage .address-main-header, .is-act-finishpage .finish-header { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); letter-spacing: -.02em; }
+.is-act-confirmpage .confirm-main-header-item-counter { font-size: 1rem !important; font-weight: 400 !important; color: var(--mt-text-muted) !important; }
+
+/* Bereiche: ruhige Flaeche ohne Rahmen, Titel fett ohne Linie (keine Karte in Karte) */
+.checkout .checkout-card, .checkout .register-card, .checkout .login-card, .checkout .confirm-product > .card { border: 0; border-radius: var(--mt-r-lg); background: var(--mt-surface-2); box-shadow: none; }
+.checkout .checkout-card .card-title, .checkout .register-card .card-title, .checkout .login-card .card-title, .checkout .register-form legend, .checkout .register-personal legend { border-bottom: 0; padding-bottom: 0; margin-bottom: .75rem; font-size: 1.125rem; font-weight: 700; color: var(--mt-text); }
+.checkout .checkout-card .card-body, .checkout .register-card .card-body { padding: 1.25rem; }
+.checkout .confirm-address .address, .checkout .confirm-address-billing p { color: var(--mt-text); line-height: 1.6; }
+.checkout .card-actions .btn, .checkout .confirm-address .btn-light { min-height: 40px; border: 1px solid var(--mt-border-strong); border-radius: 999px; background: transparent; color: var(--mt-text); font-weight: 700; }
+.checkout .card-actions .btn:hover, .checkout .confirm-address .btn-light:hover { border-color: var(--mt-text); background: transparent; color: var(--mt-text); }
+.checkout .register-login-collapse-toogle a, .checkout .btn-link-inline { color: var(--mt-text); text-decoration: underline; text-underline-offset: 3px; }
+.checkout .register-login-collapse-toogle .icon svg use { fill: currentColor; }
+
+/* Zahl- und Versandart: ruhige Zeilen, gewaehlte Zeile mit Rahmen in Textfarbe, Punkt in Textfarbe statt Rot */
+.checkout .payment-methods, .checkout .shipping-methods { display: grid; gap: .5rem; }
+.checkout .payment-method, .checkout .shipping-method { border: 1px solid var(--mt-border); border-radius: var(--mt-r); background: var(--mt-surface); }
+.checkout .payment-method:has(.payment-method-input:checked), .checkout .shipping-method:has(.shipping-method-input:checked) { border-color: var(--mt-text); box-shadow: inset 0 0 0 1px var(--mt-text); }
+.checkout .payment-method .payment-form-group, .checkout .shipping-method .shipping-form-group, .checkout .payment-method .form-group, .checkout .shipping-method .form-group { margin: 0; }
+.checkout .payment-method .form-check, .checkout .shipping-method .form-check { display: flex; align-items: flex-start; gap: .75rem; min-height: 52px; margin: 0; padding: .875rem 1rem; }
+.checkout .payment-method .form-check-input, .checkout .shipping-method .form-check-input { flex: none; float: none; margin: .15rem 0 0; }
+.checkout .payment-method-label, .checkout .shipping-method-label { flex: 1; cursor: pointer; }
+.checkout .payment-method-description p, .checkout .shipping-method-description p { color: var(--mt-text-muted); }
+.checkout .form-check-input[type="radio"] { width: 1.25rem; height: 1.25rem; border-color: var(--mt-border-strong); background-color: var(--mt-surface); }
+.checkout .form-check-input[type="radio"]:checked { border-color: var(--mt-text); background-color: var(--mt-text); background-image: radial-gradient(circle, var(--mt-bg) 0 30%, transparent 32%); }
+.checkout .confirm-payment-current.is-invalid, .checkout .confirm-shipping-current.is-invalid { font-weight: 700; }
+
+/* Haekchen (AGB, Widerruf, Konto anlegen): 20px, Haken in Textfarbe, Fokus sichtbar */
+.checkout .form-check-input[type="checkbox"] { width: 1.25rem; height: 1.25rem; margin-top: .1rem; border: 1px solid var(--mt-border-strong); border-radius: 4px; background-color: var(--mt-surface); }
+.checkout .form-check-input[type="checkbox"]:checked { border-color: var(--mt-text); background-color: var(--mt-text); }
+.checkout .form-check-input:focus-visible { outline: var(--mt-focus-width, 2px) solid var(--mt-focus); outline-offset: 2px; box-shadow: none; }
+.checkout .confirm-tos .form-check { display: flex; align-items: flex-start; gap: .625rem; padding-left: 0; margin-top: .75rem; }
+.checkout .confirm-tos .form-check-input { float: none; margin-left: 0; flex: none; }
+.checkout .confirm-tos .revocation-notice { color: var(--mt-text-muted); margin-bottom: 0; }
+.checkout .confirm-tos .form-check-input.is-invalid, .checkout .form-check-input.is-invalid { border-color: var(--mt-danger); border-width: 2px; }
+.checkout .form-check-input.is-invalid ~ .form-check-label, .checkout .form-check-input.is-invalid ~ .custom-control-label { color: var(--mt-danger); font-weight: 700; }
+
+/* Felder: Fehler mit Rahmen + fettem Text am Feld (nicht nur Farbe) */
+.checkout .form-control, .checkout .form-select { min-height: 48px; border-radius: var(--mt-r); }
+.checkout .form-control.is-invalid, .checkout .form-select.is-invalid, .checkout .was-validated .form-control:invalid { border-width: 2px; border-color: var(--mt-danger); }
+.checkout .invalid-feedback, .checkout .form-field-feedback { color: var(--mt-danger); font-weight: 700; }
+
+/* Summe rechts: Bestellen-Knopf rund in Textfarbe. Text bleibt "Zahlungspflichtig bestellen" von Shopware */
+.checkout #confirmFormSubmit, .checkout .register-submit .btn-primary, .checkout .register-form .btn-primary[type="submit"] { min-height: 56px; border: 1px solid var(--mt-text); border-radius: 999px; background: var(--mt-text); color: var(--mt-bg); font-weight: 700; }
+.checkout #confirmFormSubmit:hover, .checkout #confirmFormSubmit:focus-visible, .checkout .register-submit .btn-primary:hover, .checkout .register-form .btn-primary[type="submit"]:hover { border-color: var(--mt-text); background: color-mix(in srgb, var(--mt-text) 85%, var(--mt-bg)); color: var(--mt-bg); }
+.checkout #confirmFormSubmit:focus-visible { outline: var(--mt-focus-width, 2px) solid var(--mt-focus); outline-offset: 2px; }
+
+/* Fertig-Seite: Danke gross, Eckdaten ruhig */
+.is-act-finishpage .finish-teaser { font-size: var(--mt-text-lg); }
+.is-act-finishpage .finish-ordernumber { font-weight: 700; }

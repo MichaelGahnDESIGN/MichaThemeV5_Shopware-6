@@ -1,7 +1,11 @@
-# Version 2.5.21
+# Version 2.5.22
+
+Kasse: Schrittleiste Warenkorb, Kasse, Bestätigung, beim Prüfen Inhalt links und Summe rechts, die beim Scrollen stehen bleibt. Ruhige Flächen statt Rahmen-Karten, Zahl- und Versandarten als ruhige Zeilen, große Häkchen, Fehler deutlich am Feld, Bestell-Knopf rund in Textfarbe. Ablauf, Pflichtangaben, Knopftext „Zahlungspflichtig bestellen“ und die Häkchen bleiben unverändert.
+
+
+## Davor: Version 2.5.21
 
 Inhaltsseiten und 404: lange Texte aus den Erlebniswelten (ab 4 Zwischenüberschriften) bekommen ein ruhiges Lese-Layout mit Liste „Auf dieser Seite“, Tabellen am Handy wischbar; Fehlerseite 404 mit großer Suche, Hauptkategorien als Pillen und „Zur Startseite“. Eigenes 404-Layout aus den Einstellungen hat weiter Vorrang.
-
 
 ## Davor: Version 2.5.20
 
