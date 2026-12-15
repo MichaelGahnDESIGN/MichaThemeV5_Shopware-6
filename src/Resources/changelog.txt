@@ -1,5 +1,10 @@
 # Änderungen
 
+## [2.5.12] - 2026-12-15
+
+- Produktgalerie: großes quadratisches Bild, runde Pfeile im Bild, klare Vorschaubilder mit Rahmen am aktiven Bild. Am Handy schmale Punkte statt Kreisen.
+- Kaufkasten: „Liefertermin“ bricht am Handy nicht mehr mitten im Wort um.
+
 ## [2.5.11] - 2026-12-15
 
 - MGD Tools: „Konto verbinden“ gibt jetzt Rückmeldung. Der Bestätigen-Link öffnet einen eigenen Tab, die Seite bleibt offen und zeigt danach ein Fenster „Erfolgreich verbunden“ (grüner Haken) oder „Upsi“ mit „Noch einmal verbinden“.
