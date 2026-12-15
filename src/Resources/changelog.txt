@@ -1,5 +1,11 @@
 # Änderungen
 
+## [2.5.23] - 2026-12-16
+
+- Produktbilder im Dunkeln auf hellgrauer Fläche mit runden Ecken, leicht gedimmt
+- Deutlicher roter Fokus-Rahmen, kein weißes Aufblitzen, dunkle Auswahllisten und Scrollbalken
+- Karten-Hover als feine Linie statt Schatten, Teilen-Knöpfe lesbar, Sprunglinks oben ohne Bootstrap-Blau
+
 ## [2.5.22] - 2026-12-15
 
 

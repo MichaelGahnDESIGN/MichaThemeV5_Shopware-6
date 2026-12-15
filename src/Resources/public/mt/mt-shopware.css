@@ -891,3 +891,28 @@ hr, .border, .border-top, .border-bottom { border-color: var(--mt-border) !impor
 /* Fertig-Seite: Danke gross, Eckdaten ruhig */
 .is-act-finishpage .finish-teaser { font-size: var(--mt-text-lg); }
 .is-act-finishpage .finish-ordernumber { font-weight: 700; }
+
+/* Dunkel-Feinschliff 2.5.23 */
+/* kein weißes Aufblitzen: html bekommt gleich die Seitenfarbe */
+html { background-color: var(--mt-bg); }
+/* Fokus im Dunkeln rot (Akzent-Text), Scrollbalken dunkel */
+:root[data-theme="dark"] { --mt-focus: var(--mt-accent-text); scrollbar-color: var(--mt-border-strong) var(--mt-bg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mt-focus: var(--mt-accent-text); scrollbar-color: var(--mt-border-strong) var(--mt-bg); } }
+/* Bildfläche: weiße Packshots auf hellgrauem Grund, leicht gedimmt (Token aus dem Kit, sonst Rückfallwert).
+   Teilen-Plugin: Akzent aufhellen, Farbton aus den Plugin-Einstellungen bleibt. Auswahllisten dunkel, Karten-Hover als Linie statt Schatten */
+:root[data-theme="dark"] .product-image-wrapper, :root[data-theme="dark"] .gallery-slider-item, :root[data-theme="dark"] .gallery-slider-single-image, :root[data-theme="dark"] .line-item-img { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; }
+:root[data-theme="dark"] .product-image-wrapper img, :root[data-theme="dark"] .gallery-slider-item img, :root[data-theme="dark"] .gallery-slider-single-image img, :root[data-theme="dark"] .gallery-slider-thumbnails-image, :root[data-theme="dark"] img.line-item-img, :root[data-theme="dark"] .line-item-img img { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; filter: brightness(.93); }
+:root[data-theme="dark"] .mgd-share { --c: color-mix(in srgb, var(--mgd-share-accent, #c8161a) 55%, #fff); --on: var(--mt-bg); }
+:root[data-theme="dark"] select option, :root[data-theme="dark"] select optgroup { background-color: var(--mt-surface); color: var(--mt-text); }
+:root[data-theme="dark"] .product-box .card:hover { box-shadow: 0 0 0 1px var(--mt-border-strong); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .product-image-wrapper, :root:not([data-theme="light"]) .gallery-slider-item, :root:not([data-theme="light"]) .gallery-slider-single-image, :root:not([data-theme="light"]) .line-item-img { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; }
+  :root:not([data-theme="light"]) .product-image-wrapper img, :root:not([data-theme="light"]) .gallery-slider-item img, :root:not([data-theme="light"]) .gallery-slider-single-image img, :root:not([data-theme="light"]) .gallery-slider-thumbnails-image, :root:not([data-theme="light"]) img.line-item-img, :root:not([data-theme="light"]) .line-item-img img { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; filter: brightness(.93); }
+  :root:not([data-theme="light"]) .mgd-share { --c: color-mix(in srgb, var(--mgd-share-accent, #c8161a) 55%, #fff); --on: var(--mt-bg); }
+  :root:not([data-theme="light"]) select option, :root:not([data-theme="light"]) select optgroup { background-color: var(--mt-surface); color: var(--mt-text); }
+  :root:not([data-theme="light"]) .product-box .card:hover { box-shadow: 0 0 0 1px var(--mt-border-strong); }
+}
+/* Sprunglinks oben: Shopware nimmt Bootstrap-Blau, im Dunkeln unlesbar > Textfarbe als Fläche */
+.skip-to-content.bg-primary-subtle { background-color: var(--mt-text) !important; }
+.skip-to-content .skip-to-content-link { color: var(--mt-bg) !important; outline-color: var(--mt-bg); }
+

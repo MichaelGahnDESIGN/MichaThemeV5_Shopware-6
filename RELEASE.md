@@ -1,7 +1,14 @@
-# Version 2.5.22
+# Version 2.5.23
+
+Dunkelmodus-Feinschliff
+
+- Produktbilder im Dunkeln auf hellgrauer Fläche mit runden Ecken, leicht gedimmt
+- Deutlicher roter Fokus-Rahmen, kein weißes Aufblitzen, dunkle Auswahllisten und Scrollbalken
+- Karten-Hover als feine Linie statt Schatten, Teilen-Knöpfe lesbar, Sprunglinks oben ohne Bootstrap-Blau
+
+## Davor: Version 2.5.22
 
 Kasse: Schrittleiste Warenkorb, Kasse, Bestätigung, beim Prüfen Inhalt links und Summe rechts, die beim Scrollen stehen bleibt. Ruhige Flächen statt Rahmen-Karten, Zahl- und Versandarten als ruhige Zeilen, große Häkchen, Fehler deutlich am Feld, Bestell-Knopf rund in Textfarbe. Ablauf, Pflichtangaben, Knopftext „Zahlungspflichtig bestellen“ und die Häkchen bleiben unverändert.
-
 
 ## Davor: Version 2.5.21
 
