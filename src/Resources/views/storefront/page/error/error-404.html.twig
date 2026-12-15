@@ -1,0 +1,26 @@
+{% sw_extends '@Storefront/storefront/page/error/error-404.html.twig' %}
+
+{# 404 ohne Sackgasse: Suche, Hauptkategorien als Pillen (> ErrorCategoriesSubscriber), Startseite. Eigenes 404-Layout aus den Einstellungen hat Vorrang (rendert Shopware selbst) #}
+{% block not_found_error_content %}
+    {% set mtCats = mtErrorCats ?? [] %}
+    <div class="container mt-404">
+        <p class="mt-404__num" aria-hidden="true">404</p>
+        <h1>{{ 'general.404ErrorPageHeader'|trans|sw_sanitize }}</h1>
+        <p class="mt-404__text">{{ 'general.404ErrorDescription'|trans|sw_sanitize }}</p>
+        <form class="mt-404__search" action="{{ path('frontend.search.page') }}" method="get" role="search">
+            <label class="visually-hidden" for="mt-search-404">{{ 'header.searchPlaceholder'|trans|striptags }}</label>
+            <input type="search" id="mt-search-404" name="search" class="form-control" placeholder="{{ 'header.searchPlaceholder'|trans|striptags }}">
+            <button type="submit" class="btn btn-primary">{{ 'header.searchButton'|trans|striptags }}</button>
+        </form>
+        {% if mtCats|length > 0 %}
+            <nav class="mt-404__cats" aria-label="{{ 'general.mainNavigation'|trans|striptags }}">
+                <ul role="list">
+                    {% for mtCat in mtCats %}<li><a href="{{ category_url(mtCat) }}">{{ mtCat.translated.name }}</a></li>{% endfor %}
+                </ul>
+            </nav>
+        {% endif %}
+        {% block not_found_error_return %}
+            <p><a class="mt-404__home" href="{{ path('frontend.home.page') }}">{{ 'general.404ErrorReturn'|trans|sw_sanitize }}</a></p>
+        {% endblock %}
+    </div>
+{% endblock %}

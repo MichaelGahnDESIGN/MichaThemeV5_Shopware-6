@@ -12,6 +12,11 @@
             <argument type="service" id="Shopware\Core\Content\Category\Service\NavigationLoader"/>
             <tag name="kernel.event_subscriber"/>
         </service>
+        <!-- 404: Hauptkategorien als Pillen -->
+        <service id="MichaThemeV5\Subscriber\ErrorCategoriesSubscriber">
+            <argument type="service" id="Shopware\Core\Content\Category\Service\NavigationLoader"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
         <service id="MichaThemeV5\Twig\LicenseExtension">
             <argument type="service" id="request_stack"/>
             <argument type="service" id="cache.object"/>

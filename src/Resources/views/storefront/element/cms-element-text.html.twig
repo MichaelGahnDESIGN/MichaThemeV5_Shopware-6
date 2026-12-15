@@ -1,0 +1,6 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-text.html.twig' %}
+
+{# Lese-Layout: ab 4 Zwischenueberschriften rahmt mt-buybox.js den Text ein und baut "Auf dieser Seite", kurze Texte bleiben wie sie sind #}
+{% block element_text_inner %}
+    <div data-mt-prose>{{ parent() }}</div>
+{% endblock %}
