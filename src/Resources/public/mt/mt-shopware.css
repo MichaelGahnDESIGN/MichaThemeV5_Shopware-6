@@ -677,3 +677,42 @@ hr, .border, .border-top, .border-bottom { border-color: var(--mt-border) !impor
   body:has(mgd-barrierefrei) .mt-cart-bar { padding-left: 5.25rem; }
 }
 @media (prefers-reduced-motion: reduce) { .mt-cart-bar { transition: none; } }
+
+/* Konto + Login 2.5.18 - ruhige Flaechen, grosse Felder, Pillen am Handy. Nur Aussehen, Ablaeufe bleiben */
+.account-register .card, .account-overview .card, .account-content-main .card { border: 0; box-shadow: none; }
+.account-register .login-card { background: transparent; }
+.account-register .login-card .card-body { padding: 0; }
+.account-register .register-card { background: var(--mt-surface-2); border-radius: var(--mt-r-lg); }
+.account-register .card-title, .account-content-main .card-title { font-size: var(--mt-text-lg, 1.25rem); font-weight: 700; border: 0; padding-bottom: 0; }
+.account-register .form-control, .account-register .form-select, .account-content-main .form-control, .account-content-main .form-select { min-height: 48px; border-radius: var(--mt-r); }
+.account-register .login-advantages { margin-top: 1.5rem; padding: 1.25rem; border-radius: var(--mt-r-lg); background: var(--mt-surface-2); }
+.account-register .login-advantages ul { padding-left: 1.1rem; color: var(--mt-text-muted); }
+.account-register .login-password-recover a { color: var(--mt-text-muted); }
+/* Knoepfe im Konto: Textfarbe, rund */
+.account-register .btn-primary, .account-content-main .btn-primary { min-height: 48px; padding-inline: 1.5rem; border: 1px solid var(--mt-text); border-radius: 999px; background: var(--mt-text); color: var(--mt-bg); font-weight: 700; }
+.account-register .btn-primary:hover, .account-content-main .btn-primary:hover, .account-register .btn-primary:focus-visible, .account-content-main .btn-primary:focus-visible { background: color-mix(in srgb, var(--mt-text) 85%, var(--mt-bg)); border-color: color-mix(in srgb, var(--mt-text) 85%, var(--mt-bg)); color: var(--mt-bg); }
+.account-register .login-submit .btn-primary { width: 100%; }
+.account-content-main .btn-light, .account-content-main .btn-outline-primary, .account-content-main .btn-secondary { border-radius: 999px; }
+/* Augen-Knopf am Passwort */
+.mt-pw { position: relative; }
+.mt-pw > input[data-mt-pw] { padding-right: 3rem; }
+.mt-pw__btn { position: absolute; right: .25rem; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--mt-text-muted); cursor: pointer; }
+.mt-pw__btn:hover, .mt-pw__btn[aria-pressed="true"] { color: var(--mt-text); background: var(--mt-surface-2); }
+/* Konto-Seitenleiste: schlichte Liste, aktive Zeile mit zarter Flaeche */
+.account-content-aside .account-aside { border: 0; background: transparent; }
+.account-content-aside .account-aside-list-group .list-group-item { border: 0; border-radius: var(--mt-r); }
+.account-content-aside .account-aside-item.is-active, .account-content-aside .account-aside-item.active { background: var(--mt-surface-2); color: var(--mt-text); font-weight: 700; }
+/* Uebersicht: Begruessung gross, Karten als ruhige Flaechen */
+.account-welcome { background: transparent; border: 0; padding: 0; margin-bottom: 1.5rem; }
+.account-welcome h1 { font-size: var(--mt-text-xl, 1.75rem); }
+.account-overview .account-overview-card .card { background: var(--mt-surface-2); border-radius: var(--mt-r-lg); }
+/* Bestellungen als ruhige Zeilen */
+.account-content-main .order-table, .account-content-main .order-wrapper { border: 0; border-radius: 0; background: transparent; }
+.account-content-main .order-wrapper { border-bottom: 1px solid var(--mt-border); }
+.account-content-main .order-table-header { border: 0; background: transparent; }
+.account-content-main .order-item-status-badge, .account-content-main .badge { border: 1px solid var(--mt-border-strong); border-radius: 999px; background: transparent !important; color: var(--mt-text) !important; font-weight: 400; }
+/* Handy: Bereiche als Pillen */
+.mt-account-pills { display: flex; gap: .5rem; overflow-x: auto; margin: 0 0 1.25rem; padding-bottom: .25rem; scrollbar-width: none; }
+.mt-account-pills::-webkit-scrollbar { display: none; }
+.mt-account-pills a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border: 1px solid var(--mt-border-strong); border-radius: 999px; color: var(--mt-text); text-decoration: none; white-space: nowrap; }
+.mt-account-pills a.is-active { background: var(--mt-text); border-color: var(--mt-text); color: var(--mt-bg); }

@@ -1,5 +1,13 @@
 # Änderungen
 
+## [2.5.18] - 2026-12-15
+
+- Anmelden: großes Formular mit großen Feldern, „Anmelden“ in Textfarbe über die ganze Breite, Augen-Knopf zum Anzeigen des Passworts.
+- Neu registrieren auf ruhiger Fläche daneben, Vorteile einer Registrierung als ruhiger Kasten.
+- Konto: schlichte Liste der Bereiche, aktiver Bereich mit zarter Fläche. Übersicht und Bestellungen als ruhige Flächen und Zeilen, Status als neutrales Schild.
+- Handy: Kontobereiche als wischbare Pillen oben.
+- Anmeldung, Registrierung, Passwort-Regeln und Datenschutz bleiben unverändert.
+
 ## [2.5.17] - 2026-12-15
 
 - Warenkorb: Artikel als ruhige Zeilen mit Trennlinie statt Kasten, Menge als runder Plus/Minus-Regler, Entfernen als runder Knopf.

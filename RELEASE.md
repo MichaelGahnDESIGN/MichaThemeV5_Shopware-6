@@ -1,13 +1,16 @@
-# Version 2.5.17
+# Version 2.5.18
+
+Modernes Konto und Login.
+
+- Anmelden: großes Formular mit großen Feldern, „Anmelden“ in Textfarbe über die ganze Breite, Augen-Knopf zum Anzeigen des Passworts.
+- Neu registrieren auf ruhiger Fläche daneben, Vorteile einer Registrierung als ruhiger Kasten.
+- Konto: schlichte Liste der Bereiche, aktiver Bereich mit zarter Fläche. Übersicht und Bestellungen als ruhige Flächen und Zeilen, Status als neutrales Schild.
+- Handy: Kontobereiche als wischbare Pillen oben.
+- Anmeldung, Registrierung, Passwort-Regeln und Datenschutz bleiben unverändert.
+
+## Davor: Version 2.5.17
 
 Moderner Warenkorb.
-
-- Warenkorb: Artikel als ruhige Zeilen mit Trennlinie statt Kasten, Menge als runder Plus/Minus-Regler, Entfernen als runder Knopf.
-- Zusammenfassung auf ruhiger Fläche, bleibt beim Scrollen unter dem Kopf stehen. „Zur Kasse“ in Textfarbe (hell schwarz, dunkel weiß), auch im Seiten-Warenkorb.
-- Gutscheincode als Link zum Aufklappen.
-- Handy: unten ein fester Streifen mit Gesamtsumme und „Zur Kasse“, verschwindet sobald der echte Knopf sichtbar ist. Macht Platz für den Barrierefrei-Knopf.
-- Leerer Warenkorb: ruhiger gestrichelter Kasten mit „Weiter einkaufen“.
-- Gewährleistungs-Hinweis im Warenkorb ohne Streifen links. Preise, Steuern und Kasse bleiben unverändert.
 
 ## Davor: Version 2.5.16
 

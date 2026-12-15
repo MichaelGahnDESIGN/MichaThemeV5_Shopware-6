@@ -1,0 +1,16 @@
+{% sw_extends '@Storefront/storefront/page/account/_page.html.twig' %}
+
+{# Handy: Kontobereiche als wischbare Pillen oben (Seitenleiste ist dort ausgeblendet) #}
+{% block page_account_main %}
+    {% if context.customer and not context.customer.guest %}
+        {% set mtRoute = app.request.attributes.get('_route') %}
+        <nav class="mt-account-pills d-lg-none" aria-label="{{ 'account.myAccount'|trans|striptags }}">
+            <a href="{{ path('frontend.account.home.page') }}"{% if mtRoute == 'frontend.account.home.page' %} class="is-active" aria-current="page"{% endif %}>{{ 'account.overviewLink'|trans|striptags }}</a>
+            <a href="{{ path('frontend.account.order.page') }}"{% if mtRoute starts with 'frontend.account.order' %} class="is-active" aria-current="page"{% endif %}>{{ 'account.ordersLink'|trans|striptags }}</a>
+            <a href="{{ path('frontend.account.address.page') }}"{% if mtRoute starts with 'frontend.account.address' %} class="is-active" aria-current="page"{% endif %}>{{ 'account.addressLink'|trans|striptags }}</a>
+            <a href="{{ path('frontend.account.profile.page') }}"{% if mtRoute starts with 'frontend.account.profile' %} class="is-active" aria-current="page"{% endif %}>{{ 'account.profileLink'|trans|striptags }}</a>
+            <a href="{{ path('frontend.account.logout.page') }}">{{ 'account.logout'|trans|striptags }}</a>
+        </nav>
+    {% endif %}
+    {{ parent() }}
+{% endblock %}
