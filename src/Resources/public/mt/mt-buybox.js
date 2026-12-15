@@ -92,3 +92,15 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
 })();
+
+// Warenkorb Handy-Leiste: weg sobald der echte "Zur Kasse"-Knopf im Bild ist
+(function () {
+  'use strict';
+  var bar = document.querySelector('[data-mt-cart-bar]');
+  var real = document.querySelector('.checkout-aside .begin-checkout-btn, .wc-proceed-to-checkout .checkout-button, #cart-checkout-btn, [data-mt-cart-proceed]');
+  if (!bar) { return; }
+  // Glas-Effekt (backdrop-filter) an der Summe faengt position:fixed ein > Leiste direkt in den body
+  document.body.appendChild(bar);
+  if (!real || !('IntersectionObserver' in window)) { return; }
+  new IntersectionObserver(function (e) { bar.classList.toggle('is-away', e[0].isIntersecting); }).observe(real);
+})();

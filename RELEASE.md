@@ -1,4 +1,15 @@
-# Version 2.5.16
+# Version 2.5.17
+
+Moderner Warenkorb.
+
+- Warenkorb: Artikel als ruhige Zeilen mit Trennlinie statt Kasten, Menge als runder Plus/Minus-Regler, Entfernen als runder Knopf.
+- Zusammenfassung auf ruhiger Fläche, bleibt beim Scrollen unter dem Kopf stehen. „Zur Kasse“ in Textfarbe (hell schwarz, dunkel weiß), auch im Seiten-Warenkorb.
+- Gutscheincode als Link zum Aufklappen.
+- Handy: unten ein fester Streifen mit Gesamtsumme und „Zur Kasse“, verschwindet sobald der echte Knopf sichtbar ist. Macht Platz für den Barrierefrei-Knopf.
+- Leerer Warenkorb: ruhiger gestrichelter Kasten mit „Weiter einkaufen“.
+- Gewährleistungs-Hinweis im Warenkorb ohne Streifen links. Preise, Steuern und Kasse bleiben unverändert.
+
+## Davor: Version 2.5.16
 
 Suchleiste fest oben und Barrierefrei-Icon in MGD Tools.
 

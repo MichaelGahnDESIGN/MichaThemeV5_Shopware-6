@@ -1,9 +1,55 @@
 {% sw_extends '@Storefront/storefront/page/checkout/cart/index.html.twig' %}
 
+{# Leerer Warenkorb: ruhiger Kasten mit Weg zurueck in den Shop statt blauer Info-Box #}
+{% block page_checkout_container %}
+    {% if page.cart.lineItems.count is same as(0) %}
+        {% set mtDe = (context.languageInfo.localeCode ?? 'de-DE') starts with 'de' %}
+        <div class="mt-cart-empty" role="status">
+            <h1 class="mt-cart-empty__title">{{ 'checkout.cartEmpty'|trans|striptags }}</h1>
+            <p class="mt-cart-empty__text">{{ mtDe ? 'Stöbere in den Kategorien oder nutze die Suche.' : 'Browse the categories or use the search.' }}</p>
+            <a class="btn btn-primary mt-cart-empty__btn" href="{{ path('frontend.home.page') }}">{{ mtDe ? 'Weiter einkaufen' : 'Continue shopping' }}</a>
+        </div>
+
+        {% set messages = app.flashes %}
+        {% if messages.danger|length > 0 %}
+            <div class="flashbags">
+                {% sw_include '@Storefront/storefront/utilities/alert.html.twig' with {
+                    type: 'danger',
+                    list: messages.danger,
+                    announceOnLoad: true,
+                    ariaLive: 'assertive'
+                } %}
+            </div>
+        {% endif %}
+
+        <div class="row mt-4" data-checkout-customer-storage-reset="true">
+            {% sw_include '@Storefront/storefront/component/checkout/add-product-by-number.html.twig' %}
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{# Gutschein einklappbar, damit keiner zum Code-Suchen abspringt #}
+{% block page_checkout_cart_add_promotion %}
+    <details class="mt-coupon">
+        <summary class="mt-coupon__toggle">{{ 'checkout.addPromotionLabel'|trans|striptags }}</summary>
+        {{ parent() }}
+    </details>
+{% endblock %}
+
 {# Gewährleisung Hinweis im Warenkorb (Bestellabschluss macht Shopware ab 6.7.14 selbst) #}
 {% block page_checkout_cart_action_proceed %}
     {% if theme_config('mt-legal-warranty') and theme_config('mt-legal-warranty-text')|trim %}
         <p class="mt-warranty" role="note">{{ theme_config('mt-legal-warranty-text') }}</p>
     {% endif %}
     {{ parent() }}
+    {# Handy: fester Streifen mit Gesamt + Zur Kasse, weg sobald der echte Knopf sichtbar ist > mt-buybox.js #}
+    <div class="mt-cart-bar" data-mt-cart-bar>
+        <div class="mt-cart-bar__sum">
+            <span class="mt-cart-bar__label">{{ 'checkout.summaryTotalPrice'|trans|striptags }}</span>
+            <strong class="mt-cart-bar__price">{{ page.cart.price.totalPrice|currency }}</strong>
+        </div>
+        <a class="btn btn-primary mt-cart-bar__btn" href="{{ path('frontend.checkout.confirm.page') }}">{{ 'checkout.proceedLink'|trans|striptags }}</a>
+    </div>
 {% endblock %}
