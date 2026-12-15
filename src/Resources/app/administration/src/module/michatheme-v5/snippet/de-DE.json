@@ -230,7 +230,8 @@
       "mode": "Darstellung",
       "auto": "Automatisch",
       "light": "Hell",
-      "dark": "Dunkel"
+      "dark": "Dunkel",
+      "autoTitle": "Automatisch (wie dein System)"
     }
   }
 }

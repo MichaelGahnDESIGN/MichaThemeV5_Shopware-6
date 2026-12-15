@@ -1,4 +1,11 @@
-# Version 2.5.19
+# Version 2.5.20
+
+Hell/Dunkel-Umschalter als Icons.
+
+- Kopf der MichaThemeV5-Seiten im Admin: Umschalter Automatisch/Hell/Dunkel als Icons (halber Kreis, Sonne, Mond) statt Wörtern, Name als Hinweis beim Drüberfahren und für Screenreader.
+- Aktiver Knopf deutlicher: weißer Kreis mit rotem Ring (Baukasten 1.31.0).
+
+## Davor: Version 2.5.19
 
 Moderner Footer.
 

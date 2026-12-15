@@ -1,5 +1,10 @@
 # Änderungen
 
+## [2.5.20] - 2026-12-15
+
+- Kopf der MichaThemeV5-Seiten im Admin: Umschalter Automatisch/Hell/Dunkel als Icons (halber Kreis, Sonne, Mond) statt Wörtern, Name als Hinweis beim Drüberfahren und für Screenreader.
+- Aktiver Knopf deutlicher: weißer Kreis mit rotem Ring (Baukasten 1.31.0).
+
 ## [2.5.19] - 2026-12-15
 
 - Footer: ruhige Fläche, Vertrauens-Hinweise als eine Zeile mit feinen Trennlinien und Haken statt einzelner Kästen.

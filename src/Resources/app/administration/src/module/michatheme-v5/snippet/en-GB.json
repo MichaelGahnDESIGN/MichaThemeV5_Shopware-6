@@ -230,7 +230,8 @@
       "mode": "Appearance",
       "auto": "Automatic",
       "light": "Light",
-      "dark": "Dark"
+      "dark": "Dark",
+      "autoTitle": "Automatic (like your system)"
     }
   }
 }
