@@ -1,5 +1,11 @@
 # Änderungen
 
+## [2.5.9] - 2026-12-15
+
+- Produktseite: Varianten (Größe, Farbe) sind jetzt ruhige Knöpfe, mindestens 44 Pixel groß. Nicht lieferbare Varianten bleiben sichtbar, aber durchgestrichen.
+- Kaufkasten direkt über dem Kaufknopf: Preis, Versand (wird an der Kasse berechnet, mit Link zur Versandseite), Gesamt (Preis mal Menge, nicht bei Staffelpreisen) und der voraussichtliche Liefertermin als Datum aus der Lieferzeit des Artikels.
+- Am Handy bleibt unten eine feste Kaufleiste mit Preis und Knopf. Sie klappt weg, sobald der echte Kaufknopf zu sehen ist. Schalter: Theme-Einstellung „Fixierter Warenkorb-Button auf dem Handy“.
+
 ## [2.5.8] - 2026-12-15
 
 - MGD Tools: Unter „Weitere Plugins“ steht jetzt auch das Theme (Kategorie „Template“, Details im neuen Tab, nie ein Installieren-Knopf). Der Umschalter Automatisch / Hell / Dunkel zeigt Icons (halber Kreis, Sonne, Mond).

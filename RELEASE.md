@@ -1,4 +1,12 @@
-# Version 2.5.8
+# Version 2.5.9
+
+Neue Produktseite: Varianten als Knöpfe, Kaufkasten am Knopf, Kaufleiste am Handy.
+
+- Produktseite: Varianten (Größe, Farbe) sind jetzt ruhige Knöpfe, mindestens 44 Pixel groß. Nicht lieferbare Varianten bleiben sichtbar, aber durchgestrichen.
+- Kaufkasten direkt über dem Kaufknopf: Preis, Versand (wird an der Kasse berechnet, mit Link zur Versandseite), Gesamt (Preis mal Menge, nicht bei Staffelpreisen) und der voraussichtliche Liefertermin als Datum aus der Lieferzeit des Artikels.
+- Am Handy bleibt unten eine feste Kaufleiste mit Preis und Knopf. Sie klappt weg, sobald der echte Kaufknopf zu sehen ist. Schalter: Theme-Einstellung „Fixierter Warenkorb-Button auf dem Handy“.
+
+## Davor: Version 2.5.8
 
 MGD Tools mit Theme-Karte und Icons, neuer Baukasten.
 

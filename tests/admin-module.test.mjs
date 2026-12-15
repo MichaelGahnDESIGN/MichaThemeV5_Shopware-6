@@ -101,7 +101,10 @@ test('Kern: Logik und Farbwähler sind die Generator-Dateien (nicht von Hand ge�
 
 test('Adapter-CSS 0.5.3: Karten, Glas, Breite nur über --mt-Variablen, Glas mit Rückfall', () => {
     const css = read(root + 'src/Resources/public/mt/mt-shopware.css');
-    const tail = css.slice(css.indexOf('Inhaltsbreite (Option container_width)'));
+    // nur der Block Breite/Karten/Glas, spaetere Bloecke (Kopf, Produktseite) brauchen !important bzw. Bewegung
+    const from = css.indexOf('Inhaltsbreite (Option container_width)');
+    const to = css.indexOf('/* Header 2.5.6', from);
+    const tail = css.slice(from, to > from ? to : undefined);
     for (const v of ['narrow', 'wide']) assert.ok(tail.includes('data-mt-container="' + v + '"'));
     for (const v of ['flat', 'elevated']) assert.ok(tail.includes('data-mt-cards="' + v + '"'));
     assert.ok(tail.includes('data-mt-surface="glass"'));

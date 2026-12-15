@@ -545,7 +545,7 @@ hr, .border, .border-top, .border-bottom { border-color: var(--mt-border) !impor
 :root:not([data-mt-listing="list"]) .product-box .mt-fav-toggle--card { top: calc(1rem + (100cqw - 2rem) * var(--mt-ratio-h) - 44px - .5rem); right: 1.5rem; }
 :root:not([data-mt-listing="list"]) .product-box .mt-fav-toggle--with-wishlist { right: 4.25rem; }
 
-/* Produktseite 2.5.8 - Varianten als ruhige Knoepfe, Kaufkasten ueber dem Knopf, Handy-Leiste weg wenn Knopf sichtbar */
+/* Produktseite 2.5.9 - Varianten als ruhige Knoepfe, Kaufkasten ueber dem Knopf, Handy-Leiste weg wenn Knopf sichtbar */
 .product-detail-configurator-option-label { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 1rem; border: 1px solid var(--mt-border-strong, var(--mt-border)); border-radius: var(--mt-r); background: var(--mt-surface); color: var(--mt-text); font-weight: 400; box-shadow: none; }
 .product-detail-configurator-option-label:hover { border-color: var(--mt-text); }
 .product-detail-configurator-option-input:checked + .product-detail-configurator-option-label { border: 2px solid var(--mt-text); font-weight: 700; background: var(--mt-surface); color: var(--mt-text); }
