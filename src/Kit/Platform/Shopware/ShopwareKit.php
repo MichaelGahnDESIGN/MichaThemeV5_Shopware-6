@@ -8,6 +8,7 @@ use MichaThemeV5\Kit\Install\{CallbackStore, CurlTransport, InstallClient, Trans
 use MichaThemeV5\Kit\Account\{Account, AccountFiles};
 use MichaThemeV5\Kit\Catalog\{MediaCache, Recommendations};
 use MichaThemeV5\Kit\License\{CurlPost, HttpPost, LicenseClient};
+use MichaThemeV5\Kit\Config\ConfigService;
 
 // Einstieg für Shopware-Plugins (docs/PLUGIN-BAUKASTEN.md, Kapitel Shopware). Wird per services.xml gebaut
 // Zustand in der SystemConfig unter <Technischer Name>.config.*
@@ -18,7 +19,7 @@ final class ShopwareKit
     public const VERSION_RE = '/^[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}$/D';
 
     // alles was das Kit in der SystemConfig ablegt
-    public const CONFIG_NAMES = ['installState', 'installReport', 'mgdKitUpdates', 'mgdKitRecommendations', 'mgdKitLicense', 'mgdKitAccount', 'mgdKitIntegrity'];
+    public const CONFIG_NAMES = ['installState', 'installReport', 'mgdKitUpdates', 'mgdKitRecommendations', 'mgdKitLicense', 'mgdKitAccount', 'mgdKitIntegrity', 'mgdKitConfigSnaps'];
 
     private ?ApiHandler $handler = null;
     // eigener Reiter "Lizenzen" (Theme), kommt per <call> aus services.xml. Konstruktor bleibt wie er ist
@@ -51,6 +52,36 @@ final class ShopwareKit
             throw new \InvalidArgumentException('Produkt oder technischer Name ungültig.');
         }
         $this->rootDir = $rootDir !== '' ? $rootDir : $technicalName;
+    }
+
+    // Konfiguration sichern: Katalog-Datei, '' = Standardort src/Resources/config/optionen.json
+    private string $configCatalog = '';
+    private ?\Closure $configSanitize = null;
+
+    public function setConfig(string $catalogFile, ?\Closure $sanitize = null): void
+    {
+        $this->configCatalog = $catalogFile;
+        $this->configSanitize = $sanitize;
+    }
+
+    /** ohne Katalog-Datei ist der Baustein aus */
+    public function configApi(): ConfigApi
+    {
+        $svc = null;
+        $version = '';
+        try {
+            $file = $this->configCatalog !== '' ? $this->configCatalog : dirname(__DIR__, 3) . '/Resources/config/optionen.json';
+            $cat = ConfigService::catalogFrom($file, $this->product);
+            $version = (string) ($this->shop->plugin($this->technicalName)['version'] ?? '');
+            if ($cat !== null && preg_match(self::VERSION_RE, $version) === 1) {
+                $svc = new ConfigService($cat, new ConfigStoreShopware($this->shop, $this->technicalName, $cat),
+                    fn (string $e): bool => $this->allows($e), $this->configSanitize);
+            }
+        } catch (\Throwable) {
+            $svc = null;
+        }
+
+        return new ConfigApi($svc, $version);
     }
 
     public function setOwnPro(bool $on): void

@@ -26,6 +26,11 @@ final class UpdateService
         $this->clock = $clock ?? static fn (): int => time();
     }
 
+    public function downloadKey(string $url): ?string
+    {
+        return $this->client?->downloadKey($url);
+    }
+
     /** null = Server weg, Datei kaputt oder root_dir passt nicht */
     public function info(bool $fresh = false): ?UpdateInfo
     {
@@ -60,7 +65,7 @@ final class UpdateService
             'installed' => $installed,
             'newest' => $u?->version ?? '',
             'newer' => $u !== null && $u->isNewerThan($installed),
-            'downloadUrl' => $u?->downloadUrl ?? '',
+            'downloadUrl' => $u === null ? '' : ($u->platform ? PluginUpdater::FALLBACK_URL : $u->downloadUrl),
             'changelog' => $u?->changelog ?? '',
             'notice' => $show ? ['text' => $n->text, 'url' => $n->url] : null,
         ];

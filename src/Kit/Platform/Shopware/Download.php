@@ -9,7 +9,8 @@ interface Download
 {
     /**
      * Schreibt den Body nach $file, bricht ab über $maxBytes
+     * @param array<string,string> $headers
      * @return array{status:int,location:string}
      */
-    public function get(string $url, string $file, int $maxBytes): array;
+    public function get(string $url, string $file, int $maxBytes, array $headers = []): array;
 }

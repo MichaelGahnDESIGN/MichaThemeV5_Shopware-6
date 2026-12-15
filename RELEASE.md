@@ -1,4 +1,12 @@
-# Version 2.5.7
+# Version 2.5.8
+
+MGD Tools mit Theme-Karte und Icons, neuer Baukasten.
+
+- MGD Tools: Unter „Weitere Plugins“ steht jetzt auch das Theme (Kategorie „Template“, Details im neuen Tab, nie ein Installieren-Knopf). Der Umschalter Automatisch / Hell / Dunkel zeigt Icons (halber Kreis, Sonne, Mond).
+- Neuer Baukasten 1.28.0: Pro-Plugins werden nur noch mit der passenden Lizenz freigeschaltet. Ein fehlgeschlagenes Update löscht beim Aufräumen keine Daten mehr.
+
+## Davor: Version 2.5.7
+
 
 Neue Startseite und ruhigere Produktkarten.
 

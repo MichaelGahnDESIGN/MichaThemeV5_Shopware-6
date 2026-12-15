@@ -103,6 +103,39 @@ final class ApiController
         return self::json($this->kit->handler()->accountAction(self::context($request), self::body($request)['do'] ?? null));
     }
 
+    // Konfiguration sichern (Kit 1.26), Lesen/Export mit Leserecht, Rest mit Schreibrecht
+    #[Route(path: self::PREFIX . '/config', name: 'api.action.mgd_kit.michatheme_v5_shopware.config', defaults: ['_acl' => ['system_config:read']], methods: ['GET'])]
+    public function config(Request $request): JsonResponse
+    {
+        return self::json($this->kit->configApi()->info(self::context($request)));
+    }
+
+    #[Route(path: self::PREFIX . '/config/export', name: 'api.action.mgd_kit.michatheme_v5_shopware.config_export', defaults: ['_acl' => ['system_config:read']], methods: ['GET'])]
+    public function configExport(Request $request): JsonResponse
+    {
+        return self::json($this->kit->configApi()->export(self::context($request)));
+    }
+
+    #[Route(path: self::PREFIX . '/config/preview', name: 'api.action.mgd_kit.michatheme_v5_shopware.config_preview', defaults: ['_acl' => ['system_config:update']], methods: ['POST'])]
+    public function configPreview(Request $request): JsonResponse
+    {
+        return self::json($this->kit->configApi()->preview(self::context($request), self::body($request)['file'] ?? null));
+    }
+
+    #[Route(path: self::PREFIX . '/config/apply', name: 'api.action.mgd_kit.michatheme_v5_shopware.config_apply', defaults: ['_acl' => ['system_config:update']], methods: ['POST'])]
+    public function configApply(Request $request): JsonResponse
+    {
+        $b = self::body($request);
+
+        return self::json($this->kit->configApi()->apply(self::context($request), $b['file'] ?? null, $b['revision'] ?? null, $b['fields'] ?? null));
+    }
+
+    #[Route(path: self::PREFIX . '/config/rollback', name: 'api.action.mgd_kit.michatheme_v5_shopware.config_rollback', defaults: ['_acl' => ['system_config:update']], methods: ['POST'])]
+    public function configRollback(Request $request): JsonResponse
+    {
+        return self::json($this->kit->configApi()->rollback(self::context($request), self::body($request)['snapshot'] ?? null));
+    }
+
     // Shopware legt den Context als Request-Attribut ab (PlatformRequest::ATTRIBUTE_CONTEXT_OBJECT)
     private static function context(Request $request): object
     {

@@ -54,7 +54,9 @@ final class LicenseClient
         try {
             $st = $this->state();
 
-            return $st['valid'] && ($this->has($entitlement) || in_array($st['tier'], ['pro', 'complete', 'agency'], true));
+            // nur noch entitlements, keine tier-Abkürzung mehr (Befund 14.12. + Michael: Theme-Lizenz und Plugins getrennt)
+            // Bundles (Komplett/Agentur) stehen aufgelöst in entitlements, die verlieren nix
+            return $st['valid'] && $this->has($entitlement);
         } catch (\Throwable) {
             return false;
         }

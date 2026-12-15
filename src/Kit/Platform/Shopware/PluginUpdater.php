@@ -16,6 +16,7 @@ final class PluginUpdater
     // github.com leitet auf die Asset-Hosts weiter, mehr nicht (wie WordPress-Updater)
     public const HOSTS = ['github.com', 'objects.githubusercontent.com', 'release-assets.githubusercontent.com'];
     public const FALLBACK_URL = 'https://theme.michael-gahn.de/plugins';
+    public const NEEDS_LICENSE = 'Lizenz nötig: Für dieses Update braucht der Shop eine gültige Lizenz. Prüfe deine Lizenz und ob „Installation melden“ eingeschaltet ist. Es wurde nichts installiert.';
     public const STEPS = [
         'Lade die ZIP-Datei über den Link herunter.',
         'Öffne in Shopware „Erweiterungen > Meine Erweiterungen“ und klicke auf „Erweiterung hochladen“. Wähle die ZIP-Datei aus.',
@@ -59,8 +60,13 @@ final class PluginUpdater
         }
         $tmp = ($this->tempFile)();
         try {
-            if ($tmp === '' || !$this->fetch($u, $tmp)) {
-                return self::fail('Der Download von GitHub hat nicht geklappt oder kam von einer nicht erlaubten Adresse. Es wurde nichts installiert.', $u);
+            $status = $tmp === '' ? 0 : $this->fetch($u, $tmp);
+            if ($status !== 200) {
+                if ($u->platform && ($status === 401 || $status === 403)) {
+                    return self::fail(self::NEEDS_LICENSE, $u);
+                }
+
+                return self::fail('Der Download ' . ($u->platform ? '' : 'von GitHub ') . 'hat nicht geklappt oder kam von einer nicht erlaubten Adresse. Es wurde nichts installiert.', $u);
             }
             if (!self::verify($tmp, $u) || !ZipCheck::ok($tmp, $this->rootDir, $this->technicalName, $u->version)) {
                 return self::fail('Die Prüfung der ZIP-Datei ist fehlgeschlagen (Prüfsumme oder Inhalt passt nicht). Es wurde nichts installiert.', $u);
@@ -140,30 +146,39 @@ final class PluginUpdater
         return null;
     }
 
-    // Weiterleitungen selbst folgen, jeder Hop muss auf die Host-Liste
-    private function fetch(UpdateInfo $u, string $tmp): bool
+    // Weiterleitungen selbst folgen, jeder Hop muss auf die Host-Liste. Gibt den HTTP-Status zurück, 0 = kaputt
+    private function fetch(UpdateInfo $u, string $tmp): int
     {
         $url = $u->downloadUrl;
+        if ($u->platform) {
+            // privat: ein Abruf mit Schlüssel, Weiterleitung wird nicht gefolgt
+            $key = $this->updates->downloadKey($url);
+            if ($key === null) {
+                return 401;
+            }
+            try {
+                return (int) ($this->http->get($url, $tmp, $u->size, ['Authorization' => 'Bearer ' . $key])['status'] ?? 0);
+            } catch (\Throwable) {
+                return 0;
+            }
+        }
         for ($hop = 0; $hop <= self::MAX_HOPS; ++$hop) {
             if (!self::allowedUrl($url)) {
-                return false;
+                return 0;
             }
             try {
                 $r = $this->http->get($url, $tmp, $u->size);
             } catch (\Throwable) {
-                return false;
+                return 0;
             }
             $code = (int) ($r['status'] ?? 0);
-            if ($code === 200) {
-                return true;
-            }
             if (!in_array($code, [301, 302, 303, 307, 308], true)) {
-                return false;
+                return $code;
             }
             $url = $r['location'] ?? '';
         }
 
-        return false;
+        return 0;
     }
 
     private static function done(UpdateInfo $u): array
@@ -182,7 +197,7 @@ final class PluginUpdater
         return [
             'ok' => false,
             'message' => $message,
-            'fallback' => ['url' => $u?->downloadUrl ?? self::FALLBACK_URL, 'steps' => self::STEPS],
+            'fallback' => ['url' => $u === null || $u->platform ? self::FALLBACK_URL : $u->downloadUrl, 'steps' => self::STEPS],
         ];
     }
 }

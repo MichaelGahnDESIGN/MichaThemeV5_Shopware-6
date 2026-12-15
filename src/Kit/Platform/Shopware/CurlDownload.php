@@ -14,7 +14,7 @@ final class CurlDownload implements Download
     {
     }
 
-    public function get(string $url, string $file, int $maxBytes): array
+    public function get(string $url, string $file, int $maxBytes, array $headers = []): array
     {
         if (!function_exists('curl_init')) {
             throw new \RuntimeException('PHP-Erweiterung curl fehlt.');
@@ -28,6 +28,7 @@ final class CurlDownload implements Download
         $ch = curl_init($url);
         curl_setopt_array($ch, [
             CURLOPT_USERAGENT => $this->userAgent,
+            CURLOPT_HTTPHEADER => array_map(static fn (string $k, string $v): string => $k . ': ' . $v, array_keys($headers), $headers),
             CURLOPT_FOLLOWLOCATION => false,
             CURLOPT_CONNECTTIMEOUT => self::CONNECT_TIMEOUT,
             CURLOPT_TIMEOUT => self::TIMEOUT,
