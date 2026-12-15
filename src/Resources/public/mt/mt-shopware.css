@@ -544,3 +544,22 @@ hr, .border, .border-top, .border-bottom { border-color: var(--mt-border) !impor
 .card.product-box { container-type: inline-size; }
 :root:not([data-mt-listing="list"]) .product-box .mt-fav-toggle--card { top: calc(1rem + (100cqw - 2rem) * var(--mt-ratio-h) - 44px - .5rem); right: 1.5rem; }
 :root:not([data-mt-listing="list"]) .product-box .mt-fav-toggle--with-wishlist { right: 4.25rem; }
+
+/* Produktseite 2.5.8 - Varianten als ruhige Knoepfe, Kaufkasten ueber dem Knopf, Handy-Leiste weg wenn Knopf sichtbar */
+.product-detail-configurator-option-label { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 1rem; border: 1px solid var(--mt-border-strong, var(--mt-border)); border-radius: var(--mt-r); background: var(--mt-surface); color: var(--mt-text); font-weight: 400; box-shadow: none; }
+.product-detail-configurator-option-label:hover { border-color: var(--mt-text); }
+.product-detail-configurator-option-input:checked + .product-detail-configurator-option-label { border: 2px solid var(--mt-text); font-weight: 700; background: var(--mt-surface); color: var(--mt-text); }
+.product-detail-configurator-option-input:focus-visible + .product-detail-configurator-option-label { outline: 2px solid var(--mt-text); outline-offset: 2px; }
+.product-detail-configurator-option-input.not-combinable + .product-detail-configurator-option-label,
+.product-detail-configurator-option-input.is-display-text.not-combinable + .product-detail-configurator-option-label { color: var(--mt-text-subtle, var(--mt-text-muted)); text-decoration: line-through; opacity: 1; border-style: dashed; }
+.product-detail-configurator-group-title { font-size: var(--mt-text-sm); color: var(--mt-text-muted); font-weight: 400; }
+.mt-buybox { margin: 1rem 0; padding: 1rem; border: 1px solid var(--mt-border); border-radius: var(--mt-r); background: var(--mt-surface-2); display: grid; gap: .35rem; font-size: var(--mt-text-sm); }
+.mt-buybox > div { display: flex; justify-content: space-between; gap: 1rem; }
+.mt-buybox dt { color: var(--mt-text-muted); font-weight: 400; }
+.mt-buybox dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
+.mt-buybox__total { padding-top: .35rem; border-top: 1px solid var(--mt-border); font-size: var(--mt-text-lg); font-weight: 700; }
+.mt-buybox__total dt { color: var(--mt-text); font-weight: 700; }
+.mt-buybox__date dd { color: var(--mt-success); font-weight: 700; }
+.mt-sticky-cart__button { width: 100%; }
+.mt-sticky-cart { transition: transform .2s ease-out, visibility 0s; }
+.mt-sticky-cart.is-away { transform: translateY(110%); visibility: hidden; transition: transform .2s ease-out, visibility 0s .2s; }

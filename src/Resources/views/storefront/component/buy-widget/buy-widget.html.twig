@@ -7,7 +7,29 @@
 
 {# Ausverkauft Button deaktiviert - Shopware blendet den Kaufbutton bei nicht verfügbar selbst aus #}
 {% block buy_widget_buy_form %}
+    {# Kaufkasten: Preis, Versand (Link, kennt erst die Kasse), Gesamt (Preis x Menge), Liefertermin aus der echten Lieferzeit > mt-buybox.js #}
+    {% if product.active and product.available %}
+        {% set mtUnit = product.calculatedPrice.unitPrice %}
+        {% set mtTiers = product.calculatedPrices|length > 1 %}
+        {% set mtShip = config('core.basicInformation.shippingPaymentInfoPage') %}
+        {% set mtDt = product.deliveryTime %}
+        {% set mtDays = '' %}
+        {% if mtDt and mtDt.min is not null and mtDt.max is not null %}
+            {% if mtDt.unit == 'day' %}{% set mtDays = mtDt.min ~ '-' ~ mtDt.max %}
+            {% elseif mtDt.unit == 'week' %}{% set mtDays = (mtDt.min * 5) ~ '-' ~ (mtDt.max * 5) %}{% endif %}
+        {% endif %}
+        <dl class="mt-buybox" data-mt-buybox data-price="{{ (mtUnit * 100)|round }}" data-money="{{ mtUnit|currency }}">
+            <div><dt>Preis</dt><dd>{{ mtUnit|currency }}</dd></div>
+            <div><dt>Versand</dt><dd>{% if mtShip %}<a href="{{ path('frontend.cms.page', { id: mtShip }) }}" data-ajax-modal="true" data-url="{{ path('frontend.cms.page', { id: mtShip }) }}">an der Kasse berechnet</a>{% else %}an der Kasse berechnet{% endif %}</dd></div>
+            {% if not mtTiers %}<div class="mt-buybox__total"><dt>Gesamt</dt><dd data-mt-total aria-live="polite">{{ mtUnit|currency }}</dd></div>{% endif %}
+            {% if mtDays %}<div class="mt-buybox__date" data-mt-delivery="{{ mtDays }}" data-lang="{{ app.request.locale|default('de-DE') }}" data-prefix="voraussichtlich" hidden><dt>Liefertermin</dt><dd data-mt-delivery-out></dd></div>{% endif %}
+        </dl>
+    {% endif %}
     {{ parent() }}
+    {# feste Kaufleiste am Handy, klickt den echten Knopf (Shopware-Warenkorb-Plugin bleibt zustaendig) #}
+    {% if product.active and product.available %}
+        <div class="mt-sticky-cart" data-mt-sticky-bar><button type="button" class="btn btn-primary mt-sticky-cart__button" data-mt-sticky-buy>In den Warenkorb – {{ product.calculatedPrice.unitPrice|currency }}</button></div>
+    {% endif %}
     {% if theme_config('mt-soldout-display') == 'mark' and not product.available %}
         <p><button type="button" class="btn btn-primary mt-soldout-btn" disabled aria-disabled="true">Ausverkauft</button></p>
     {% endif %}
