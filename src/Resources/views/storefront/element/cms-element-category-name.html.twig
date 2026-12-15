@@ -1,0 +1,13 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-category-name.html.twig' %}
+
+{# Kategoriename: in 6.7 bleibt der Inhalt manchmal leer, dann den Namen der Kategorie nehmen #}
+{% block element_category_name_inner %}
+    {% set mtName = element.data.content|default('')|striptags|trim %}
+    {% if config.content.isStatic or mtName is not empty %}
+        {{ parent() }}
+    {% elseif page.category is defined and page.category %}
+        <h1 class="cms-element-category-name-headline">{{ page.category.translated.name ?: page.category.name }}</h1>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

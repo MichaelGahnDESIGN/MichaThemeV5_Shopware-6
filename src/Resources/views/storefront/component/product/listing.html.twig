@@ -1,0 +1,8 @@
+{% sw_extends '@Storefront/storefront/component/product/listing.html.twig' %}
+
+{# Anzahl links in der Werkzeugleiste, wird beim Filtern mit neu geladen #}
+{% block element_product_listing_pagination_nav_top %}
+    {% set mtDe = (context.languageInfo.localeCode ?? 'de-DE') starts with 'de' %}
+    <span class="mt-listing-count">{{ searchResult.total }} {{ mtDe ? 'Artikel' : (searchResult.total == 1 ? 'item' : 'items') }}</span>
+    {{ parent() }}
+{% endblock %}
