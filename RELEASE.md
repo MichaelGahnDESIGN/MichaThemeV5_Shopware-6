@@ -1,4 +1,14 @@
-# Version 2.5.12
+# Version 2.5.14
+
+MGD Tools im Menü, Suche und ruhigere Einstellungen.
+
+- Menü: Unter Erweiterungen gibt es jetzt „MGD Tools“ mit einer Übersicht aller MGD-Plugins. MichaThemeV5 steht dort direkt drin.
+- Plugins ohne eigenes Bild (z. B. Infobanner, Datenschutz Pro, Barrierefrei) zeigen in der Liste ein schlichtes MGD-Icon.
+- Suche: Auf „Konfigurieren“ der MGD-Plugins und in den Theme-Einstellungen (Inhalte, Themes) gibt es ein Suchfeld, das passende Felder zeigt und den Rest ausblendet.
+- Theme-Einstellungen neu sortiert: Suche oben, Abschnitte links mit Anzahl, eine ruhige Fläche mit Trennlinien, Beschriftung links und Regler rechts. Treffer werden markiert.
+- Plugin-Empfehlungen: flacher Kopf, die Karten sind ohne Scrollen sichtbar. Neuer Baukasten 1.30.0.
+
+## Davor: Version 2.5.12
 
 Moderne Produktgalerie.
 
