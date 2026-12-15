@@ -1,5 +1,14 @@
 # Änderungen
 
+## [2.5.15] - 2026-12-15
+
+- Kategorieseite: Der Titel der Kategorie steht groß oben, auch wenn im Erlebniswelt-Element kein Text eingetragen ist.
+- Werkzeugleiste: Anzahl der Artikel links, Sortierung als runde Pille rechts. Die Anzahl passt sich beim Filtern an.
+- Filter als runde Pillen, aktive Filter als Chips mit „Alle zurücksetzen“.
+- Seitenzahlen rund, die aktuelle Seite in Textfarbe.
+- Keine Treffer (auch in der Suche): ruhige gestrichelte Box über die volle Breite. Suchüberschrift linksbündig.
+- Handy: Werkzeugleiste ohne Überlauf, obere Seitenzahlen ausgeblendet.
+
 ## [2.5.14] - 2026-12-15
 
 - Menü: Unter Erweiterungen gibt es jetzt „MGD Tools“ mit einer Übersicht aller MGD-Plugins. MichaThemeV5 steht dort direkt drin.

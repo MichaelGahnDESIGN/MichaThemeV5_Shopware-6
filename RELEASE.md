@@ -1,4 +1,15 @@
-# Version 2.5.14
+# Version 2.5.15
+
+Moderne Kategorieseite und Suchergebnisse.
+
+- Kategorieseite: Der Titel der Kategorie steht groß oben, auch wenn im Erlebniswelt-Element kein Text eingetragen ist.
+- Werkzeugleiste: Anzahl der Artikel links, Sortierung als runde Pille rechts. Die Anzahl passt sich beim Filtern an.
+- Filter als runde Pillen, aktive Filter als Chips mit „Alle zurücksetzen“.
+- Seitenzahlen rund, die aktuelle Seite in Textfarbe.
+- Keine Treffer (auch in der Suche): ruhige gestrichelte Box über die volle Breite. Suchüberschrift linksbündig.
+- Handy: Werkzeugleiste ohne Überlauf, obere Seitenzahlen ausgeblendet.
+
+## Davor: Version 2.5.14
 
 MGD Tools im Menü, Suche und ruhigere Einstellungen.
 
