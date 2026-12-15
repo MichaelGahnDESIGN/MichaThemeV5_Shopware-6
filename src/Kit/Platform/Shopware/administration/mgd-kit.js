@@ -144,12 +144,7 @@
         '        </sw-card>',
         '        <sw-card title="Weitere Plugins">',
         '          <div class="mgd-kit-catalog">',
-        '            <header class="mgd-kit-catalog__hero"><div class="mgd-kit-catalog__hero-copy"><p class="mgd-kit-catalog__eyebrow"><span class="mgd-kit-catalog__brand">MGD</span> Plugin-Kollektion für Shopware</p>',
-        '              <h3>Mehr aus deinem<br><em>Shop machen.</em></h3><p>Durchdachte Erweiterungen von Michael Gahn DESIGN.<br>Entdecke die passenden Werkzeuge für dein Shopware.</p></div>',
-        '              <div class="mgd-kit-catalog__hero-art" aria-hidden="true"><span class="mgd-kit-catalog__orbit"></span>',
-        '                <span v-for="(item, i) in heroItems" :key="item.slug" :class="\'mgd-kit-catalog__hero-icon mgd-kit-catalog__hero-icon--\' + i"><img v-if="mediaSrc(item.icon)" :src="mediaSrc(item.icon)" width="94" height="94" alt=""><svg v-else viewBox="0 0 128 128" width="94" height="94" aria-hidden="true" focusable="false"><rect width="128" height="128" rx="27" fill="#2b2a2d"/><g fill="none" stroke="#ff6b6e" stroke-width="5"><rect x="28" y="28" width="27" height="27" rx="5"/><rect x="28" y="73" width="27" height="27" rx="5"/><rect x="73" y="73" width="27" height="27" rx="5"/></g><path d="M86 27v28M72 41h28" stroke="#f0f0f0" stroke-width="5" stroke-linecap="round"/></svg></span>',
-        '                <span class="mgd-kit-catalog__art-caption">Gemacht für dein Shopware</span></div></header>',
-        '            <div class="mgd-kit-catalog__collection-bar"><p><strong>{{ recommendations.length }} Erweiterungen</strong><span>Installation nur von Hand</span></p></div>',
+        '            <header class="mgd-kit-catalog__flat"><p><strong>{{ recommendations.length }} Erweiterungen</strong> von Michael Gahn DESIGN, passend zu Shopware. Installation nur von Hand.</p></header>',
         '            <p v-if="recStale" class="mgd-kit-catalog__stale">Die Liste konnte gerade nicht aktualisiert werden. Du siehst den letzten bekannten Stand.</p>',
         '            <section class="mgd-kit-catalog__browser" aria-label="Plugins entdecken">',
         '              <div v-if="recommendations.length" class="mgd-kit-catalog__toolbar">',
@@ -372,8 +367,8 @@
             // Listen + Texte nehmen sonst Shopwares dunkle Schrift > im Dunkeln unlesbar
             + '.mgd-kit-sw-ui .mt-card .mt-card__content,.mgd-kit-sw-ui .mt-card :is(dt,dd,summary){color:var(--mgd-ui-text)}.mgd-kit-sw-ui .mt-card.mt-card dt{color:var(--mgd-ui-text-muted)}'
             + '.mgd-kit-sw-ui .mt-card input[type=checkbox]{appearance:auto;width:18px;height:18px;margin:0 8px 0 0;background:none;accent-color:var(--mgd-ui-accent)}'
-            // Katalog-Kopf ist immer dunkel > Schrift hell, auch im Hell-Modus
-            + '.mgd-kit-sw-ui .mt-card .mgd-kit-catalog__hero h3{color:#fff}.mgd-kit-sw-ui .mt-card .mgd-kit-catalog__hero p{color:#d9d9d9}'
+            // flacher Kopf (Kit 1.30): eine Zeile, Karten gleich darunter
+            + '.mgd-kit-sw-ui .mgd-kit-catalog__flat{margin:0 0 12px}.mgd-kit-sw-ui .mgd-kit-catalog__flat p{margin:0;color:var(--mgd-ui-text-muted)}.mgd-kit-sw-ui .mgd-kit-catalog__flat strong{color:var(--mgd-ui-heading)}'
             // keine Karte in der Karte: Katalog hat eigene Karten
             + '.mgd-kit-sw-ui :is(.sw-card,.mt-card):has(.mgd-kit-catalog){background:transparent;border:0;box-shadow:none}';
         doc.head.appendChild(el);
@@ -1466,7 +1461,300 @@
         });
     }
 
-    var api = { PRODUCT: PRODUCT, colorBind: colorBind, MODULE: MODULE, TEXTS: TEXTS, CATALOG_CSS: CATALOG_CSS, isLink: isLink, detailsUrl: detailsUrl, isTheme: isTheme, priceLabel: priceLabel, mediaName: mediaName, isDataUri: isDataUri, normalize: normalize, component: component };
+    // ==== MGD Tools (Kit 1.30): Menü unter Erweiterungen, Übersicht, Icons, Suche ====
+    // jedes MGD-Plugin bringt das Kit mit > Menü, Übersicht + Overrides nur einmal (window-Flag)
+    var TOOLS_NAV = 'mgd-tools';
+    var KIT_VERSION_TOOLS = '1.30.0';
+    var TOOLS_MODULE = 'mgd-tools';
+    // technischer Name > Kit-Produkt + Icon. Bekannte Shopware-Plugins, Rest bekommt das MGD-Zeichen
+    var TOOLS = {
+        MichaThemeV5: { product: 'michatheme-v5-shopware', icon: 'theme', page: 'michatheme.v5.settings' },
+        MgdInfobanner: { product: 'mgd-infobanner-shopware', icon: 'info' },
+        MgdDatenschutzPro: { product: 'mgd-datenschutz-shopware-pro', icon: 'ds' },
+        MgdBarrierefrei: { product: 'mgd-barrierefrei-shopware', icon: 'bf' },
+        MgdSlider: { product: 'mgd-slider-shopware', icon: 'slider' },
+        MgdSoldOut: { product: 'mgd-ausverkauft-shopware', icon: 'soldout' },
+        MgdEuLabel: { product: 'mgd-eu-label-shopware', icon: 'eu' },
+        MGDAIImageLabels: { product: 'mgd-ai-kennzeichnung-shopware', icon: 'ki' },
+        MichaThemeV5NotificationCenter: { product: '', icon: 'glocke' }
+    };
+    // Strich-Icons (24er Raster), weiß auf schwarzer Kachel, keine Emojis
+    var TOOLS_PATHS = {
+        theme: '<path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/>',
+        info: '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>',
+        ds: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+        bf: '<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8l7 1.5L19 8M12 9.5V15l-3 6M12 15l3 6"/>',
+        slider: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',
+        soldout: '<path d="M3 12l9-9h8v8l-9 9z"/><circle cx="15.5" cy="8.5" r="1.3"/><path d="M8 13l3 3"/>',
+        eu: '<circle cx="12" cy="12" r="8.5"/><path d="M9 9.5h4M9 12h3.5M9 14.5h4M9 9.5v5"/>',
+        ki: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><path d="M15 8.5h3"/>',
+        glocke: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+        mgd: '<path d="M6 18V7l6 7 6-7v11"/>'
+    };
+
+    function toolsInfo(name, author) {
+        if (Object.prototype.hasOwnProperty.call(TOOLS, name)) {
+            return TOOLS[name];
+        }
+        // unbekanntes Plugin von MGD > neutrales Zeichen, fremde Plugins bleiben unberührt
+        return /michael gahn/i.test(String(author || '')) ? { product: '', icon: 'mgd' } : null;
+    }
+
+    // SVG als data-URI für <img>, 96px damit es scharf bleibt
+    function toolsIcon(key) {
+        var path = TOOLS_PATHS[key] || TOOLS_PATHS.mgd;
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24">'
+            + '<rect width="24" height="24" rx="5.5" fill="#1f1f1f"/>'
+            + '<g transform="translate(4.2 4.2) scale(.65)" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+            + path + '</g></svg>';
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // Felder per Text filtern, Gruppen ohne Treffer ausblenden. Gibt Trefferzahl zurück
+    function toolsFilter(rootEl, fieldSel, groupSel, query) {
+        var q = String(query || '').trim().toLowerCase();
+        var hits = 0;
+        if (!rootEl || !rootEl.querySelectorAll) {
+            return 0;
+        }
+        Array.prototype.forEach.call(rootEl.querySelectorAll(fieldSel), function (f) {
+            var hit = !q || (f.textContent || '').toLowerCase().indexOf(q) >= 0;
+            f.style.display = hit ? '' : 'none';
+            if (f.classList) {
+                f.classList.toggle('mgd-tools-hit', !!q && hit);
+            }
+            if (hit) {
+                hits++;
+            }
+        });
+        Array.prototype.forEach.call(rootEl.querySelectorAll(groupSel), function (g) {
+            var fields = g.querySelectorAll(fieldSel);
+            var any = !fields.length || Array.prototype.some.call(fields, function (f) { return f.style.display !== 'none'; });
+            g.style.display = any ? '' : 'none';
+        });
+        return hits;
+    }
+
+    var TOOLS_CSS = '.mgd-tools-search{position:relative;max-width:460px;margin:0 0 16px}'
+        + '.mgd-tools-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:#6b6b6b;stroke-width:1.8;stroke-linecap:round}'
+        + '.mgd-tools-search input{box-sizing:border-box;width:100%;min-height:42px;padding:0 96px 0 38px;border:1px solid #d1d1d1;border-radius:8px;background:#fff;color:#1f1f1f;font:inherit}'
+        + '.mgd-tools-search input:focus{outline:2px solid #1f1f1f;outline-offset:2px;border-color:#1f1f1f}'
+        + '.mgd-tools-search span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:#6b6b6b}'
+        + '.mgd-tools-hit{background:#fde8e8;border-radius:6px}'
+        + '.mgd-tools-empty{padding:24px;text-align:center;color:#6b6b6b}'
+        + '.mgd-tools-list{margin:0;padding:0;list-style:none}'
+        + '.mgd-tools-list li{display:flex;align-items:center;gap:14px;padding:14px 4px;border-top:1px solid var(--mgd-ui-border,#e3e3e3)}'
+        + '.mgd-tools-list li:first-child{border-top:0}'
+        + '.mgd-tools-list img{width:40px;height:40px;border-radius:10px;flex:none}'
+        + '.mgd-tools-list .mgd-tools-name{font-weight:600;color:var(--mgd-ui-heading,#1f1f1f)}'
+        + '.mgd-tools-list .mgd-tools-meta{font-size:12px;color:var(--mgd-ui-text-muted,#6b6b6b)}'
+        + '.mgd-tools-list .mgd-tools-act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}';
+
+    function toolsStyle(doc) {
+        if (!doc || doc.getElementById('mgd-tools-style')) {
+            return;
+        }
+        var el = doc.createElement('style');
+        el.id = 'mgd-tools-style';
+        el.textContent = TOOLS_CSS;
+        doc.head.appendChild(el);
+    }
+
+    // Suchfeld vor ein Element setzen (DOM, kein v-html), filtert bei jeder Eingabe + wenn Shopware neu rendert
+    function toolsSearch(vm, anchorSel, scopeSel, fieldSel, groupSel, label) {
+        var doc = vm.$el && vm.$el.ownerDocument;
+        if (!doc || (vm.$el.querySelector && vm.$el.querySelector('.mgd-tools-search'))) {
+            return;
+        }
+        var anchor = vm.$el.querySelector(anchorSel);
+        if (!anchor || !anchor.parentNode) {
+            return;
+        }
+        toolsStyle(doc);
+        var box = doc.createElement('div');
+        box.className = 'mgd-tools-search';
+        box.setAttribute('role', 'search');
+        // Lupe + Feld + Trefferzahl, alles per createElement
+        var NS_SVG = 'http://www.w3.org/2000/svg';
+        var svg = doc.createElementNS(NS_SVG, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        var c = doc.createElementNS(NS_SVG, 'circle');
+        c.setAttribute('cx', '11'); c.setAttribute('cy', '11'); c.setAttribute('r', '7');
+        var l = doc.createElementNS(NS_SVG, 'path');
+        l.setAttribute('d', 'M20 20l-4-4');
+        svg.appendChild(c); svg.appendChild(l);
+        var input = doc.createElement('input');
+        input.type = 'search';
+        input.setAttribute('autocomplete', 'off');
+        var count = doc.createElement('span');
+        count.setAttribute('aria-live', 'polite');
+        box.appendChild(svg); box.appendChild(input); box.appendChild(count);
+        input.setAttribute('placeholder', label);
+        input.setAttribute('aria-label', label);
+        anchor.parentNode.insertBefore(box, anchor);
+        var run = function () {
+            var scope = vm.$el.querySelector(scopeSel) || vm.$el;
+            var n = toolsFilter(scope, fieldSel, groupSel, input.value);
+            count.textContent = input.value.trim() ? (n === 1 ? '1 Treffer' : n + ' Treffer') : '';
+        };
+        input.addEventListener('input', run);
+        // Reiter- oder Verkaufskanal-Wechsel baut die Felder neu > Filter wieder anwenden
+        if (typeof MutationObserver !== 'undefined') {
+            var t = null;
+            var mo = new MutationObserver(function () {
+                if (!input.value.trim()) {
+                    return;
+                }
+                clearTimeout(t);
+                t = setTimeout(run, 120);
+            });
+            mo.observe(vm.$el, { childList: true, subtree: true });
+            vm.mgdToolsObserver = mo;
+        }
+    }
+
+    // warten bis Shopware das Element gerendert hat, max. 10 s
+    function toolsWhenReady(vm, sel, fn) {
+        var tries = 0;
+        var go = function () {
+            if (vm.$el && vm.$el.querySelector && vm.$el.querySelector(sel)) {
+                fn();
+            } else if (tries++ < 40) {
+                setTimeout(go, 250);
+            }
+        };
+        go();
+    }
+
+    // Übersicht: alle MGD-Plugins aus Shopwares Plugin-Liste (auch die mit altem Kit)
+    var TOOLS_PAGE = {
+        template: [
+            '<sw-page class="mgd-kit-sw mgd-tools-page">',
+            '  <template #smart-bar-header><h2>MGD Tools</h2></template>',
+            '  <template #content><sw-card-view><div class="mgd-ui mgd-kit-sw-ui">',
+            '    <sw-card title="Deine MGD-Plugins">',
+            '      <p v-if="loading">Lädt …</p>',
+            '      <p v-else-if="!plugins.length">Keine MGD-Plugins gefunden.</p>',
+            '      <ul v-else class="mgd-tools-list">',
+            '        <li v-for="p in plugins" :key="p.id">',
+            '          <img :src="p.img" alt="" width="40" height="40">',
+            '          <div><div class="mgd-tools-name">{{ p.label }}</div><div class="mgd-tools-meta">Version {{ p.version }}, {{ p.active ? "Aktiv" : (p.installed ? "Inaktiv" : "Nicht installiert") }}</div></div>',
+            '          <div class="mgd-tools-act">',
+            '            <router-link v-if="p.page" class="mgd-ui-btn" :to="{ name: p.page }">Einstellungen</router-link>',
+            '            <router-link v-if="p.installed" class="mgd-ui-btn" :to="{ name: \'sw.extension.config\', params: { namespace: p.name } }">Konfigurieren</router-link>',
+            '          </div>',
+            '        </li>',
+            '      </ul>',
+            '    </sw-card>',
+            '  </div></sw-card-view></template>',
+            '</sw-page>'
+        ].join(''),
+        inject: ['repositoryFactory'],
+        data: function () { return { loading: true, plugins: [] }; },
+        created: function () {
+            var vm = this;
+            // MGD-Bausteine + hell/dunkel wie auf den Kit-Seiten
+            addStyle(typeof document !== 'undefined' ? document : null);
+            toolsStyle(typeof document !== 'undefined' ? document : null);
+            var Criteria = Shopware.Data.Criteria;
+            var c = new Criteria(1, 100);
+            c.addFilter(Criteria.contains('author', 'Michael Gahn'));
+            c.addSorting(Criteria.sort('label', 'ASC'));
+            vm.repositoryFactory.create('plugin').search(c, Shopware.Context.api).then(function (res) {
+                var router = vm.$router;
+                vm.plugins = (res || []).map(function (p) {
+                    var info = toolsInfo(p.name, p.author) || { product: '', icon: 'mgd' };
+                    var page = info.page || (info.product ? 'mgd.kit.' + info.product.replace(/-/g, '.') + '.index' : '');
+                    if (page && router && router.hasRoute && !router.hasRoute(page)) {
+                        page = '';
+                    }
+                    return { id: p.id, name: p.name, label: p.label || p.name, version: p.version, active: !!p.active,
+                        installed: !!p.installedAt, page: page, img: p.icon ? 'data:image/png;base64,' + p.icon : toolsIcon(info.icon) };
+                });
+            }).catch(function () { vm.plugins = []; }).finally(function () { vm.loading = false; });
+        }
+    };
+
+    function toolsInstall(rootObj) {
+        var R = rootObj || {};
+        if (R.__mgdToolsKit || !Shopware.Module || !Shopware.Component) {
+            return;
+        }
+        R.__mgdToolsKit = KIT_VERSION_TOOLS;
+        try {
+            Shopware.Component.register('mgd-tools-page', TOOLS_PAGE);
+            Shopware.Module.register(TOOLS_MODULE, {
+                type: 'plugin',
+                name: TOOLS_MODULE,
+                title: 'MGD Tools',
+                description: 'Alle Plugins von Michael Gahn DESIGN',
+                color: '#1f1f1f',
+                icon: 'regular-plug',
+                routes: { index: { component: 'mgd-tools-page', path: 'index', meta: { privilege: 'system_config:read' } } },
+                navigation: [
+                    { id: TOOLS_NAV, parent: 'sw-extension', label: 'MGD Tools', privilege: 'system_config:read', position: 50 },
+                    { id: TOOLS_NAV + '-overview', parent: TOOLS_NAV, label: 'Übersicht', path: 'mgd.tools.index', privilege: 'system_config:read', position: 1 }
+                ]
+            });
+        } catch (e) { /* nie die Admin killen */ }
+        if (!Shopware.Component.override) {
+            return;
+        }
+        // Icons: nur wenn das Plugin selbst keins hat
+        var withIcon = {
+            computed: {
+                image: function () {
+                    var ext = this.extension || {};
+                    if (!ext.icon && !ext.iconRaw) {
+                        var info = toolsInfo(ext.name, ext.producerName);
+                        if (info) {
+                            return toolsIcon(info.icon);
+                        }
+                    }
+                    return this.$super('image');
+                }
+            }
+        };
+        try {
+            Shopware.Component.override('sw-extension-card-base', withIcon);
+            Shopware.Component.override('sw-extension-config', {
+                computed: withIcon.computed,
+                mounted: function () {
+                    var vm = this;
+                    if (!toolsInfo(vm.namespace, vm.extension && vm.extension.producerName)) {
+                        return;
+                    }
+                    toolsWhenReady(vm, '.sw-system-config', function () {
+                        toolsSearch(vm, '.sw-system-config', '.sw-system-config', '[class*="sw-system-config--field-"]', '[class*="sw-system-config__card--"]', 'Einstellung suchen');
+                    });
+                },
+                beforeUnmount: function () {
+                    if (this.mgdToolsObserver) { this.mgdToolsObserver.disconnect(); }
+                }
+            });
+            // Theme-Einstellungen (Inhalte > Themes): Suche nur bei MichaThemeV5 und Kind-Themes davon
+            Shopware.Component.override('sw-theme-manager-detail', {
+                watch: {
+                    theme: function (t) {
+                        var vm = this;
+                        var name = t ? String(t.technicalName || '') + ' ' + String(t.name || '') + ' ' + String(t.author || '') : '';
+                        if (!/MichaThemeV5|Michael Gahn/i.test(name)) {
+                            return;
+                        }
+                        toolsWhenReady(vm, '.sw-theme-manager-detail__tabs', function () {
+                            toolsSearch(vm, '.sw-theme-manager-detail__tabs', '.sw-theme-manager-detail__content', '.sw-theme-manager-detail__content-section-field', '.sw-card, .mt-card', 'Theme-Einstellung suchen');
+                        });
+                    }
+                },
+                beforeUnmount: function () {
+                    if (this.mgdToolsObserver) { this.mgdToolsObserver.disconnect(); }
+                }
+            });
+        } catch (e) { /* nie die Admin killen */ }
+    }
+
+    var api = { PRODUCT: PRODUCT, TOOLS: TOOLS, toolsIcon: toolsIcon, toolsFilter: toolsFilter, toolsInfo: toolsInfo, colorBind: colorBind, MODULE: MODULE, TEXTS: TEXTS, CATALOG_CSS: CATALOG_CSS, isLink: isLink, detailsUrl: detailsUrl, isTheme: isTheme, priceLabel: priceLabel, mediaName: mediaName, isDataUri: isDataUri, normalize: normalize, component: component };
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = api;
     }
@@ -1476,6 +1764,7 @@
 
     Shopware.Component.register(MODULE + '-page', component);
     colorInstall();
+    toolsInstall(root);
     // --settings-item=no: Plugin hat schon einen eigenen Eintrag > keinen zweiten (Seite bleibt per Route erreichbar)
     var withItem = 'no' !== 'no';
     Shopware.Module.register(MODULE, {
@@ -1488,6 +1777,15 @@
         routes: {
             index: { component: MODULE + '-page', path: 'index', meta: { parentPath: 'sw.settings.index.plugins', privilege: 'system_config:read' } }
         },
+        // Erweiterungen > MGD Tools > Plugin (Kit 1.30), nur wenn das Plugin keinen eigenen Eintrag hat
+        navigation: withItem ? [{
+            id: MODULE + '-nav',
+            parent: TOOLS_NAV,
+            label: 'MichaThemeV5',
+            path: MODULE.replace(/-/g, '.') + '.index',
+            privilege: 'system_config:read',
+            position: 20
+        }] : [],
         // Einstellungen > Erweiterungen
         settingsItem: withItem ? [{
             name: MODULE,

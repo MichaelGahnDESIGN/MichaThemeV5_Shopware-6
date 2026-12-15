@@ -383,7 +383,7 @@
     'use strict';
 
     var STYLE_ID = 'micha-theme-v5-admin-style';
-    var CSS = "/* MichaThemeV5 Colorpicker, nur Backend. Rahmen aus den MGD-Tokens (ohne .mgd-ui dunkles Anthrazit), Farben im Picker selbst sind Daten */\n.mt-cp { --cp-bg: var(--mgd-ui-surface-2, #1c1d20); --cp-surface: var(--mgd-ui-bg, #2d2f34); --cp-border: var(--mgd-ui-border-strong, #80858d); --cp-text: var(--mgd-ui-text, #ececee); --cp-focus: var(--mgd-ui-focus, #ffffff); display: grid; gap: .75rem; max-width: 18rem; padding: .75rem; background: var(--cp-bg); color: var(--cp-text); border: 1px solid var(--cp-border); border-radius: 12px; font: inherit; }\n.mt-cp__area { position: relative; height: 9rem; border-radius: 8px; cursor: crosshair; touch-action: none; }\n.mt-cp__knob { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #000, 0 1px 4px rgba(0,0,0,.5); pointer-events: none; }\n.mt-cp__hue { width: 100%; height: 1.25rem; margin: 0; accent-color: var(--cp-text); background: linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00); border-radius: 999px; appearance: none; -webkit-appearance: none; }\n.mt-cp__hue::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 2px solid #000; }\n.mt-cp__hue::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 2px solid #000; }\n.mt-cp__row { display: flex; gap: .5rem; }\n.mt-cp__hex { flex: 1; min-width: 0; min-height: 44px; padding: 0 .75rem; background: var(--cp-surface); color: var(--cp-text); border: 1px solid var(--cp-border); border-radius: 8px; font: inherit; font-family: ui-monospace, Menlo, Consolas, monospace; }\n.mt-cp__hex[aria-invalid=\"true\"] { border-width: 2px; border-style: dashed; }\n.mt-cp__btn { min-height: 44px; padding: 0 .9rem; background: var(--cp-surface); color: var(--cp-text); border: 1px solid var(--cp-border); border-radius: 8px; font: inherit; cursor: pointer; }\n.mt-cp__btn:hover { background: var(--mgd-ui-surface, #3b3d43); }\n.mt-cp__msg { margin: 0; min-height: 1.25rem; font-size: .875rem; color: var(--cp-text); }\n.mt-cp__palette { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }\n.mt-cp__chip { position: relative; display: flex; }\n.mt-cp__swatch { width: 44px; height: 44px; border: 2px solid var(--cp-border); border-radius: 8px; cursor: pointer; padding: 0; }\n.mt-cp__del { position: absolute; top: -.4rem; right: -.4rem; width: 24px; height: 24px; padding: 0; border: 1px solid var(--cp-border); border-radius: 50%; background: var(--cp-bg); color: var(--cp-text); line-height: 1; cursor: pointer; }\n.mt-cp :focus-visible { outline: 2px solid var(--cp-focus); outline-offset: 2px; }\n/* Seiten von MichaThemeV5 im Shopware-Admin */\n/* einheitliches MGD Design, Werte nur aus mgd-tokens.css, dunkel wird nur dieser Bereich */\n.mt-sw-page .mt-sw-root { --mt-sw-text: var(--mgd-ui-text); --mt-sw-muted: var(--mgd-ui-text-muted); --mt-sw-line: var(--mgd-ui-border-strong); --mt-sw-soft: var(--mgd-ui-border); --mt-sw-focus: var(--mgd-ui-focus); --mt-sw-ok: var(--mgd-ui-success); --mt-sw-bad: var(--mgd-ui-danger); --mt-sw-bg: var(--mgd-ui-surface); max-width: 80rem; margin: 0 auto 24px; padding: var(--mgd-ui-space-4); background: var(--mgd-ui-surface); border: 1px solid var(--mgd-ui-border); border-radius: 18px; }\n.mt-sw-page .mt-sw-root .mgd-ui-head { margin-top: 0; }\n.mt-sw-card h2 { margin: 0 0 var(--mgd-ui-space-3); font-size: var(--mgd-ui-text-lg); }\n.mt-sw-page *:focus-visible { outline: 3px solid var(--mt-sw-focus); outline-offset: 2px; }\n.mt-sw-page h3 { margin: 0 0 8px; font-size: 16px; }\n.mt-sw-page p { margin: 0 0 8px; }\n.mt-sw-muted { color: var(--mt-sw-muted); }\n.mt-sw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\n.mt-sw-nav ul { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 16px; padding: 0; list-style: none; border-bottom: 1px solid var(--mt-sw-soft); }\n.mt-sw-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: var(--mt-sw-text); text-decoration: none; border-bottom: 3px solid transparent; }\n.mt-sw-nav a:hover { background: var(--mgd-ui-bg); }\n.mt-sw-nav a[aria-current=\"page\"] { font-weight: 700; color: var(--mgd-ui-heading); border-bottom-color: var(--mgd-ui-accent); }\n.mt-sw-note { padding: 10px 14px; margin: 0 0 16px; border: 1px solid var(--mt-sw-line); border-radius: var(--mgd-ui-radius-md); background: var(--mgd-ui-bg); }\n.mt-sw-note--ok { border-color: var(--mt-sw-ok); }\n.mt-sw-note--bad { border-color: var(--mt-sw-bad); }\n.mt-sw-note--info { border-color: var(--mgd-ui-info); }\n.mt-sw-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 12px; }\n/* Basic_BTN wie mgd-ui-btn */\n.mt-sw-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--mgd-ui-space-5); border: 1px solid var(--mt-sw-line); border-radius: var(--mgd-ui-radius-md); background: var(--mgd-ui-bg); color: var(--mgd-ui-heading); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }\n.mt-sw-btn:hover:not(:disabled) { background: var(--mt-sw-bg); }\n.mt-sw-btn:disabled { color: var(--mgd-ui-text-muted); background: var(--mgd-ui-surface-2); border-color: var(--mt-sw-line); cursor: not-allowed; }\n.mt-sw-btn--primary { background: var(--mgd-ui-accent); border-color: var(--mgd-ui-accent); color: var(--mgd-ui-on-accent); }\n.mt-sw-btn--primary:hover:not(:disabled) { background: var(--mgd-ui-accent-hover); }\n.mt-sw-btn--quiet { border-color: transparent; background: transparent; text-decoration: underline; padding: 0 var(--mgd-ui-space-2); }\n.mt-sw-btn--quiet:disabled { background: transparent; border-color: transparent; }\n.mt-sw-input, .mt-sw-select, .mt-sw-textarea { box-sizing: border-box; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--mt-sw-line); border-radius: var(--mgd-ui-radius-md); background: var(--mgd-ui-bg); color: var(--mt-sw-text); font: inherit; }\n.mt-sw-textarea { min-height: 96px; resize: vertical; }\n.mt-sw-input[aria-invalid=\"true\"] { border: 2px dashed var(--mt-sw-bad); }\n.mt-sw-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }\n.mt-sw-preset { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--mt-sw-soft); }\n.mt-sw-preset h3 { margin: 0; font-size: 15px; }\n.mt-sw-preset p { flex: 1; }\n.mt-sw-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }\n.mt-sw-seg { display: inline-flex; border: 1px solid var(--mt-sw-line); border-radius: 4px; overflow: hidden; }\n.mt-sw-seg label { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; cursor: pointer; }\n.mt-sw-seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }\n.mt-sw-seg input:checked + span { font-weight: 700; }\n.mt-sw-seg label:has(input:checked) { background: var(--mgd-ui-accent); color: var(--mgd-ui-on-accent); }\n.mt-sw-seg label:has(input:focus-visible) { outline: 3px solid var(--mt-sw-focus); outline-offset: -3px; }\n.mt-sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px 28px; }\n.mt-sw-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }\n.mt-sw-field--wide { grid-column: 1 / -1; }\n.mt-sw-field > label, .mt-sw-field > .mt-sw-label { font-weight: 600; }\n.mt-sw-help { margin: 0; font-size: 13px; color: var(--mt-sw-muted); }\n.mt-sw-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--mt-sw-muted); }\n.mt-sw-tag { display: inline-block; padding: 1px 8px; border: 1px solid var(--mt-sw-line); border-radius: 10px; font-size: 12px; color: var(--mt-sw-text); }\n.mt-sw-check { display: flex; align-items: center; gap: 10px; min-height: 44px; }\n.mt-sw-check input { width: 24px; height: 24px; margin: 0; accent-color: var(--mgd-ui-accent); }\n.mt-sw-unit { display: flex; align-items: center; gap: 8px; }\n.mt-sw-unit .mt-sw-input { max-width: 10rem; }\n.mt-sw-color { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }\n.mt-sw-color__swatch { flex: none; width: 32px; height: 32px; border: 2px solid var(--mt-sw-line); border-radius: 6px; background: repeating-conic-gradient(var(--mgd-ui-border) 0 25%, var(--mgd-ui-bg) 0 50%) 0 0 / 12px 12px; }\n.mt-sw-color__hex { width: auto; flex: 1 1 6rem; min-width: 6rem; max-width: 9rem; font-family: ui-monospace, Menlo, Consolas, monospace; }\n.mt-sw-color__panel { flex-basis: 100%; }\n.mt-sw-table { width: 100%; border-collapse: collapse; }\n.mt-sw-table th, .mt-sw-table td { padding: 8px 10px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--mt-sw-soft); }\n.mt-sw-table thead th { font-weight: 700; }\n.mt-sw-warn { margin: 0; padding: 0; list-style: none; }\n.mt-sw-warn li { padding: 4px 0; }\n.mt-sw-warn .mt-sw-bad { color: var(--mt-sw-bad); font-weight: 700; }\n.mt-sw-warn .mt-sw-good { color: var(--mt-sw-ok); }\n.mt-sw-previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }\n.mt-sw-pv { padding: 14px; border: 1px solid; border-radius: 6px; }\n.mt-sw-pv__card { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid; border-radius: 6px; }\n.mt-sw-pv__bar { display: block; height: 8px; width: 80%; border-radius: 4px; }\n.mt-sw-pv__bar--short { width: 50%; }\n.mt-sw-pv__bar--link { width: 30%; height: 4px; }\n.mt-sw-pv__btn { display: inline-flex; align-items: center; justify-content: center; width: 40%; height: 28px; border: 1px solid transparent; border-radius: 6px; }\n.mt-sw-pv__bar--btn { width: 50%; height: 6px; }\n.mt-sw-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }\n.mt-sw-status h3 { margin: 0; font-size: 18px; }\n.mt-sw-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 0; }\n.mt-sw-dl dt { font-weight: 600; }\n.mt-sw-dl dd { margin: 0; }\n.mt-sw-pre { max-height: 360px; overflow: auto; margin: 0; padding: 12px; border: 1px solid var(--mt-sw-soft); border-radius: 4px; background: var(--mt-sw-bg); white-space: pre-wrap; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; }\n.mt-sw-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }\n.mt-sw-cat { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }\n.mt-sw-cat__item { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--mt-sw-soft); border-radius: var(--mgd-ui-radius-lg); background: var(--mgd-ui-bg); }\n.mt-sw-cat__head { display: flex; align-items: center; gap: 10px; }\n.mt-sw-cat__head h3 { margin: 0; }\n.mt-sw-cat__icon { flex: none; width: 36px; height: 36px; border-radius: 6px; object-fit: cover; }\n.mt-sw-cat__icon--fallback { display: flex; align-items: center; justify-content: center; background: var(--mgd-ui-surface-2); font-weight: 700; }\n.mt-sw-cat__image { display: block; width: 100%; max-height: 160px; object-fit: cover; border-radius: 4px; }\n.mt-sw-cat__badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }\n.mt-sw-cat__text { flex: 1; margin: 0; }\n.mt-sw-cat__links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; }\n.mt-sw-page .mt-sw-root a:not(.mt-sw-btn) { color: var(--mgd-ui-info); }\n/* die :not() Kette muss bleiben, sonst linkblau im Dunkeln */\n.mt-sw-page .mt-sw-root.mgd-ui .mt-sw-nav a:not(.button):not(.mgd-ui-btn):not(.mgd-kit-catalog__button) { color: var(--mgd-ui-text); }\n.mt-sw-page .mt-sw-root.mgd-ui .mt-sw-nav a[aria-current=\"page\"]:not(.button):not(.mgd-ui-btn):not(.mgd-kit-catalog__button) { color: var(--mgd-ui-heading); }\n@media (prefers-reduced-motion: reduce) { .mt-sw-page * { transition: none !important; animation: none !important; } }\n";
+    var CSS = "/* MichaThemeV5 Colorpicker, nur Backend. Rahmen aus den MGD-Tokens (ohne .mgd-ui dunkles Anthrazit), Farben im Picker selbst sind Daten */\n.mt-cp { --cp-bg: var(--mgd-ui-surface-2, #1c1d20); --cp-surface: var(--mgd-ui-bg, #2d2f34); --cp-border: var(--mgd-ui-border-strong, #80858d); --cp-text: var(--mgd-ui-text, #ececee); --cp-focus: var(--mgd-ui-focus, #ffffff); display: grid; gap: .75rem; max-width: 18rem; padding: .75rem; background: var(--cp-bg); color: var(--cp-text); border: 1px solid var(--cp-border); border-radius: 12px; font: inherit; }\n.mt-cp__area { position: relative; height: 9rem; border-radius: 8px; cursor: crosshair; touch-action: none; }\n.mt-cp__knob { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #000, 0 1px 4px rgba(0,0,0,.5); pointer-events: none; }\n.mt-cp__hue { width: 100%; height: 1.25rem; margin: 0; accent-color: var(--cp-text); background: linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00); border-radius: 999px; appearance: none; -webkit-appearance: none; }\n.mt-cp__hue::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 2px solid #000; }\n.mt-cp__hue::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 2px solid #000; }\n.mt-cp__row { display: flex; gap: .5rem; }\n.mt-cp__hex { flex: 1; min-width: 0; min-height: 44px; padding: 0 .75rem; background: var(--cp-surface); color: var(--cp-text); border: 1px solid var(--cp-border); border-radius: 8px; font: inherit; font-family: ui-monospace, Menlo, Consolas, monospace; }\n.mt-cp__hex[aria-invalid=\"true\"] { border-width: 2px; border-style: dashed; }\n.mt-cp__btn { min-height: 44px; padding: 0 .9rem; background: var(--cp-surface); color: var(--cp-text); border: 1px solid var(--cp-border); border-radius: 8px; font: inherit; cursor: pointer; }\n.mt-cp__btn:hover { background: var(--mgd-ui-surface, #3b3d43); }\n.mt-cp__msg { margin: 0; min-height: 1.25rem; font-size: .875rem; color: var(--cp-text); }\n.mt-cp__palette { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }\n.mt-cp__chip { position: relative; display: flex; }\n.mt-cp__swatch { width: 44px; height: 44px; border: 2px solid var(--cp-border); border-radius: 8px; cursor: pointer; padding: 0; }\n.mt-cp__del { position: absolute; top: -.4rem; right: -.4rem; width: 24px; height: 24px; padding: 0; border: 1px solid var(--cp-border); border-radius: 50%; background: var(--cp-bg); color: var(--cp-text); line-height: 1; cursor: pointer; }\n.mt-cp :focus-visible { outline: 2px solid var(--cp-focus); outline-offset: 2px; }\n/* Seiten von MichaThemeV5 im Shopware-Admin */\n/* einheitliches MGD Design, Werte nur aus mgd-tokens.css, dunkel wird nur dieser Bereich */\n.mt-sw-page .mt-sw-root { --mt-sw-text: var(--mgd-ui-text); --mt-sw-muted: var(--mgd-ui-text-muted); --mt-sw-line: var(--mgd-ui-border-strong); --mt-sw-soft: var(--mgd-ui-border); --mt-sw-focus: var(--mgd-ui-focus); --mt-sw-ok: var(--mgd-ui-success); --mt-sw-bad: var(--mgd-ui-danger); --mt-sw-bg: var(--mgd-ui-surface); max-width: 80rem; margin: 0 auto 24px; padding: var(--mgd-ui-space-4); background: var(--mgd-ui-surface); border-radius: 12px; }\n.mt-sw-page .mt-sw-root .mgd-ui-head { margin-top: 0; }\n.mt-sw-card h2 { margin: 0 0 var(--mgd-ui-space-3); font-size: var(--mgd-ui-text-lg); }\n.mt-sw-page *:focus-visible { outline: 3px solid var(--mt-sw-focus); outline-offset: 2px; }\n.mt-sw-page h3 { margin: 0 0 8px; font-size: 16px; }\n.mt-sw-page p { margin: 0 0 8px; }\n.mt-sw-muted { color: var(--mt-sw-muted); }\n.mt-sw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\n.mt-sw-nav ul { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 16px; padding: 0; list-style: none; border-bottom: 1px solid var(--mt-sw-soft); }\n.mt-sw-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: var(--mt-sw-text); text-decoration: none; border-bottom: 3px solid transparent; }\n.mt-sw-nav a:hover { background: var(--mgd-ui-bg); }\n.mt-sw-nav a[aria-current=\"page\"] { font-weight: 700; color: var(--mgd-ui-heading); border-bottom-color: var(--mgd-ui-accent); }\n.mt-sw-note { padding: 10px 14px; margin: 0 0 16px; border: 1px solid var(--mt-sw-line); border-radius: var(--mgd-ui-radius-md); background: var(--mgd-ui-bg); }\n.mt-sw-note--ok { border-color: var(--mt-sw-ok); }\n.mt-sw-note--bad { border-color: var(--mt-sw-bad); }\n.mt-sw-note--info { border-color: var(--mgd-ui-info); }\n.mt-sw-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 12px; }\n/* Basic_BTN wie mgd-ui-btn */\n.mt-sw-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--mgd-ui-space-5); border: 1px solid var(--mt-sw-line); border-radius: var(--mgd-ui-radius-md); background: var(--mgd-ui-bg); color: var(--mgd-ui-heading); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }\n.mt-sw-btn:hover:not(:disabled) { background: var(--mt-sw-bg); }\n.mt-sw-btn:disabled { color: var(--mgd-ui-text-muted); background: var(--mgd-ui-surface-2); border-color: var(--mt-sw-line); cursor: not-allowed; }\n.mt-sw-btn--primary { background: var(--mgd-ui-accent); border-color: var(--mgd-ui-accent); color: var(--mgd-ui-on-accent); }\n.mt-sw-btn--primary:hover:not(:disabled) { background: var(--mgd-ui-accent-hover); }\n.mt-sw-btn--quiet { border-color: transparent; background: transparent; text-decoration: underline; padding: 0 var(--mgd-ui-space-2); }\n.mt-sw-btn--quiet:disabled { background: transparent; border-color: transparent; }\n.mt-sw-input, .mt-sw-select, .mt-sw-textarea { box-sizing: border-box; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--mt-sw-line); border-radius: var(--mgd-ui-radius-md); background: var(--mgd-ui-bg); color: var(--mt-sw-text); font: inherit; }\n.mt-sw-textarea { min-height: 96px; resize: vertical; }\n.mt-sw-input[aria-invalid=\"true\"] { border: 2px dashed var(--mt-sw-bad); }\n.mt-sw-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }\n.mt-sw-preset { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--mt-sw-soft); }\n.mt-sw-preset h3 { margin: 0; font-size: 15px; }\n.mt-sw-preset p { flex: 1; }\n.mt-sw-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }\n.mt-sw-seg { display: inline-flex; border: 1px solid var(--mt-sw-line); border-radius: 4px; overflow: hidden; }\n.mt-sw-seg label { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; cursor: pointer; }\n.mt-sw-seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }\n.mt-sw-seg input:checked + span { font-weight: 700; }\n.mt-sw-seg label:has(input:checked) { background: var(--mgd-ui-accent); color: var(--mgd-ui-on-accent); }\n.mt-sw-seg label:has(input:focus-visible) { outline: 3px solid var(--mt-sw-focus); outline-offset: -3px; }\n.mt-sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px 28px; }\n.mt-sw-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }\n.mt-sw-field--wide { grid-column: 1 / -1; }\n.mt-sw-field > label, .mt-sw-field > .mt-sw-label { font-weight: 600; }\n.mt-sw-help { margin: 0; font-size: 13px; color: var(--mt-sw-muted); }\n.mt-sw-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--mt-sw-muted); }\n.mt-sw-tag { display: inline-block; padding: 1px 8px; border: 1px solid var(--mt-sw-line); border-radius: 10px; font-size: 12px; color: var(--mt-sw-text); }\n.mt-sw-check { display: flex; align-items: center; gap: 10px; min-height: 44px; }\n.mt-sw-check input { width: 24px; height: 24px; margin: 0; accent-color: var(--mgd-ui-accent); }\n.mt-sw-unit { display: flex; align-items: center; gap: 8px; }\n.mt-sw-unit .mt-sw-input { max-width: 10rem; }\n.mt-sw-color { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }\n.mt-sw-color__swatch { flex: none; width: 32px; height: 32px; border: 2px solid var(--mt-sw-line); border-radius: 6px; background: repeating-conic-gradient(var(--mgd-ui-border) 0 25%, var(--mgd-ui-bg) 0 50%) 0 0 / 12px 12px; }\n.mt-sw-color__hex { width: auto; flex: 1 1 6rem; min-width: 6rem; max-width: 9rem; font-family: ui-monospace, Menlo, Consolas, monospace; }\n.mt-sw-color__panel { flex-basis: 100%; }\n.mt-sw-table { width: 100%; border-collapse: collapse; }\n.mt-sw-table th, .mt-sw-table td { padding: 8px 10px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--mt-sw-soft); }\n.mt-sw-table thead th { font-weight: 700; }\n.mt-sw-warn { margin: 0; padding: 0; list-style: none; }\n.mt-sw-warn li { padding: 4px 0; }\n.mt-sw-warn .mt-sw-bad { color: var(--mt-sw-bad); font-weight: 700; }\n.mt-sw-warn .mt-sw-good { color: var(--mt-sw-ok); }\n.mt-sw-previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }\n.mt-sw-pv { padding: 14px; border: 1px solid; border-radius: 6px; }\n.mt-sw-pv__card { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid; border-radius: 6px; }\n.mt-sw-pv__bar { display: block; height: 8px; width: 80%; border-radius: 4px; }\n.mt-sw-pv__bar--short { width: 50%; }\n.mt-sw-pv__bar--link { width: 30%; height: 4px; }\n.mt-sw-pv__btn { display: inline-flex; align-items: center; justify-content: center; width: 40%; height: 28px; border: 1px solid transparent; border-radius: 6px; }\n.mt-sw-pv__bar--btn { width: 50%; height: 6px; }\n.mt-sw-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }\n.mt-sw-status h3 { margin: 0; font-size: 18px; }\n.mt-sw-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 0; }\n.mt-sw-dl dt { font-weight: 600; }\n.mt-sw-dl dd { margin: 0; }\n.mt-sw-pre { max-height: 360px; overflow: auto; margin: 0; padding: 12px; border: 1px solid var(--mt-sw-soft); border-radius: 4px; background: var(--mt-sw-bg); white-space: pre-wrap; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; }\n.mt-sw-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }\n.mt-sw-cat { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }\n.mt-sw-cat__item { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--mt-sw-soft); border-radius: var(--mgd-ui-radius-lg); background: var(--mgd-ui-bg); }\n.mt-sw-cat__head { display: flex; align-items: center; gap: 10px; }\n.mt-sw-cat__head h3 { margin: 0; }\n.mt-sw-cat__icon { flex: none; width: 36px; height: 36px; border-radius: 6px; object-fit: cover; }\n.mt-sw-cat__icon--fallback { display: flex; align-items: center; justify-content: center; background: var(--mgd-ui-surface-2); font-weight: 700; }\n.mt-sw-cat__image { display: block; width: 100%; max-height: 160px; object-fit: cover; border-radius: 4px; }\n.mt-sw-cat__badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }\n.mt-sw-cat__text { flex: 1; margin: 0; }\n.mt-sw-cat__links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; }\n.mt-sw-page .mt-sw-root a:not(.mt-sw-btn) { color: var(--mgd-ui-info); }\n/* die :not() Kette muss bleiben, sonst linkblau im Dunkeln */\n.mt-sw-page .mt-sw-root.mgd-ui .mt-sw-nav a:not(.button):not(.mgd-ui-btn):not(.mgd-kit-catalog__button) { color: var(--mgd-ui-text); }\n.mt-sw-page .mt-sw-root.mgd-ui .mt-sw-nav a[aria-current=\"page\"]:not(.button):not(.mgd-ui-btn):not(.mgd-kit-catalog__button) { color: var(--mgd-ui-heading); }\n/* Einstellungen neu (2.5.14): Suche oben, Abschnitte links, eine Karte mit Trennlinien, Beschriftung links / Regler rechts */\n.mt-sw-searchbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px 0; margin-bottom: 4px; background: var(--mgd-ui-surface); }\n.mt-sw-searchbar__field { position: relative; flex: 1 1 320px; max-width: 560px; }\n.mt-sw-searchbar__field svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; fill: none; stroke: var(--mt-sw-muted); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }\n.mt-sw-searchbar__field .mt-sw-input { padding-left: 38px; padding-right: 120px; }\n.mt-sw-searchbar__count { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--mt-sw-muted); }\n.mt-sw-searchbar .mt-sw-chips { border: 0; margin: 0; padding: 0; }\n.mt-sw-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 12px; }\n.mt-sw-sections { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 2px; }\n.mt-sw-page .mt-sw-root .mt-sw-sections a { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 8px; color: var(--mgd-ui-text); text-decoration: none; }\n.mt-sw-page .mt-sw-root .mt-sw-sections a:hover { background: var(--mgd-ui-bg); color: var(--mgd-ui-heading); }\n.mt-sw-sections a span { font-size: 12px; color: var(--mt-sw-muted); }\n.mt-sw-groups.mgd-ui-card { padding: 0; }\n.mt-sw-group { padding: 20px 24px; border-top: 1px solid var(--mt-sw-soft); scroll-margin-top: 84px; }\n.mt-sw-group:first-child { border-top: 0; }\n.mt-sw-group h2 { margin: 0 0 12px; font-size: var(--mgd-ui-text-lg); color: var(--mgd-ui-heading); }\n.mt-sw-groups .mt-sw-grid { display: block; }\n.mt-sw-groups .mt-sw-field { display: grid; grid-template-columns: minmax(180px, 280px) minmax(0, 1fr); column-gap: 24px; row-gap: 4px; padding: 12px 0; border-top: 1px solid var(--mt-sw-soft); }\n.mt-sw-groups .mt-sw-field:first-child { border-top: 0; }\n.mt-sw-groups .mt-sw-field > label { grid-column: 1; grid-row: 1 / span 3; align-self: center; }\n.mt-sw-groups .mt-sw-field > :not(label) { grid-column: 2; }\n.mt-sw-groups .mt-sw-field--toggle > .mt-sw-check { grid-column: 1 / -1; }\n.mt-sw-page mark { background: color-mix(in srgb, var(--mgd-ui-accent) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }\n.mt-sw-empty { display: grid; justify-items: center; gap: 12px; padding: 40px 24px; text-align: center; color: var(--mt-sw-muted); }\n.mt-sw-empty strong { color: var(--mgd-ui-heading); }\n@media (max-width: 1000px) { .mt-sw-layout { grid-template-columns: 1fr; } .mt-sw-sections { position: static; flex-direction: row; flex-wrap: wrap; } .mt-sw-groups .mt-sw-field { grid-template-columns: 1fr; } .mt-sw-groups .mt-sw-field > label, .mt-sw-groups .mt-sw-field > :not(label) { grid-column: 1; grid-row: auto; } }\n@media (prefers-reduced-motion: reduce) { .mt-sw-page * { transition: none !important; animation: none !important; } }\n";
 
     window.MichaThemeV5Admin = window.MichaThemeV5Admin || {};
     window.MichaThemeV5Admin.addStyle = function () {
@@ -398,9 +398,9 @@
     };
 })();
 
-var deDE = {"michatheme-v5": {"menuTitle": "MichaThemeV5", "description": "Einstellungen, Lizenz und Plugin-Empfehlungen für das Theme", "nav": {"label": "Bereiche von MichaThemeV5", "settings": "Einstellungen", "license": "Lizenzen", "catalog": "Plugin-Empfehlungen", "info": "Info"}, "common": {"loading": "Wird geladen ...", "loadFailed": "Die Daten konnten nicht geladen werden. Bitte die Seite neu laden oder später noch einmal versuchen.", "readOnly": "Sie haben nur Leserechte. Ändern ist nicht möglich.", "noTheme": "Das Theme MichaThemeV5 wurde nicht gefunden. Bitte unter Erweiterungen prüfen, ob das Plugin installiert und aktiv ist.", "newTab": "(öffnet in neuem Tab)", "themeSelect": "Theme-Variante", "themeChild": "Kind-Theme", "dismiss": "Schließen"}, "settings": {"title": "Einstellungen", "save": "Speichern", "saving": "Wird gespeichert. Das Theme wird neu übersetzt, das kann bis zu einer Minute dauern.", "saved": "Gespeichert. Die Änderungen sind im Shop sichtbar, sobald das Theme übersetzt ist.", "savedCorrected": "Gespeichert. 1 ungültige Angabe wurde nicht übernommen und steht wieder auf Standard. | Gespeichert. {count} ungültige Angaben wurden nicht übernommen und stehen wieder auf Standard.", "saveFailed": "Speichern hat nicht geklappt. Bitte noch einmal versuchen. Details stehen im Shopware-Log.", "unsaved": "Keine Änderung | 1 Änderung nicht gespeichert | {count} Änderungen nicht gespeichert", "leave": "Es gibt ungespeicherte Änderungen. Seite wirklich verlassen?", "intro": "Alle Werte liegen in der normalen Theme-Konfiguration (Inhalte, Themes). Beide Wege ändern dasselbe."}, "presets": {"title": "Design-Presets", "intro": "Ein Preset setzt mehrere Einstellungen auf einmal. Es wirkt erst nach „Speichern“ und lässt sich vorher noch ändern.", "apply": "Preset anwenden", "applyNamed": "Preset „{name}“ anwenden", "applied": "Preset „{name}“ angewendet: 1 Einstellung geändert. Noch nicht gespeichert. | Preset „{name}“ angewendet: {count} Einstellungen geändert. Noch nicht gespeichert.", "appliedNone": "Preset „{name}“ angewendet. Es war nichts zu ändern.", "missing": "Auf Shopware nicht enthalten: {list}.", "sets": "Setzt:", "standard": {"label": "Standard", "help": "Die Grundeinstellung: Akzent Rot, weiche Ecken, normale Abstände, weiche Schatten, gefüllte Buttons. Eigene Farben werden geleert."}, "glass": {"label": "Glas", "help": "Glas-Flächen mit feinem Rand, runde Ecken und weiche Schatten. Bei alten Browsern und bei „Transparenz reduzieren“ bleiben die Flächen einfarbig."}, "compact": {"label": "Kompakt", "help": "Weniger Abstand, eckigere Ecken und breiterer Inhalt: mehr Produkte auf einen Blick."}}, "filter": {"title": "Suchen und filtern", "search": "Einstellung suchen", "placeholder": "z. B. Akzentfarbe, Schrift, Header", "mode": "Umfang", "simple": "Einfach", "expert": "Experte", "onlyChanged": "Nur geänderte", "results": "Keine Einstellung gefunden | 1 Treffer | {count} Treffer", "simpleHint": "Im Modus „Einfach“ sehen Sie die wichtigsten Einstellungen. „Experte“ zeigt alle."}, "field": {"reset": "Zurücksetzen", "resetNamed": "{name} auf Standard zurücksetzen", "default": "Standard: {value}", "defaultEmpty": "leer", "law": "Pflichtangabe, bitte mit Bedacht ändern.", "changed": "geändert", "on": "an", "off": "aus", "mediaId": "Medien-ID", "mediaHelp": "Wählen Sie ein Bild aus der Medienverwaltung.", "mediaFallback": "Medien-ID (aus Inhalte, Medien)", "invalidColor": "Bitte eine Farbe wie #c8161a eingeben."}, "colors": {"title": "Eigene Farben", "intro": "Leer lassen heißt: Standardfarbe des Themes. Hell und Dunkel sind getrennt einstellbar. Die Prüfung unten zeigt, ob Texte lesbar bleiben.", "color": "Farbe", "light": "Hell", "dark": "Dunkel", "open": "Farbwähler öffnen", "close": "Farbwähler schließen", "clear": "Leeren", "hexLabel": "{name} ({mode}), Farbwert als HEX", "warnings": "Kontrast-Prüfung", "warningsHint": "Geprüft werden nur Paare, bei denen Sie eine Farbe gesetzt haben (Ziel: mindestens 4,5 zu 1 für Text).", "warnOk": "in Ordnung", "warnLow": "zu niedrig", "warnNone": "Keine eigenen Farben gesetzt, nichts zu prüfen.", "warnMode": "{mode}: {label}, Kontrast {ratio} zu 1 (nötig {min}), {state}", "preview": "Vorschau", "previewMode": "Vorschau {mode}", "palette": "Palette", "paletteHint": "Der Farbwähler speichert bis zu 12 Farben für den ganzen Shop. Sie erscheinen in jedem Farbwähler.", "paletteSaved": "Palette gespeichert.", "paletteFailed": "Die Palette konnte nicht gespeichert werden.", "accentCheck": "Akzentfarbe: Kontrast Hell {light} zu 1, Dunkel {dark} zu 1 ({state}).", "token": {"bg": "Seitenhintergrund", "surface": "Fläche", "surface_2": "Fläche 2", "text": "Text", "text_muted": "Text gedämpft", "border_strong": "Rahmen", "link": "Link", "on_accent": "Button-Text", "header_bg": "Kopfzeile", "footer_bg": "Fußzeile", "announce_bg": "Ankündigungsleiste", "danger": "Sale/Fehler", "success": "Erfolg", "warning": "Warnung", "info": "Info", "focus": "Fokusrahmen"}}, "license": {"title": "Lizenzen", "statusTitle": "Lizenzstatus", "status": {"free": "Free aktiv", "active": "Pro aktiv", "problem": "Lizenz nicht aktiv"}, "tier": "Stufe: {tier}", "validUntil": "Gültig bis {date}.", "modules": "Gebuchte Module: {list}.", "grace": "Der Lizenzserver war nicht erreichbar, es gilt der zuletzt geprüfte Stand.", "domain": "Geprüft für die Domain {domain}. Die Lizenz gilt für die Domain, die in der Lizenz hinterlegt ist.", "reason": {"no_token": "Kein Lizenzcode eingetragen. Das Theme läuft mit allen Free-Funktionen.", "unreachable": "Der Lizenzserver ist gerade nicht erreichbar. Free-Funktionen bleiben aktiv, Ihr Shop läuft normal weiter.", "token_expired": "Die Lizenz ist abgelaufen. Free-Funktionen bleiben aktiv.", "token_revoked": "Die Lizenz wurde widerrufen oder gekündigt. Free-Funktionen bleiben aktiv.", "domain_mismatch": "Dieser Lizenzcode gilt nicht für diese Domain. Free-Funktionen bleiben aktiv.", "signature_invalid": "Der Lizenzcode ist nicht gültig. Bitte prüfen, ob er vollständig kopiert wurde.", "token_malformed": "Der Lizenzcode sieht nicht richtig aus. Bitte vollständig aus dem Kundenkonto kopieren.", "unknown_tier": "Die Lizenz gehört zu keiner bekannten Stufe. Free-Funktionen bleiben aktiv.", "other": "Die Lizenz ist ungültig. Free-Funktionen bleiben aktiv."}, "codeTitle": "Lizenzcode", "codeLabel": "Lizenzcode einfügen", "codeHelp": "Den Code finden Sie im Kundenkonto auf theme.michael-gahn.de. Nach dem Speichern wird er nie mehr im Klartext angezeigt.", "show": "Eingabe anzeigen", "stored": "Eingetragener Code: {masked}", "storedNone": "Es ist noch kein Lizenzcode eingetragen.", "saveCheck": "Speichern und prüfen", "recheck": "Jetzt prüfen", "remove": "Lizenzcode entfernen", "removeConfirm": "Lizenzcode wirklich entfernen? Pro-Funktionen sind danach aus.", "saved": "Lizenzcode gespeichert und geprüft.", "removed": "Lizenzcode entfernt.", "rechecked": "Lizenz neu geprüft.", "throttled": "Bitte kurz warten und noch einmal prüfen.", "errorFormat": "Der Code sieht nicht richtig aus. Er besteht aus drei Teilen mit Punkten. Bitte vollständig kopieren.", "errorFailed": "Das hat nicht geklappt. Bitte später noch einmal versuchen.", "saving": "Wird gespeichert. Das Theme wird neu übersetzt, das kann bis zu einer Minute dauern.", "buyTitle": "Lizenz kaufen oder verwalten", "buyText": "Pro-Funktionen und Updates gibt es auf der Website. Im Kundenkonto finden Sie danach den Lizenzcode.", "buyLink": "Zu theme.michael-gahn.de", "privacy": "Zur Prüfung gehen nur Lizenzcode und Domain an theme.michael-gahn.de. Besucher Ihres Shops sind nicht betroffen."}, "catalog": {"title": "Plugin-Empfehlungen", "intro": "Weitere Plugins von Michael Gahn DESIGN. Es wird nichts automatisch installiert. Zum Installieren laden Sie das ZIP herunter und laden es unter Erweiterungen, Meine Erweiterungen hoch.", "refresh": "Liste aktualisieren", "loading": "Liste wird geladen ...", "unavailable": "Die Liste ist gerade nicht erreichbar. Ihr Shop läuft ganz normal weiter. Bitte später noch einmal versuchen.", "stale": "Achtung: Die Liste konnte nicht neu geladen werden. Sie sehen den letzten bekannten Stand.", "throttled": "Bitte kurz warten, die Liste wurde gerade erst aktualisiert.", "empty": "Im Moment gibt es keine weiteren Plugins für Shopware 6.", "recommended": "Empfohlen", "free": "Kostenlos", "paid": "Kostenpflichtig", "announced": "Demnächst", "version": "Version", "download": "ZIP herunterladen", "details": "Mehr erfahren", "source": "Quelltext auf GitHub", "updatedAt": "Stand:", "privacy": "Hinweis: Zum Anzeigen der Bilder lädt Ihr Browser Dateien von theme.michael-gahn.de. Dabei sieht der Server Ihre IP-Adresse."}, "info": {"title": "Info", "versions": "Versionen", "plugin": "Plugin und Theme (eine Einheit)", "shopware": "Shopware", "php": "PHP", "schema": "Einstellungs-Schema", "status": "Zustand", "channels": "Verkaufskanäle mit diesem Theme", "channelsNone": "Dem Theme ist noch kein Verkaufskanal zugewiesen. Das Zuweisen ist ein bewusster Klick unter Inhalte, Themes.", "channelsOpen": "Theme-Manager öffnen (Inhalte, Themes)", "changelog": "Was ist neu", "changelogNone": "Kein Changelog gefunden.", "links": "Links", "linkShop": "Website und Kundenkonto", "linkSupport": "Support", "linkSource": "Quelltext auf GitHub", "ok": "in Ordnung", "themeFound": "Theme gefunden und aktiv im System", "assigned": "Theme ist Verkaufskanälen zugewiesen", "licenseKnown": "Lizenzstatus: {state}"}, "update": {"title": "Updates", "intro": "Hier sehen Sie, ob es eine neue Version gibt. Es wird nur nach Ihrem Klick nachgesehen. Nichts wird automatisch installiert.", "hint": "Die stündliche Prüfung hat Version {version} gefunden.", "check": "Nach Updates suchen", "available": "Version {version} ist verfügbar.", "none": "Sie haben die aktuelle Version.", "failed": "Die Update-Prüfung ist gerade nicht möglich. Bitte später erneut versuchen.", "install": "Version {version} einspielen", "confirm": "Version {version} jetzt einspielen? Vorher bitte ein Backup machen. Die Prüfsumme wird kontrolliert. Geht etwas schief, bleibt die bisherige Version erhalten.", "installing": "Update wird geladen und geprüft …", "installFailed": "Das Update konnte nicht eingespielt werden. Die bisherige Version ist unverändert.", "installed": "Version {version} ist vorbereitet. Letzter Schritt: unter Erweiterungen, Meine Erweiterungen bei MichaThemeV5 auf „Aktualisieren“ klicken."}, "head": {"settings": "Farben, Schrift und Layout vom Theme", "license": "Lizenzcode für das Theme", "catalog": "Weitere Plugins", "info": "Versionen, Änderungen und Links", "mode": "Darstellung", "auto": "Automatisch", "light": "Hell", "dark": "Dunkel"}}};
+var deDE = {"michatheme-v5": {"menuTitle": "MichaThemeV5", "description": "Einstellungen, Lizenz und Plugin-Empfehlungen für das Theme", "nav": {"label": "Bereiche von MichaThemeV5", "settings": "Einstellungen", "license": "Lizenzen", "catalog": "Plugin-Empfehlungen", "info": "Info"}, "common": {"loading": "Wird geladen ...", "loadFailed": "Die Daten konnten nicht geladen werden. Bitte die Seite neu laden oder später noch einmal versuchen.", "readOnly": "Sie haben nur Leserechte. Ändern ist nicht möglich.", "noTheme": "Das Theme MichaThemeV5 wurde nicht gefunden. Bitte unter Erweiterungen prüfen, ob das Plugin installiert und aktiv ist.", "newTab": "(öffnet in neuem Tab)", "themeSelect": "Theme-Variante", "themeChild": "Kind-Theme", "dismiss": "Schließen"}, "settings": {"title": "Einstellungen", "save": "Speichern", "saving": "Wird gespeichert. Das Theme wird neu übersetzt, das kann bis zu einer Minute dauern.", "saved": "Gespeichert. Die Änderungen sind im Shop sichtbar, sobald das Theme übersetzt ist.", "savedCorrected": "Gespeichert. 1 ungültige Angabe wurde nicht übernommen und steht wieder auf Standard. | Gespeichert. {count} ungültige Angaben wurden nicht übernommen und stehen wieder auf Standard.", "saveFailed": "Speichern hat nicht geklappt. Bitte noch einmal versuchen. Details stehen im Shopware-Log.", "unsaved": "Keine Änderung | 1 Änderung nicht gespeichert | {count} Änderungen nicht gespeichert", "leave": "Es gibt ungespeicherte Änderungen. Seite wirklich verlassen?", "intro": "Alle Werte liegen in der normalen Theme-Konfiguration (Inhalte, Themes). Beide Wege ändern dasselbe."}, "presets": {"title": "Design-Presets", "intro": "Ein Preset setzt mehrere Einstellungen auf einmal. Es wirkt erst nach „Speichern“ und lässt sich vorher noch ändern.", "apply": "Preset anwenden", "applyNamed": "Preset „{name}“ anwenden", "applied": "Preset „{name}“ angewendet: 1 Einstellung geändert. Noch nicht gespeichert. | Preset „{name}“ angewendet: {count} Einstellungen geändert. Noch nicht gespeichert.", "appliedNone": "Preset „{name}“ angewendet. Es war nichts zu ändern.", "missing": "Auf Shopware nicht enthalten: {list}.", "sets": "Setzt:", "standard": {"label": "Standard", "help": "Die Grundeinstellung: Akzent Rot, weiche Ecken, normale Abstände, weiche Schatten, gefüllte Buttons. Eigene Farben werden geleert."}, "glass": {"label": "Glas", "help": "Glas-Flächen mit feinem Rand, runde Ecken und weiche Schatten. Bei alten Browsern und bei „Transparenz reduzieren“ bleiben die Flächen einfarbig."}, "compact": {"label": "Kompakt", "help": "Weniger Abstand, eckigere Ecken und breiterer Inhalt: mehr Produkte auf einen Blick."}}, "filter": {"title": "Suchen und filtern", "search": "Einstellung suchen", "placeholder": "z. B. Akzentfarbe, Schrift, Header", "mode": "Umfang", "simple": "Einfach", "expert": "Experte", "onlyChanged": "Nur geänderte", "results": "Keine Einstellung gefunden | 1 Treffer | {count} Treffer", "simpleHint": "Im Modus „Einfach“ sehen Sie die wichtigsten Einstellungen. „Experte“ zeigt alle.", "reset": "Suche zurücksetzen"}, "field": {"reset": "Zurücksetzen", "resetNamed": "{name} auf Standard zurücksetzen", "default": "Standard: {value}", "defaultEmpty": "leer", "law": "Pflichtangabe, bitte mit Bedacht ändern.", "changed": "geändert", "on": "an", "off": "aus", "mediaId": "Medien-ID", "mediaHelp": "Wählen Sie ein Bild aus der Medienverwaltung.", "mediaFallback": "Medien-ID (aus Inhalte, Medien)", "invalidColor": "Bitte eine Farbe wie #c8161a eingeben."}, "colors": {"title": "Eigene Farben", "intro": "Leer lassen heißt: Standardfarbe des Themes. Hell und Dunkel sind getrennt einstellbar. Die Prüfung unten zeigt, ob Texte lesbar bleiben.", "color": "Farbe", "light": "Hell", "dark": "Dunkel", "open": "Farbwähler öffnen", "close": "Farbwähler schließen", "clear": "Leeren", "hexLabel": "{name} ({mode}), Farbwert als HEX", "warnings": "Kontrast-Prüfung", "warningsHint": "Geprüft werden nur Paare, bei denen Sie eine Farbe gesetzt haben (Ziel: mindestens 4,5 zu 1 für Text).", "warnOk": "in Ordnung", "warnLow": "zu niedrig", "warnNone": "Keine eigenen Farben gesetzt, nichts zu prüfen.", "warnMode": "{mode}: {label}, Kontrast {ratio} zu 1 (nötig {min}), {state}", "preview": "Vorschau", "previewMode": "Vorschau {mode}", "palette": "Palette", "paletteHint": "Der Farbwähler speichert bis zu 12 Farben für den ganzen Shop. Sie erscheinen in jedem Farbwähler.", "paletteSaved": "Palette gespeichert.", "paletteFailed": "Die Palette konnte nicht gespeichert werden.", "accentCheck": "Akzentfarbe: Kontrast Hell {light} zu 1, Dunkel {dark} zu 1 ({state}).", "token": {"bg": "Seitenhintergrund", "surface": "Fläche", "surface_2": "Fläche 2", "text": "Text", "text_muted": "Text gedämpft", "border_strong": "Rahmen", "link": "Link", "on_accent": "Button-Text", "header_bg": "Kopfzeile", "footer_bg": "Fußzeile", "announce_bg": "Ankündigungsleiste", "danger": "Sale/Fehler", "success": "Erfolg", "warning": "Warnung", "info": "Info", "focus": "Fokusrahmen"}}, "license": {"title": "Lizenzen", "statusTitle": "Lizenzstatus", "status": {"free": "Free aktiv", "active": "Pro aktiv", "problem": "Lizenz nicht aktiv"}, "tier": "Stufe: {tier}", "validUntil": "Gültig bis {date}.", "modules": "Gebuchte Module: {list}.", "grace": "Der Lizenzserver war nicht erreichbar, es gilt der zuletzt geprüfte Stand.", "domain": "Geprüft für die Domain {domain}. Die Lizenz gilt für die Domain, die in der Lizenz hinterlegt ist.", "reason": {"no_token": "Kein Lizenzcode eingetragen. Das Theme läuft mit allen Free-Funktionen.", "unreachable": "Der Lizenzserver ist gerade nicht erreichbar. Free-Funktionen bleiben aktiv, Ihr Shop läuft normal weiter.", "token_expired": "Die Lizenz ist abgelaufen. Free-Funktionen bleiben aktiv.", "token_revoked": "Die Lizenz wurde widerrufen oder gekündigt. Free-Funktionen bleiben aktiv.", "domain_mismatch": "Dieser Lizenzcode gilt nicht für diese Domain. Free-Funktionen bleiben aktiv.", "signature_invalid": "Der Lizenzcode ist nicht gültig. Bitte prüfen, ob er vollständig kopiert wurde.", "token_malformed": "Der Lizenzcode sieht nicht richtig aus. Bitte vollständig aus dem Kundenkonto kopieren.", "unknown_tier": "Die Lizenz gehört zu keiner bekannten Stufe. Free-Funktionen bleiben aktiv.", "other": "Die Lizenz ist ungültig. Free-Funktionen bleiben aktiv."}, "codeTitle": "Lizenzcode", "codeLabel": "Lizenzcode einfügen", "codeHelp": "Den Code finden Sie im Kundenkonto auf theme.michael-gahn.de. Nach dem Speichern wird er nie mehr im Klartext angezeigt.", "show": "Eingabe anzeigen", "stored": "Eingetragener Code: {masked}", "storedNone": "Es ist noch kein Lizenzcode eingetragen.", "saveCheck": "Speichern und prüfen", "recheck": "Jetzt prüfen", "remove": "Lizenzcode entfernen", "removeConfirm": "Lizenzcode wirklich entfernen? Pro-Funktionen sind danach aus.", "saved": "Lizenzcode gespeichert und geprüft.", "removed": "Lizenzcode entfernt.", "rechecked": "Lizenz neu geprüft.", "throttled": "Bitte kurz warten und noch einmal prüfen.", "errorFormat": "Der Code sieht nicht richtig aus. Er besteht aus drei Teilen mit Punkten. Bitte vollständig kopieren.", "errorFailed": "Das hat nicht geklappt. Bitte später noch einmal versuchen.", "saving": "Wird gespeichert. Das Theme wird neu übersetzt, das kann bis zu einer Minute dauern.", "buyTitle": "Lizenz kaufen oder verwalten", "buyText": "Pro-Funktionen und Updates gibt es auf der Website. Im Kundenkonto finden Sie danach den Lizenzcode.", "buyLink": "Zu theme.michael-gahn.de", "privacy": "Zur Prüfung gehen nur Lizenzcode und Domain an theme.michael-gahn.de. Besucher Ihres Shops sind nicht betroffen."}, "catalog": {"title": "Plugin-Empfehlungen", "intro": "Weitere Plugins von Michael Gahn DESIGN. Es wird nichts automatisch installiert. Zum Installieren laden Sie das ZIP herunter und laden es unter Erweiterungen, Meine Erweiterungen hoch.", "refresh": "Liste aktualisieren", "loading": "Liste wird geladen ...", "unavailable": "Die Liste ist gerade nicht erreichbar. Ihr Shop läuft ganz normal weiter. Bitte später noch einmal versuchen.", "stale": "Achtung: Die Liste konnte nicht neu geladen werden. Sie sehen den letzten bekannten Stand.", "throttled": "Bitte kurz warten, die Liste wurde gerade erst aktualisiert.", "empty": "Im Moment gibt es keine weiteren Plugins für Shopware 6.", "recommended": "Empfohlen", "free": "Kostenlos", "paid": "Kostenpflichtig", "announced": "Demnächst", "version": "Version", "download": "ZIP herunterladen", "details": "Mehr erfahren", "source": "Quelltext auf GitHub", "updatedAt": "Stand:", "privacy": "Hinweis: Zum Anzeigen der Bilder lädt Ihr Browser Dateien von theme.michael-gahn.de. Dabei sieht der Server Ihre IP-Adresse."}, "info": {"title": "Info", "versions": "Versionen", "plugin": "Plugin und Theme (eine Einheit)", "shopware": "Shopware", "php": "PHP", "schema": "Einstellungs-Schema", "status": "Zustand", "channels": "Verkaufskanäle mit diesem Theme", "channelsNone": "Dem Theme ist noch kein Verkaufskanal zugewiesen. Das Zuweisen ist ein bewusster Klick unter Inhalte, Themes.", "channelsOpen": "Theme-Manager öffnen (Inhalte, Themes)", "changelog": "Was ist neu", "changelogNone": "Kein Changelog gefunden.", "links": "Links", "linkShop": "Website und Kundenkonto", "linkSupport": "Support", "linkSource": "Quelltext auf GitHub", "ok": "in Ordnung", "themeFound": "Theme gefunden und aktiv im System", "assigned": "Theme ist Verkaufskanälen zugewiesen", "licenseKnown": "Lizenzstatus: {state}"}, "update": {"title": "Updates", "intro": "Hier sehen Sie, ob es eine neue Version gibt. Es wird nur nach Ihrem Klick nachgesehen. Nichts wird automatisch installiert.", "hint": "Die stündliche Prüfung hat Version {version} gefunden.", "check": "Nach Updates suchen", "available": "Version {version} ist verfügbar.", "none": "Sie haben die aktuelle Version.", "failed": "Die Update-Prüfung ist gerade nicht möglich. Bitte später erneut versuchen.", "install": "Version {version} einspielen", "confirm": "Version {version} jetzt einspielen? Vorher bitte ein Backup machen. Die Prüfsumme wird kontrolliert. Geht etwas schief, bleibt die bisherige Version erhalten.", "installing": "Update wird geladen und geprüft …", "installFailed": "Das Update konnte nicht eingespielt werden. Die bisherige Version ist unverändert.", "installed": "Version {version} ist vorbereitet. Letzter Schritt: unter Erweiterungen, Meine Erweiterungen bei MichaThemeV5 auf „Aktualisieren“ klicken."}, "head": {"settings": "Farben, Schrift und Layout vom Theme", "license": "Lizenzcode für das Theme", "catalog": "Weitere Plugins", "info": "Versionen, Änderungen und Links", "mode": "Darstellung", "auto": "Automatisch", "light": "Hell", "dark": "Dunkel"}}};
 
-var enGB = {"michatheme-v5": {"menuTitle": "MichaThemeV5", "description": "Settings, license and plugin recommendations for the theme", "nav": {"label": "MichaThemeV5 sections", "settings": "Settings", "license": "Licenses", "catalog": "Plugin recommendations", "info": "Info"}, "common": {"loading": "Loading ...", "loadFailed": "The data could not be loaded. Please reload the page or try again later.", "readOnly": "You have read-only access. Changing is not possible.", "noTheme": "The MichaThemeV5 theme was not found. Please check under Extensions that the plugin is installed and active.", "newTab": "(opens in a new tab)", "themeSelect": "Theme variant", "themeChild": "child theme", "dismiss": "Close"}, "settings": {"title": "Settings", "save": "Save", "saving": "Saving. The theme is being recompiled, this can take up to a minute.", "saved": "Saved. The changes show in the shop as soon as the theme is compiled.", "savedCorrected": "Saved. 1 invalid entry was not accepted and is back to default. | Saved. {count} invalid entries were not accepted and are back to default.", "saveFailed": "Saving did not work. Please try again. Details are in the Shopware log.", "unsaved": "No changes | 1 change not saved | {count} changes not saved", "leave": "There are unsaved changes. Really leave this page?", "intro": "All values are stored in the normal theme configuration (Content, Themes). Both ways change the same thing."}, "presets": {"title": "Design presets", "intro": "A preset sets several settings at once. It only takes effect after “Save” and can still be changed before.", "apply": "Apply preset", "applyNamed": "Apply preset “{name}”", "applied": "Preset “{name}” applied: 1 setting changed. Not saved yet. | Preset “{name}” applied: {count} settings changed. Not saved yet.", "appliedNone": "Preset “{name}” applied. Nothing needed to change.", "missing": "Not available on Shopware: {list}.", "sets": "Sets:", "standard": {"label": "Default", "help": "The default: red accent, soft corners, normal spacing, soft shadows, solid buttons. Custom colors are cleared."}, "glass": {"label": "Glass", "help": "Glass surfaces with a fine border, round corners and soft shadows. Old browsers and “reduce transparency” keep plain surfaces."}, "compact": {"label": "Compact", "help": "Less spacing, sharper corners and wider content: more products at a glance."}}, "filter": {"title": "Search and filter", "search": "Search settings", "placeholder": "e.g. accent color, font, header", "mode": "Scope", "simple": "Simple", "expert": "Expert", "onlyChanged": "Changed only", "results": "No setting found | 1 match | {count} matches", "simpleHint": "“Simple” shows the most important settings. “Expert” shows all of them."}, "field": {"reset": "Reset", "resetNamed": "Reset {name} to default", "default": "Default: {value}", "defaultEmpty": "empty", "law": "Legally required, please change with care.", "changed": "changed", "on": "on", "off": "off", "mediaId": "Media ID", "mediaHelp": "Choose an image from the media library.", "mediaFallback": "Media ID (from Content, Media)", "invalidColor": "Please enter a color like #c8161a."}, "colors": {"title": "Custom colors", "intro": "Leave empty to keep the theme default. Light and dark are set separately. The check below shows whether text stays readable.", "color": "Color", "light": "Light", "dark": "Dark", "open": "Open color picker", "close": "Close color picker", "clear": "Clear", "hexLabel": "{name} ({mode}), color value as HEX", "warnings": "Contrast check", "warningsHint": "Only pairs where you set a color are checked (goal: at least 4.5 to 1 for text).", "warnOk": "OK", "warnLow": "too low", "warnNone": "No custom colors set, nothing to check.", "warnMode": "{mode}: {label}, contrast {ratio} to 1 (needed {min}), {state}", "preview": "Preview", "previewMode": "Preview {mode}", "palette": "Palette", "paletteHint": "The color picker stores up to 12 colors for the whole shop. They appear in every color picker.", "paletteSaved": "Palette saved.", "paletteFailed": "The palette could not be saved.", "accentCheck": "Accent color: contrast light {light} to 1, dark {dark} to 1 ({state}).", "token": {"bg": "Page background", "surface": "Surface", "surface_2": "Surface 2", "text": "Text", "text_muted": "Muted text", "border_strong": "Border", "link": "Link", "on_accent": "Button text", "header_bg": "Header", "footer_bg": "Footer", "announce_bg": "Announcement bar", "danger": "Sale/error", "success": "Success", "warning": "Warning", "info": "Info", "focus": "Focus ring"}}, "license": {"title": "Licenses", "statusTitle": "License status", "status": {"free": "Free active", "active": "Pro active", "problem": "License not active"}, "tier": "Tier: {tier}", "validUntil": "Valid until {date}.", "modules": "Booked modules: {list}.", "grace": "The license server was not reachable, the last checked state applies.", "domain": "Checked for the domain {domain}. The license applies to the domain stored in the license.", "reason": {"no_token": "No license code entered. The theme runs with all free features.", "unreachable": "The license server is not reachable right now. Free features stay active, your shop keeps running.", "token_expired": "The license has expired. Free features stay active.", "token_revoked": "The license was revoked or cancelled. Free features stay active.", "domain_mismatch": "This license code is not valid for this domain. Free features stay active.", "signature_invalid": "The license code is not valid. Please check that it was copied completely.", "token_malformed": "The license code does not look right. Please copy it completely from your customer account.", "unknown_tier": "The license belongs to no known tier. Free features stay active.", "other": "The license is invalid. Free features stay active."}, "codeTitle": "License code", "codeLabel": "Paste license code", "codeHelp": "You find the code in your customer account on theme.michael-gahn.de. After saving it is never shown in plain text again.", "show": "Show input", "stored": "Stored code: {masked}", "storedNone": "No license code stored yet.", "saveCheck": "Save and check", "recheck": "Check now", "remove": "Remove license code", "removeConfirm": "Really remove the license code? Pro features are off afterwards.", "saved": "License code saved and checked.", "removed": "License code removed.", "rechecked": "License checked again.", "throttled": "Please wait a moment and check again.", "errorFormat": "The code does not look right. It has three parts separated by dots. Please copy it completely.", "errorFailed": "That did not work. Please try again later.", "saving": "Saving. The theme is being recompiled, this can take up to a minute.", "buyTitle": "Buy or manage a license", "buyText": "Pro features and updates are available on the website. Afterwards you find the license code in your customer account.", "buyLink": "Go to theme.michael-gahn.de", "privacy": "Only the license code and the domain are sent to theme.michael-gahn.de for checking. Visitors of your shop are not affected."}, "catalog": {"title": "Plugin recommendations", "intro": "More plugins by Michael Gahn DESIGN. Nothing is installed automatically. To install, download the ZIP and upload it under Extensions, My extensions.", "refresh": "Refresh list", "loading": "Loading list ...", "unavailable": "The list is not reachable right now. Your shop keeps running normally. Please try again later.", "stale": "Note: The list could not be refreshed. You see the last known state.", "throttled": "Please wait a moment, the list was just refreshed.", "empty": "There are no further plugins for Shopware 6 at the moment.", "recommended": "Recommended", "free": "Free", "paid": "Paid", "announced": "Coming soon", "version": "Version", "download": "Download ZIP", "details": "Learn more", "source": "Source code on GitHub", "updatedAt": "As of:", "privacy": "Note: To show the images your browser loads files from theme.michael-gahn.de. The server sees your IP address."}, "info": {"title": "Info", "versions": "Versions", "plugin": "Plugin and theme (one unit)", "shopware": "Shopware", "php": "PHP", "schema": "Settings schema", "status": "Status", "channels": "Sales channels using this theme", "channelsNone": "No sales channel is assigned to the theme yet. Assigning is a deliberate click under Content, Themes.", "channelsOpen": "Open theme manager (Content, Themes)", "changelog": "What is new", "changelogNone": "No changelog found.", "links": "Links", "linkShop": "Website and customer account", "linkSupport": "Support", "linkSource": "Source code on GitHub", "ok": "OK", "themeFound": "Theme found and active in the system", "assigned": "Theme is assigned to sales channels", "licenseKnown": "License status: {state}"}, "update": {"title": "Updates", "intro": "See here whether a new version is available. It is only checked after your click. Nothing is installed automatically.", "hint": "The hourly check found version {version}.", "check": "Check for updates", "available": "Version {version} is available.", "none": "You have the latest version.", "failed": "The update check is not possible right now. Please try again later.", "install": "Install version {version}", "confirm": "Install version {version} now? Please make a backup first. The checksum is verified. If anything fails, the current version stays in place.", "installing": "Downloading and verifying the update …", "installFailed": "The update could not be installed. The current version is unchanged.", "installed": "Version {version} is prepared. Last step: go to Extensions, My extensions and click “Update” for MichaThemeV5."}, "head": {"settings": "Theme colours, fonts and layout", "license": "Theme licence code", "catalog": "More plugins", "info": "Versions, changes and links", "mode": "Appearance", "auto": "Automatic", "light": "Light", "dark": "Dark"}}};
+var enGB = {"michatheme-v5": {"menuTitle": "MichaThemeV5", "description": "Settings, license and plugin recommendations for the theme", "nav": {"label": "MichaThemeV5 sections", "settings": "Settings", "license": "Licenses", "catalog": "Plugin recommendations", "info": "Info"}, "common": {"loading": "Loading ...", "loadFailed": "The data could not be loaded. Please reload the page or try again later.", "readOnly": "You have read-only access. Changing is not possible.", "noTheme": "The MichaThemeV5 theme was not found. Please check under Extensions that the plugin is installed and active.", "newTab": "(opens in a new tab)", "themeSelect": "Theme variant", "themeChild": "child theme", "dismiss": "Close"}, "settings": {"title": "Settings", "save": "Save", "saving": "Saving. The theme is being recompiled, this can take up to a minute.", "saved": "Saved. The changes show in the shop as soon as the theme is compiled.", "savedCorrected": "Saved. 1 invalid entry was not accepted and is back to default. | Saved. {count} invalid entries were not accepted and are back to default.", "saveFailed": "Saving did not work. Please try again. Details are in the Shopware log.", "unsaved": "No changes | 1 change not saved | {count} changes not saved", "leave": "There are unsaved changes. Really leave this page?", "intro": "All values are stored in the normal theme configuration (Content, Themes). Both ways change the same thing."}, "presets": {"title": "Design presets", "intro": "A preset sets several settings at once. It only takes effect after “Save” and can still be changed before.", "apply": "Apply preset", "applyNamed": "Apply preset “{name}”", "applied": "Preset “{name}” applied: 1 setting changed. Not saved yet. | Preset “{name}” applied: {count} settings changed. Not saved yet.", "appliedNone": "Preset “{name}” applied. Nothing needed to change.", "missing": "Not available on Shopware: {list}.", "sets": "Sets:", "standard": {"label": "Default", "help": "The default: red accent, soft corners, normal spacing, soft shadows, solid buttons. Custom colors are cleared."}, "glass": {"label": "Glass", "help": "Glass surfaces with a fine border, round corners and soft shadows. Old browsers and “reduce transparency” keep plain surfaces."}, "compact": {"label": "Compact", "help": "Less spacing, sharper corners and wider content: more products at a glance."}}, "filter": {"title": "Search and filter", "search": "Search settings", "placeholder": "e.g. accent color, font, header", "mode": "Scope", "simple": "Simple", "expert": "Expert", "onlyChanged": "Changed only", "results": "No setting found | 1 match | {count} matches", "simpleHint": "“Simple” shows the most important settings. “Expert” shows all of them.", "reset": "Reset search"}, "field": {"reset": "Reset", "resetNamed": "Reset {name} to default", "default": "Default: {value}", "defaultEmpty": "empty", "law": "Legally required, please change with care.", "changed": "changed", "on": "on", "off": "off", "mediaId": "Media ID", "mediaHelp": "Choose an image from the media library.", "mediaFallback": "Media ID (from Content, Media)", "invalidColor": "Please enter a color like #c8161a."}, "colors": {"title": "Custom colors", "intro": "Leave empty to keep the theme default. Light and dark are set separately. The check below shows whether text stays readable.", "color": "Color", "light": "Light", "dark": "Dark", "open": "Open color picker", "close": "Close color picker", "clear": "Clear", "hexLabel": "{name} ({mode}), color value as HEX", "warnings": "Contrast check", "warningsHint": "Only pairs where you set a color are checked (goal: at least 4.5 to 1 for text).", "warnOk": "OK", "warnLow": "too low", "warnNone": "No custom colors set, nothing to check.", "warnMode": "{mode}: {label}, contrast {ratio} to 1 (needed {min}), {state}", "preview": "Preview", "previewMode": "Preview {mode}", "palette": "Palette", "paletteHint": "The color picker stores up to 12 colors for the whole shop. They appear in every color picker.", "paletteSaved": "Palette saved.", "paletteFailed": "The palette could not be saved.", "accentCheck": "Accent color: contrast light {light} to 1, dark {dark} to 1 ({state}).", "token": {"bg": "Page background", "surface": "Surface", "surface_2": "Surface 2", "text": "Text", "text_muted": "Muted text", "border_strong": "Border", "link": "Link", "on_accent": "Button text", "header_bg": "Header", "footer_bg": "Footer", "announce_bg": "Announcement bar", "danger": "Sale/error", "success": "Success", "warning": "Warning", "info": "Info", "focus": "Focus ring"}}, "license": {"title": "Licenses", "statusTitle": "License status", "status": {"free": "Free active", "active": "Pro active", "problem": "License not active"}, "tier": "Tier: {tier}", "validUntil": "Valid until {date}.", "modules": "Booked modules: {list}.", "grace": "The license server was not reachable, the last checked state applies.", "domain": "Checked for the domain {domain}. The license applies to the domain stored in the license.", "reason": {"no_token": "No license code entered. The theme runs with all free features.", "unreachable": "The license server is not reachable right now. Free features stay active, your shop keeps running.", "token_expired": "The license has expired. Free features stay active.", "token_revoked": "The license was revoked or cancelled. Free features stay active.", "domain_mismatch": "This license code is not valid for this domain. Free features stay active.", "signature_invalid": "The license code is not valid. Please check that it was copied completely.", "token_malformed": "The license code does not look right. Please copy it completely from your customer account.", "unknown_tier": "The license belongs to no known tier. Free features stay active.", "other": "The license is invalid. Free features stay active."}, "codeTitle": "License code", "codeLabel": "Paste license code", "codeHelp": "You find the code in your customer account on theme.michael-gahn.de. After saving it is never shown in plain text again.", "show": "Show input", "stored": "Stored code: {masked}", "storedNone": "No license code stored yet.", "saveCheck": "Save and check", "recheck": "Check now", "remove": "Remove license code", "removeConfirm": "Really remove the license code? Pro features are off afterwards.", "saved": "License code saved and checked.", "removed": "License code removed.", "rechecked": "License checked again.", "throttled": "Please wait a moment and check again.", "errorFormat": "The code does not look right. It has three parts separated by dots. Please copy it completely.", "errorFailed": "That did not work. Please try again later.", "saving": "Saving. The theme is being recompiled, this can take up to a minute.", "buyTitle": "Buy or manage a license", "buyText": "Pro features and updates are available on the website. Afterwards you find the license code in your customer account.", "buyLink": "Go to theme.michael-gahn.de", "privacy": "Only the license code and the domain are sent to theme.michael-gahn.de for checking. Visitors of your shop are not affected."}, "catalog": {"title": "Plugin recommendations", "intro": "More plugins by Michael Gahn DESIGN. Nothing is installed automatically. To install, download the ZIP and upload it under Extensions, My extensions.", "refresh": "Refresh list", "loading": "Loading list ...", "unavailable": "The list is not reachable right now. Your shop keeps running normally. Please try again later.", "stale": "Note: The list could not be refreshed. You see the last known state.", "throttled": "Please wait a moment, the list was just refreshed.", "empty": "There are no further plugins for Shopware 6 at the moment.", "recommended": "Recommended", "free": "Free", "paid": "Paid", "announced": "Coming soon", "version": "Version", "download": "Download ZIP", "details": "Learn more", "source": "Source code on GitHub", "updatedAt": "As of:", "privacy": "Note: To show the images your browser loads files from theme.michael-gahn.de. The server sees your IP address."}, "info": {"title": "Info", "versions": "Versions", "plugin": "Plugin and theme (one unit)", "shopware": "Shopware", "php": "PHP", "schema": "Settings schema", "status": "Status", "channels": "Sales channels using this theme", "channelsNone": "No sales channel is assigned to the theme yet. Assigning is a deliberate click under Content, Themes.", "channelsOpen": "Open theme manager (Content, Themes)", "changelog": "What is new", "changelogNone": "No changelog found.", "links": "Links", "linkShop": "Website and customer account", "linkSupport": "Support", "linkSource": "Source code on GitHub", "ok": "OK", "themeFound": "Theme found and active in the system", "assigned": "Theme is assigned to sales channels", "licenseKnown": "License status: {state}"}, "update": {"title": "Updates", "intro": "See here whether a new version is available. It is only checked after your click. Nothing is installed automatically.", "hint": "The hourly check found version {version}.", "check": "Check for updates", "available": "Version {version} is available.", "none": "You have the latest version.", "failed": "The update check is not possible right now. Please try again later.", "install": "Install version {version}", "confirm": "Install version {version} now? Please make a backup first. The checksum is verified. If anything fails, the current version stays in place.", "installing": "Downloading and verifying the update …", "installFailed": "The update could not be installed. The current version is unchanged.", "installed": "Version {version} is prepared. Last step: go to Extensions, My extensions and click “Update” for MichaThemeV5."}, "head": {"settings": "Theme colours, fonts and layout", "license": "Theme licence code", "catalog": "More plugins", "info": "Versions, changes and links", "mode": "Appearance", "auto": "Automatic", "light": "Light", "dark": "Dark"}}};
 
 /* src/Resources/app/administration/src/module/michatheme-v5/locale.js */
 // Texte de-DE und en-GB (Schlüssel gleich, Test prüft das)
@@ -633,15 +633,15 @@ var enGB = {"michatheme-v5": {"menuTitle": "MichaThemeV5", "description": "Setti
 
     Shopware.Component.register('mt-sw-field', {
         template: `
-<div class="mt-sw-field" :class="{ 'mt-sw-field--wide': wide }">
+<div class="mt-sw-field" :class="{ 'mt-sw-field--wide': wide, 'mt-sw-field--hit': isHit, 'mt-sw-field--toggle': option.type === 'toggle' }">
     <template v-if="option.type === 'toggle'">
         <div class="mt-sw-check">
             <input type="checkbox" :id="fid" :checked="!!value" :disabled="disabled" :aria-describedby="describedBy" @change="$emit('update', $event.target.checked)">
-            <label :for="fid">{{ option.label }}</label>
+            <label :for="fid"><template v-for="(part, i) in labelParts" :key="i"><mark v-if="part.hit">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></label>
         </div>
     </template>
     <template v-else>
-        <label :for="fid">{{ option.label }}</label>
+        <label :for="fid"><template v-for="(part, i) in labelParts" :key="i"><mark v-if="part.hit">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></label>
         <select v-if="option.type === 'select' || option.type === 'font'" class="mt-sw-select" :id="fid" :value="value" :disabled="disabled" :aria-describedby="describedBy" @change="$emit('update', $event.target.value)">
             <option v-for="(label, key) in option.choices" :key="key" :value="key" :selected="String(value) === String(key)">{{ label }}</option>
         </select>
@@ -676,11 +676,21 @@ var enGB = {"michatheme-v5": {"menuTitle": "MichaThemeV5", "description": "Setti
             value: { required: false, default: '' },
             dirty: { type: Boolean, default: false },
             corrected: { type: Boolean, default: false },
-            disabled: { type: Boolean, default: false }
+            disabled: { type: Boolean, default: false },
+            query: { type: String, default: '' }
         },
 
         computed: {
             fid: function () { return 'mt-f-' + this.option.id; },
+            // Treffer im Namen markieren, nur Text-Teile
+            labelParts: function () {
+                var label = String(this.option.label || '');
+                var q = String(this.query || '').trim().toLowerCase();
+                var i = q ? label.toLowerCase().indexOf(q) : -1;
+                if (i < 0) { return [{ text: label, hit: false }]; }
+                return [{ text: label.slice(0, i), hit: false }, { text: label.slice(i, i + q.length), hit: true }, { text: label.slice(i + q.length), hit: false }];
+            },
+            isHit: function () { return String(this.query || '').trim() !== '' && this.labelParts.length > 1; },
             wide: function () { return this.option.input === 'textarea'; },
             describedBy: function () {
                 var ids = [];
@@ -757,7 +767,36 @@ var enGB = {"michatheme-v5": {"menuTitle": "MichaThemeV5", "description": "Setti
                     <p v-if="status.text" class="mt-sw-note" :class="'mt-sw-note--' + status.kind" role="status">{{ status.text }}</p>
                     <input id="mt-sw-palette-field" type="hidden" :value="paletteJson" @change="onPaletteChange($event.target.value)">
 
-                    <mt-sw-card :title="$tc('michatheme-v5.presets.title')">
+                    <!-- Suche oben, immer sichtbar (Kit 1.30 Design) -->
+                    <div class="mt-sw-searchbar" role="search">
+                        <div class="mt-sw-searchbar__field">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                            <label for="mt-sw-search" class="mt-sw-sr">{{ $tc('michatheme-v5.filter.search') }}</label>
+                            <input id="mt-sw-search" class="mt-sw-input" type="search" v-model="query" :placeholder="$tc('michatheme-v5.filter.placeholder')" autocomplete="off">
+                            <span class="mt-sw-searchbar__count" aria-live="polite">{{ resultText }}</span>
+                        </div>
+                        <fieldset class="mt-sw-chips">
+                            <legend class="mt-sw-sr">{{ $tc('michatheme-v5.filter.mode') }}</legend>
+                            <span class="mt-sw-seg">
+                                <label><input type="radio" name="mt-sw-mode" value="simple" v-model="mode"><span>{{ $tc('michatheme-v5.filter.simple') }}</span></label>
+                                <label><input type="radio" name="mt-sw-mode" value="expert" v-model="mode"><span>{{ $tc('michatheme-v5.filter.expert') }}</span></label>
+                            </span>
+                            <label class="mt-sw-check"><input type="checkbox" v-model="onlyChanged"><span>{{ $tc('michatheme-v5.filter.onlyChanged') }}</span></label>
+                        </fieldset>
+                    </div>
+                    <p v-if="mode === 'simple'" class="mt-sw-help">{{ $tc('michatheme-v5.filter.simpleHint') }} {{ $tc('michatheme-v5.settings.intro') }}</p>
+
+                    <div class="mt-sw-layout">
+                        <!-- Abschnitte links mit Anzahl -->
+                        <nav class="mt-sw-sections" :aria-label="$tc('michatheme-v5.filter.title')">
+                            <a v-if="!searching" href="#mt-g-presets" @click.prevent="jump('presets')">{{ $tc('michatheme-v5.presets.title') }}</a>
+                            <a v-for="g in cards" :key="g.id" :href="'#mt-g-' + g.id" @click.prevent="jump(g.id)">{{ g.label }}<span>{{ g.options.length }}</span></a>
+                        </nav>
+                        <!-- eine Karte, Abschnitte mit Trennlinien (keine Karte in Karte) -->
+                        <div class="mgd-ui-card mt-sw-groups">
+                            <section v-if="!searching" id="mt-g-presets" class="mt-sw-group">
+                                <h2>{{ $tc('michatheme-v5.presets.title') }}</h2>
+
                         <p>{{ $tc('michatheme-v5.presets.intro') }}</p>
                         <div v-if="themes.length > 1" class="mt-sw-field">
                             <label for="mt-sw-theme">{{ $tc('michatheme-v5.common.themeSelect') }}</label>
@@ -773,29 +812,10 @@ var enGB = {"michatheme-v5": {"menuTitle": "MichaThemeV5", "description": "Setti
                                 <button type="button" class="mt-sw-btn" :disabled="!canEdit" :aria-label="$tc('michatheme-v5.presets.applyNamed', 0, { name: presetLabel(p) })" @click="applyPreset(p)">{{ $tc('michatheme-v5.presets.apply') }}</button>
                             </li>
                         </ul>
-                    </mt-sw-card>
+                            </section>
+                            <section v-for="g in cards" :key="g.id" :id="'mt-g-' + g.id" class="mt-sw-group">
+                                <h2>{{ g.label }}</h2>
 
-                    <mt-sw-card :title="$tc('michatheme-v5.filter.title')">
-                        <div class="mt-sw-bar" role="search">
-                            <div class="mt-sw-field" style="flex:1 1 280px">
-                                <label for="mt-sw-search">{{ $tc('michatheme-v5.filter.search') }}</label>
-                                <input id="mt-sw-search" class="mt-sw-input" type="search" v-model="query" :placeholder="$tc('michatheme-v5.filter.placeholder')" autocomplete="off">
-                            </div>
-                            <fieldset class="mt-sw-chips" style="border:0;margin:0;padding:0">
-                                <legend class="mt-sw-sr">{{ $tc('michatheme-v5.filter.mode') }}</legend>
-                                <span class="mt-sw-seg">
-                                    <label><input type="radio" name="mt-sw-mode" value="simple" v-model="mode"><span>{{ $tc('michatheme-v5.filter.simple') }}</span></label>
-                                    <label><input type="radio" name="mt-sw-mode" value="expert" v-model="mode"><span>{{ $tc('michatheme-v5.filter.expert') }}</span></label>
-                                </span>
-                                <label class="mt-sw-check"><input type="checkbox" v-model="onlyChanged"><span>{{ $tc('michatheme-v5.filter.onlyChanged') }}</span></label>
-                            </fieldset>
-                        </div>
-                        <p class="mt-sw-help" aria-live="polite">{{ resultText }}</p>
-                        <p v-if="mode === 'simple'" class="mt-sw-help">{{ $tc('michatheme-v5.filter.simpleHint') }}</p>
-                        <p class="mt-sw-help">{{ $tc('michatheme-v5.settings.intro') }}</p>
-                    </mt-sw-card>
-
-                    <mt-sw-card v-for="g in cards" :key="g.id" :title="g.label">
                         <template v-if="g.id === colorGroupId">
                             <p>{{ $tc('michatheme-v5.colors.intro') }}</p>
                             <table class="mt-sw-table">
@@ -834,11 +854,17 @@ var enGB = {"michatheme-v5": {"menuTitle": "MichaThemeV5", "description": "Setti
                         </template>
                         <template v-else>
                             <div class="mt-sw-grid">
-                                <mt-sw-field v-for="o in g.options" :key="o.id" :option="o" :value="values[o.id]" :dirty="isDirty(o.id)" :corrected="!!corrected[o.id]" :disabled="!canEdit" @update="setValue(o.id, $event)"></mt-sw-field>
+                                <mt-sw-field v-for="o in g.options" :key="o.id" :option="o" :query="query" :value="values[o.id]" :dirty="isDirty(o.id)" :corrected="!!corrected[o.id]" :disabled="!canEdit" @update="setValue(o.id, $event)"></mt-sw-field>
                             </div>
                             <p v-if="g.id === 'colors' && accentWarning" class="mt-sw-note" :class="accentWarning.ok ? 'mt-sw-note--ok' : 'mt-sw-note--bad'" role="status">{{ accentWarning.text }}</p>
                         </template>
-                    </mt-sw-card>
+                            </section>
+                            <div v-if="!cards.length" class="mt-sw-empty" role="status">
+                                <strong>{{ $tc('michatheme-v5.filter.results', 0, { count: 0 }) }}</strong>
+                                <button type="button" class="mt-sw-btn" @click="query = ''; onlyChanged = false">{{ $tc('michatheme-v5.filter.reset') }}</button>
+                            </div>
+                        </div>
+                    </div>
                 </template>
             </div>
         </sw-card-view>
@@ -898,6 +924,7 @@ var enGB = {"michatheme-v5": {"menuTitle": "MichaThemeV5", "description": "Setti
 
                 return out;
             },
+            searching: function () { return this.query.trim() !== '' || this.onlyChanged; },
             resultCount: function () {
                 return this.cards.reduce(function (n, g) { return n + g.options.length; }, 0);
             },
@@ -971,6 +998,11 @@ var enGB = {"michatheme-v5": {"menuTitle": "MichaThemeV5", "description": "Setti
         },
 
         methods: {
+            // Abschnitt links anklicken > weich hinscrollen
+            jump: function (id) {
+                var el = this.$el && this.$el.querySelector ? this.$el.querySelector('#mt-g-' + id) : null;
+                if (el && el.scrollIntoView) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            },
             modeName: function (m) { return this.$tc(m === 'light' ? 'michatheme-v5.colors.light' : 'michatheme-v5.colors.dark'); },
 
             presetLabel: function (p) { return NS.tr(this, 'michatheme-v5.presets.' + p.id + '.label', p.label); },
@@ -1537,6 +1569,16 @@ var enGB = {"michatheme-v5": {"menuTitle": "MichaThemeV5", "description": "Setti
             info: { component: 'mt-sw-info', path: 'info', meta: meta }
         },
 
+        // Erweiterungen > MGD Tools > MichaThemeV5 (Menü kommt aus dem Baukasten 1.30)
+        navigation: [{
+            id: 'michatheme-v5-nav',
+            parent: 'mgd-tools',
+            label: 'michatheme-v5.menuTitle',
+            path: 'michatheme.v5.settings',
+            privilege: 'michatheme_v5.viewer',
+            position: 10
+        }],
+
         // Einstellungen > Erweiterungen
         settingsItem: [{
             name: 'michatheme-v5',
@@ -1696,12 +1738,7 @@ var enGB = {"michatheme-v5": {"menuTitle": "MichaThemeV5", "description": "Setti
         '        </sw-card>',
         '        <sw-card title="Weitere Plugins">',
         '          <div class="mgd-kit-catalog">',
-        '            <header class="mgd-kit-catalog__hero"><div class="mgd-kit-catalog__hero-copy"><p class="mgd-kit-catalog__eyebrow"><span class="mgd-kit-catalog__brand">MGD</span> Plugin-Kollektion für Shopware</p>',
-        '              <h3>Mehr aus deinem<br><em>Shop machen.</em></h3><p>Durchdachte Erweiterungen von Michael Gahn DESIGN.<br>Entdecke die passenden Werkzeuge für dein Shopware.</p></div>',
-        '              <div class="mgd-kit-catalog__hero-art" aria-hidden="true"><span class="mgd-kit-catalog__orbit"></span>',
-        '                <span v-for="(item, i) in heroItems" :key="item.slug" :class="\'mgd-kit-catalog__hero-icon mgd-kit-catalog__hero-icon--\' + i"><img v-if="mediaSrc(item.icon)" :src="mediaSrc(item.icon)" width="94" height="94" alt=""><svg v-else viewBox="0 0 128 128" width="94" height="94" aria-hidden="true" focusable="false"><rect width="128" height="128" rx="27" fill="#2b2a2d"/><g fill="none" stroke="#ff6b6e" stroke-width="5"><rect x="28" y="28" width="27" height="27" rx="5"/><rect x="28" y="73" width="27" height="27" rx="5"/><rect x="73" y="73" width="27" height="27" rx="5"/></g><path d="M86 27v28M72 41h28" stroke="#f0f0f0" stroke-width="5" stroke-linecap="round"/></svg></span>',
-        '                <span class="mgd-kit-catalog__art-caption">Gemacht für dein Shopware</span></div></header>',
-        '            <div class="mgd-kit-catalog__collection-bar"><p><strong>{{ recommendations.length }} Erweiterungen</strong><span>Installation nur von Hand</span></p></div>',
+        '            <header class="mgd-kit-catalog__flat"><p><strong>{{ recommendations.length }} Erweiterungen</strong> von Michael Gahn DESIGN, passend zu Shopware. Installation nur von Hand.</p></header>',
         '            <p v-if="recStale" class="mgd-kit-catalog__stale">Die Liste konnte gerade nicht aktualisiert werden. Du siehst den letzten bekannten Stand.</p>',
         '            <section class="mgd-kit-catalog__browser" aria-label="Plugins entdecken">',
         '              <div v-if="recommendations.length" class="mgd-kit-catalog__toolbar">',
@@ -1924,8 +1961,8 @@ var enGB = {"michatheme-v5": {"menuTitle": "MichaThemeV5", "description": "Setti
             // Listen + Texte nehmen sonst Shopwares dunkle Schrift > im Dunkeln unlesbar
             + '.mgd-kit-sw-ui .mt-card .mt-card__content,.mgd-kit-sw-ui .mt-card :is(dt,dd,summary){color:var(--mgd-ui-text)}.mgd-kit-sw-ui .mt-card.mt-card dt{color:var(--mgd-ui-text-muted)}'
             + '.mgd-kit-sw-ui .mt-card input[type=checkbox]{appearance:auto;width:18px;height:18px;margin:0 8px 0 0;background:none;accent-color:var(--mgd-ui-accent)}'
-            // Katalog-Kopf ist immer dunkel > Schrift hell, auch im Hell-Modus
-            + '.mgd-kit-sw-ui .mt-card .mgd-kit-catalog__hero h3{color:#fff}.mgd-kit-sw-ui .mt-card .mgd-kit-catalog__hero p{color:#d9d9d9}'
+            // flacher Kopf (Kit 1.30): eine Zeile, Karten gleich darunter
+            + '.mgd-kit-sw-ui .mgd-kit-catalog__flat{margin:0 0 12px}.mgd-kit-sw-ui .mgd-kit-catalog__flat p{margin:0;color:var(--mgd-ui-text-muted)}.mgd-kit-sw-ui .mgd-kit-catalog__flat strong{color:var(--mgd-ui-heading)}'
             // keine Karte in der Karte: Katalog hat eigene Karten
             + '.mgd-kit-sw-ui :is(.sw-card,.mt-card):has(.mgd-kit-catalog){background:transparent;border:0;box-shadow:none}';
         doc.head.appendChild(el);
@@ -3018,7 +3055,300 @@ var enGB = {"michatheme-v5": {"menuTitle": "MichaThemeV5", "description": "Setti
         });
     }
 
-    var api = { PRODUCT: PRODUCT, colorBind: colorBind, MODULE: MODULE, TEXTS: TEXTS, CATALOG_CSS: CATALOG_CSS, isLink: isLink, detailsUrl: detailsUrl, isTheme: isTheme, priceLabel: priceLabel, mediaName: mediaName, isDataUri: isDataUri, normalize: normalize, component: component };
+    // ==== MGD Tools (Kit 1.30): Menü unter Erweiterungen, Übersicht, Icons, Suche ====
+    // jedes MGD-Plugin bringt das Kit mit > Menü, Übersicht + Overrides nur einmal (window-Flag)
+    var TOOLS_NAV = 'mgd-tools';
+    var KIT_VERSION_TOOLS = '1.30.0';
+    var TOOLS_MODULE = 'mgd-tools';
+    // technischer Name > Kit-Produkt + Icon. Bekannte Shopware-Plugins, Rest bekommt das MGD-Zeichen
+    var TOOLS = {
+        MichaThemeV5: { product: 'michatheme-v5-shopware', icon: 'theme', page: 'michatheme.v5.settings' },
+        MgdInfobanner: { product: 'mgd-infobanner-shopware', icon: 'info' },
+        MgdDatenschutzPro: { product: 'mgd-datenschutz-shopware-pro', icon: 'ds' },
+        MgdBarrierefrei: { product: 'mgd-barrierefrei-shopware', icon: 'bf' },
+        MgdSlider: { product: 'mgd-slider-shopware', icon: 'slider' },
+        MgdSoldOut: { product: 'mgd-ausverkauft-shopware', icon: 'soldout' },
+        MgdEuLabel: { product: 'mgd-eu-label-shopware', icon: 'eu' },
+        MGDAIImageLabels: { product: 'mgd-ai-kennzeichnung-shopware', icon: 'ki' },
+        MichaThemeV5NotificationCenter: { product: '', icon: 'glocke' }
+    };
+    // Strich-Icons (24er Raster), weiß auf schwarzer Kachel, keine Emojis
+    var TOOLS_PATHS = {
+        theme: '<path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/>',
+        info: '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>',
+        ds: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+        bf: '<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8l7 1.5L19 8M12 9.5V15l-3 6M12 15l3 6"/>',
+        slider: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',
+        soldout: '<path d="M3 12l9-9h8v8l-9 9z"/><circle cx="15.5" cy="8.5" r="1.3"/><path d="M8 13l3 3"/>',
+        eu: '<circle cx="12" cy="12" r="8.5"/><path d="M9 9.5h4M9 12h3.5M9 14.5h4M9 9.5v5"/>',
+        ki: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><path d="M15 8.5h3"/>',
+        glocke: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+        mgd: '<path d="M6 18V7l6 7 6-7v11"/>'
+    };
+
+    function toolsInfo(name, author) {
+        if (Object.prototype.hasOwnProperty.call(TOOLS, name)) {
+            return TOOLS[name];
+        }
+        // unbekanntes Plugin von MGD > neutrales Zeichen, fremde Plugins bleiben unberührt
+        return /michael gahn/i.test(String(author || '')) ? { product: '', icon: 'mgd' } : null;
+    }
+
+    // SVG als data-URI für <img>, 96px damit es scharf bleibt
+    function toolsIcon(key) {
+        var path = TOOLS_PATHS[key] || TOOLS_PATHS.mgd;
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24">'
+            + '<rect width="24" height="24" rx="5.5" fill="#1f1f1f"/>'
+            + '<g transform="translate(4.2 4.2) scale(.65)" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+            + path + '</g></svg>';
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // Felder per Text filtern, Gruppen ohne Treffer ausblenden. Gibt Trefferzahl zurück
+    function toolsFilter(rootEl, fieldSel, groupSel, query) {
+        var q = String(query || '').trim().toLowerCase();
+        var hits = 0;
+        if (!rootEl || !rootEl.querySelectorAll) {
+            return 0;
+        }
+        Array.prototype.forEach.call(rootEl.querySelectorAll(fieldSel), function (f) {
+            var hit = !q || (f.textContent || '').toLowerCase().indexOf(q) >= 0;
+            f.style.display = hit ? '' : 'none';
+            if (f.classList) {
+                f.classList.toggle('mgd-tools-hit', !!q && hit);
+            }
+            if (hit) {
+                hits++;
+            }
+        });
+        Array.prototype.forEach.call(rootEl.querySelectorAll(groupSel), function (g) {
+            var fields = g.querySelectorAll(fieldSel);
+            var any = !fields.length || Array.prototype.some.call(fields, function (f) { return f.style.display !== 'none'; });
+            g.style.display = any ? '' : 'none';
+        });
+        return hits;
+    }
+
+    var TOOLS_CSS = '.mgd-tools-search{position:relative;max-width:460px;margin:0 0 16px}'
+        + '.mgd-tools-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:#6b6b6b;stroke-width:1.8;stroke-linecap:round}'
+        + '.mgd-tools-search input{box-sizing:border-box;width:100%;min-height:42px;padding:0 96px 0 38px;border:1px solid #d1d1d1;border-radius:8px;background:#fff;color:#1f1f1f;font:inherit}'
+        + '.mgd-tools-search input:focus{outline:2px solid #1f1f1f;outline-offset:2px;border-color:#1f1f1f}'
+        + '.mgd-tools-search span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:#6b6b6b}'
+        + '.mgd-tools-hit{background:#fde8e8;border-radius:6px}'
+        + '.mgd-tools-empty{padding:24px;text-align:center;color:#6b6b6b}'
+        + '.mgd-tools-list{margin:0;padding:0;list-style:none}'
+        + '.mgd-tools-list li{display:flex;align-items:center;gap:14px;padding:14px 4px;border-top:1px solid var(--mgd-ui-border,#e3e3e3)}'
+        + '.mgd-tools-list li:first-child{border-top:0}'
+        + '.mgd-tools-list img{width:40px;height:40px;border-radius:10px;flex:none}'
+        + '.mgd-tools-list .mgd-tools-name{font-weight:600;color:var(--mgd-ui-heading,#1f1f1f)}'
+        + '.mgd-tools-list .mgd-tools-meta{font-size:12px;color:var(--mgd-ui-text-muted,#6b6b6b)}'
+        + '.mgd-tools-list .mgd-tools-act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}';
+
+    function toolsStyle(doc) {
+        if (!doc || doc.getElementById('mgd-tools-style')) {
+            return;
+        }
+        var el = doc.createElement('style');
+        el.id = 'mgd-tools-style';
+        el.textContent = TOOLS_CSS;
+        doc.head.appendChild(el);
+    }
+
+    // Suchfeld vor ein Element setzen (DOM, kein v-html), filtert bei jeder Eingabe + wenn Shopware neu rendert
+    function toolsSearch(vm, anchorSel, scopeSel, fieldSel, groupSel, label) {
+        var doc = vm.$el && vm.$el.ownerDocument;
+        if (!doc || (vm.$el.querySelector && vm.$el.querySelector('.mgd-tools-search'))) {
+            return;
+        }
+        var anchor = vm.$el.querySelector(anchorSel);
+        if (!anchor || !anchor.parentNode) {
+            return;
+        }
+        toolsStyle(doc);
+        var box = doc.createElement('div');
+        box.className = 'mgd-tools-search';
+        box.setAttribute('role', 'search');
+        // Lupe + Feld + Trefferzahl, alles per createElement
+        var NS_SVG = 'http://www.w3.org/2000/svg';
+        var svg = doc.createElementNS(NS_SVG, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        var c = doc.createElementNS(NS_SVG, 'circle');
+        c.setAttribute('cx', '11'); c.setAttribute('cy', '11'); c.setAttribute('r', '7');
+        var l = doc.createElementNS(NS_SVG, 'path');
+        l.setAttribute('d', 'M20 20l-4-4');
+        svg.appendChild(c); svg.appendChild(l);
+        var input = doc.createElement('input');
+        input.type = 'search';
+        input.setAttribute('autocomplete', 'off');
+        var count = doc.createElement('span');
+        count.setAttribute('aria-live', 'polite');
+        box.appendChild(svg); box.appendChild(input); box.appendChild(count);
+        input.setAttribute('placeholder', label);
+        input.setAttribute('aria-label', label);
+        anchor.parentNode.insertBefore(box, anchor);
+        var run = function () {
+            var scope = vm.$el.querySelector(scopeSel) || vm.$el;
+            var n = toolsFilter(scope, fieldSel, groupSel, input.value);
+            count.textContent = input.value.trim() ? (n === 1 ? '1 Treffer' : n + ' Treffer') : '';
+        };
+        input.addEventListener('input', run);
+        // Reiter- oder Verkaufskanal-Wechsel baut die Felder neu > Filter wieder anwenden
+        if (typeof MutationObserver !== 'undefined') {
+            var t = null;
+            var mo = new MutationObserver(function () {
+                if (!input.value.trim()) {
+                    return;
+                }
+                clearTimeout(t);
+                t = setTimeout(run, 120);
+            });
+            mo.observe(vm.$el, { childList: true, subtree: true });
+            vm.mgdToolsObserver = mo;
+        }
+    }
+
+    // warten bis Shopware das Element gerendert hat, max. 10 s
+    function toolsWhenReady(vm, sel, fn) {
+        var tries = 0;
+        var go = function () {
+            if (vm.$el && vm.$el.querySelector && vm.$el.querySelector(sel)) {
+                fn();
+            } else if (tries++ < 40) {
+                setTimeout(go, 250);
+            }
+        };
+        go();
+    }
+
+    // Übersicht: alle MGD-Plugins aus Shopwares Plugin-Liste (auch die mit altem Kit)
+    var TOOLS_PAGE = {
+        template: [
+            '<sw-page class="mgd-kit-sw mgd-tools-page">',
+            '  <template #smart-bar-header><h2>MGD Tools</h2></template>',
+            '  <template #content><sw-card-view><div class="mgd-ui mgd-kit-sw-ui">',
+            '    <sw-card title="Deine MGD-Plugins">',
+            '      <p v-if="loading">Lädt …</p>',
+            '      <p v-else-if="!plugins.length">Keine MGD-Plugins gefunden.</p>',
+            '      <ul v-else class="mgd-tools-list">',
+            '        <li v-for="p in plugins" :key="p.id">',
+            '          <img :src="p.img" alt="" width="40" height="40">',
+            '          <div><div class="mgd-tools-name">{{ p.label }}</div><div class="mgd-tools-meta">Version {{ p.version }}, {{ p.active ? "Aktiv" : (p.installed ? "Inaktiv" : "Nicht installiert") }}</div></div>',
+            '          <div class="mgd-tools-act">',
+            '            <router-link v-if="p.page" class="mgd-ui-btn" :to="{ name: p.page }">Einstellungen</router-link>',
+            '            <router-link v-if="p.installed" class="mgd-ui-btn" :to="{ name: \'sw.extension.config\', params: { namespace: p.name } }">Konfigurieren</router-link>',
+            '          </div>',
+            '        </li>',
+            '      </ul>',
+            '    </sw-card>',
+            '  </div></sw-card-view></template>',
+            '</sw-page>'
+        ].join(''),
+        inject: ['repositoryFactory'],
+        data: function () { return { loading: true, plugins: [] }; },
+        created: function () {
+            var vm = this;
+            // MGD-Bausteine + hell/dunkel wie auf den Kit-Seiten
+            addStyle(typeof document !== 'undefined' ? document : null);
+            toolsStyle(typeof document !== 'undefined' ? document : null);
+            var Criteria = Shopware.Data.Criteria;
+            var c = new Criteria(1, 100);
+            c.addFilter(Criteria.contains('author', 'Michael Gahn'));
+            c.addSorting(Criteria.sort('label', 'ASC'));
+            vm.repositoryFactory.create('plugin').search(c, Shopware.Context.api).then(function (res) {
+                var router = vm.$router;
+                vm.plugins = (res || []).map(function (p) {
+                    var info = toolsInfo(p.name, p.author) || { product: '', icon: 'mgd' };
+                    var page = info.page || (info.product ? 'mgd.kit.' + info.product.replace(/-/g, '.') + '.index' : '');
+                    if (page && router && router.hasRoute && !router.hasRoute(page)) {
+                        page = '';
+                    }
+                    return { id: p.id, name: p.name, label: p.label || p.name, version: p.version, active: !!p.active,
+                        installed: !!p.installedAt, page: page, img: p.icon ? 'data:image/png;base64,' + p.icon : toolsIcon(info.icon) };
+                });
+            }).catch(function () { vm.plugins = []; }).finally(function () { vm.loading = false; });
+        }
+    };
+
+    function toolsInstall(rootObj) {
+        var R = rootObj || {};
+        if (R.__mgdToolsKit || !Shopware.Module || !Shopware.Component) {
+            return;
+        }
+        R.__mgdToolsKit = KIT_VERSION_TOOLS;
+        try {
+            Shopware.Component.register('mgd-tools-page', TOOLS_PAGE);
+            Shopware.Module.register(TOOLS_MODULE, {
+                type: 'plugin',
+                name: TOOLS_MODULE,
+                title: 'MGD Tools',
+                description: 'Alle Plugins von Michael Gahn DESIGN',
+                color: '#1f1f1f',
+                icon: 'regular-plug',
+                routes: { index: { component: 'mgd-tools-page', path: 'index', meta: { privilege: 'system_config:read' } } },
+                navigation: [
+                    { id: TOOLS_NAV, parent: 'sw-extension', label: 'MGD Tools', privilege: 'system_config:read', position: 50 },
+                    { id: TOOLS_NAV + '-overview', parent: TOOLS_NAV, label: 'Übersicht', path: 'mgd.tools.index', privilege: 'system_config:read', position: 1 }
+                ]
+            });
+        } catch (e) { /* nie die Admin killen */ }
+        if (!Shopware.Component.override) {
+            return;
+        }
+        // Icons: nur wenn das Plugin selbst keins hat
+        var withIcon = {
+            computed: {
+                image: function () {
+                    var ext = this.extension || {};
+                    if (!ext.icon && !ext.iconRaw) {
+                        var info = toolsInfo(ext.name, ext.producerName);
+                        if (info) {
+                            return toolsIcon(info.icon);
+                        }
+                    }
+                    return this.$super('image');
+                }
+            }
+        };
+        try {
+            Shopware.Component.override('sw-extension-card-base', withIcon);
+            Shopware.Component.override('sw-extension-config', {
+                computed: withIcon.computed,
+                mounted: function () {
+                    var vm = this;
+                    if (!toolsInfo(vm.namespace, vm.extension && vm.extension.producerName)) {
+                        return;
+                    }
+                    toolsWhenReady(vm, '.sw-system-config', function () {
+                        toolsSearch(vm, '.sw-system-config', '.sw-system-config', '[class*="sw-system-config--field-"]', '[class*="sw-system-config__card--"]', 'Einstellung suchen');
+                    });
+                },
+                beforeUnmount: function () {
+                    if (this.mgdToolsObserver) { this.mgdToolsObserver.disconnect(); }
+                }
+            });
+            // Theme-Einstellungen (Inhalte > Themes): Suche nur bei MichaThemeV5 und Kind-Themes davon
+            Shopware.Component.override('sw-theme-manager-detail', {
+                watch: {
+                    theme: function (t) {
+                        var vm = this;
+                        var name = t ? String(t.technicalName || '') + ' ' + String(t.name || '') + ' ' + String(t.author || '') : '';
+                        if (!/MichaThemeV5|Michael Gahn/i.test(name)) {
+                            return;
+                        }
+                        toolsWhenReady(vm, '.sw-theme-manager-detail__tabs', function () {
+                            toolsSearch(vm, '.sw-theme-manager-detail__tabs', '.sw-theme-manager-detail__content', '.sw-theme-manager-detail__content-section-field', '.sw-card, .mt-card', 'Theme-Einstellung suchen');
+                        });
+                    }
+                },
+                beforeUnmount: function () {
+                    if (this.mgdToolsObserver) { this.mgdToolsObserver.disconnect(); }
+                }
+            });
+        } catch (e) { /* nie die Admin killen */ }
+    }
+
+    var api = { PRODUCT: PRODUCT, TOOLS: TOOLS, toolsIcon: toolsIcon, toolsFilter: toolsFilter, toolsInfo: toolsInfo, colorBind: colorBind, MODULE: MODULE, TEXTS: TEXTS, CATALOG_CSS: CATALOG_CSS, isLink: isLink, detailsUrl: detailsUrl, isTheme: isTheme, priceLabel: priceLabel, mediaName: mediaName, isDataUri: isDataUri, normalize: normalize, component: component };
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = api;
     }
@@ -3028,6 +3358,7 @@ var enGB = {"michatheme-v5": {"menuTitle": "MichaThemeV5", "description": "Setti
 
     Shopware.Component.register(MODULE + '-page', component);
     colorInstall();
+    toolsInstall(root);
     // --settings-item=no: Plugin hat schon einen eigenen Eintrag > keinen zweiten (Seite bleibt per Route erreichbar)
     var withItem = 'no' !== 'no';
     Shopware.Module.register(MODULE, {
@@ -3040,6 +3371,15 @@ var enGB = {"michatheme-v5": {"menuTitle": "MichaThemeV5", "description": "Setti
         routes: {
             index: { component: MODULE + '-page', path: 'index', meta: { parentPath: 'sw.settings.index.plugins', privilege: 'system_config:read' } }
         },
+        // Erweiterungen > MGD Tools > Plugin (Kit 1.30), nur wenn das Plugin keinen eigenen Eintrag hat
+        navigation: withItem ? [{
+            id: MODULE + '-nav',
+            parent: TOOLS_NAV,
+            label: 'MichaThemeV5',
+            path: MODULE.replace(/-/g, '.') + '.index',
+            privilege: 'system_config:read',
+            position: 20
+        }] : [],
         // Einstellungen > Erweiterungen
         settingsItem: withItem ? [{
             name: MODULE,

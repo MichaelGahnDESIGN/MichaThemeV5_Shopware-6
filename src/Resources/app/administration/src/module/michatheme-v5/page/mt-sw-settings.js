@@ -30,7 +30,36 @@
                     <p v-if="status.text" class="mt-sw-note" :class="'mt-sw-note--' + status.kind" role="status">{{ status.text }}</p>
                     <input id="mt-sw-palette-field" type="hidden" :value="paletteJson" @change="onPaletteChange($event.target.value)">
 
-                    <mt-sw-card :title="$tc('michatheme-v5.presets.title')">
+                    <!-- Suche oben, immer sichtbar (Kit 1.30 Design) -->
+                    <div class="mt-sw-searchbar" role="search">
+                        <div class="mt-sw-searchbar__field">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                            <label for="mt-sw-search" class="mt-sw-sr">{{ $tc('michatheme-v5.filter.search') }}</label>
+                            <input id="mt-sw-search" class="mt-sw-input" type="search" v-model="query" :placeholder="$tc('michatheme-v5.filter.placeholder')" autocomplete="off">
+                            <span class="mt-sw-searchbar__count" aria-live="polite">{{ resultText }}</span>
+                        </div>
+                        <fieldset class="mt-sw-chips">
+                            <legend class="mt-sw-sr">{{ $tc('michatheme-v5.filter.mode') }}</legend>
+                            <span class="mt-sw-seg">
+                                <label><input type="radio" name="mt-sw-mode" value="simple" v-model="mode"><span>{{ $tc('michatheme-v5.filter.simple') }}</span></label>
+                                <label><input type="radio" name="mt-sw-mode" value="expert" v-model="mode"><span>{{ $tc('michatheme-v5.filter.expert') }}</span></label>
+                            </span>
+                            <label class="mt-sw-check"><input type="checkbox" v-model="onlyChanged"><span>{{ $tc('michatheme-v5.filter.onlyChanged') }}</span></label>
+                        </fieldset>
+                    </div>
+                    <p v-if="mode === 'simple'" class="mt-sw-help">{{ $tc('michatheme-v5.filter.simpleHint') }} {{ $tc('michatheme-v5.settings.intro') }}</p>
+
+                    <div class="mt-sw-layout">
+                        <!-- Abschnitte links mit Anzahl -->
+                        <nav class="mt-sw-sections" :aria-label="$tc('michatheme-v5.filter.title')">
+                            <a v-if="!searching" href="#mt-g-presets" @click.prevent="jump('presets')">{{ $tc('michatheme-v5.presets.title') }}</a>
+                            <a v-for="g in cards" :key="g.id" :href="'#mt-g-' + g.id" @click.prevent="jump(g.id)">{{ g.label }}<span>{{ g.options.length }}</span></a>
+                        </nav>
+                        <!-- eine Karte, Abschnitte mit Trennlinien (keine Karte in Karte) -->
+                        <div class="mgd-ui-card mt-sw-groups">
+                            <section v-if="!searching" id="mt-g-presets" class="mt-sw-group">
+                                <h2>{{ $tc('michatheme-v5.presets.title') }}</h2>
+
                         <p>{{ $tc('michatheme-v5.presets.intro') }}</p>
                         <div v-if="themes.length > 1" class="mt-sw-field">
                             <label for="mt-sw-theme">{{ $tc('michatheme-v5.common.themeSelect') }}</label>
@@ -46,29 +75,10 @@
                                 <button type="button" class="mt-sw-btn" :disabled="!canEdit" :aria-label="$tc('michatheme-v5.presets.applyNamed', 0, { name: presetLabel(p) })" @click="applyPreset(p)">{{ $tc('michatheme-v5.presets.apply') }}</button>
                             </li>
                         </ul>
-                    </mt-sw-card>
+                            </section>
+                            <section v-for="g in cards" :key="g.id" :id="'mt-g-' + g.id" class="mt-sw-group">
+                                <h2>{{ g.label }}</h2>
 
-                    <mt-sw-card :title="$tc('michatheme-v5.filter.title')">
-                        <div class="mt-sw-bar" role="search">
-                            <div class="mt-sw-field" style="flex:1 1 280px">
-                                <label for="mt-sw-search">{{ $tc('michatheme-v5.filter.search') }}</label>
-                                <input id="mt-sw-search" class="mt-sw-input" type="search" v-model="query" :placeholder="$tc('michatheme-v5.filter.placeholder')" autocomplete="off">
-                            </div>
-                            <fieldset class="mt-sw-chips" style="border:0;margin:0;padding:0">
-                                <legend class="mt-sw-sr">{{ $tc('michatheme-v5.filter.mode') }}</legend>
-                                <span class="mt-sw-seg">
-                                    <label><input type="radio" name="mt-sw-mode" value="simple" v-model="mode"><span>{{ $tc('michatheme-v5.filter.simple') }}</span></label>
-                                    <label><input type="radio" name="mt-sw-mode" value="expert" v-model="mode"><span>{{ $tc('michatheme-v5.filter.expert') }}</span></label>
-                                </span>
-                                <label class="mt-sw-check"><input type="checkbox" v-model="onlyChanged"><span>{{ $tc('michatheme-v5.filter.onlyChanged') }}</span></label>
-                            </fieldset>
-                        </div>
-                        <p class="mt-sw-help" aria-live="polite">{{ resultText }}</p>
-                        <p v-if="mode === 'simple'" class="mt-sw-help">{{ $tc('michatheme-v5.filter.simpleHint') }}</p>
-                        <p class="mt-sw-help">{{ $tc('michatheme-v5.settings.intro') }}</p>
-                    </mt-sw-card>
-
-                    <mt-sw-card v-for="g in cards" :key="g.id" :title="g.label">
                         <template v-if="g.id === colorGroupId">
                             <p>{{ $tc('michatheme-v5.colors.intro') }}</p>
                             <table class="mt-sw-table">
@@ -107,11 +117,17 @@
                         </template>
                         <template v-else>
                             <div class="mt-sw-grid">
-                                <mt-sw-field v-for="o in g.options" :key="o.id" :option="o" :value="values[o.id]" :dirty="isDirty(o.id)" :corrected="!!corrected[o.id]" :disabled="!canEdit" @update="setValue(o.id, $event)"></mt-sw-field>
+                                <mt-sw-field v-for="o in g.options" :key="o.id" :option="o" :query="query" :value="values[o.id]" :dirty="isDirty(o.id)" :corrected="!!corrected[o.id]" :disabled="!canEdit" @update="setValue(o.id, $event)"></mt-sw-field>
                             </div>
                             <p v-if="g.id === 'colors' && accentWarning" class="mt-sw-note" :class="accentWarning.ok ? 'mt-sw-note--ok' : 'mt-sw-note--bad'" role="status">{{ accentWarning.text }}</p>
                         </template>
-                    </mt-sw-card>
+                            </section>
+                            <div v-if="!cards.length" class="mt-sw-empty" role="status">
+                                <strong>{{ $tc('michatheme-v5.filter.results', 0, { count: 0 }) }}</strong>
+                                <button type="button" class="mt-sw-btn" @click="query = ''; onlyChanged = false">{{ $tc('michatheme-v5.filter.reset') }}</button>
+                            </div>
+                        </div>
+                    </div>
                 </template>
             </div>
         </sw-card-view>
@@ -171,6 +187,7 @@
 
                 return out;
             },
+            searching: function () { return this.query.trim() !== '' || this.onlyChanged; },
             resultCount: function () {
                 return this.cards.reduce(function (n, g) { return n + g.options.length; }, 0);
             },
@@ -244,6 +261,11 @@
         },
 
         methods: {
+            // Abschnitt links anklicken > weich hinscrollen
+            jump: function (id) {
+                var el = this.$el && this.$el.querySelector ? this.$el.querySelector('#mt-g-' + id) : null;
+                if (el && el.scrollIntoView) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            },
             modeName: function (m) { return this.$tc(m === 'light' ? 'michatheme-v5.colors.light' : 'michatheme-v5.colors.dark'); },
 
             presetLabel: function (p) { return NS.tr(this, 'michatheme-v5.presets.' + p.id + '.label', p.label); },

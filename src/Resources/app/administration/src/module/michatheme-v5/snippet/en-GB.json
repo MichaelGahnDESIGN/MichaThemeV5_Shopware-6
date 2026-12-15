@@ -61,7 +61,8 @@
       "expert": "Expert",
       "onlyChanged": "Changed only",
       "results": "No setting found | 1 match | {count} matches",
-      "simpleHint": "“Simple” shows the most important settings. “Expert” shows all of them."
+      "simpleHint": "“Simple” shows the most important settings. “Expert” shows all of them.",
+      "reset": "Reset search"
     },
     "field": {
       "reset": "Reset",

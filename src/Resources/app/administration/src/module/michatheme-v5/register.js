@@ -23,6 +23,16 @@
             info: { component: 'mt-sw-info', path: 'info', meta: meta }
         },
 
+        // Erweiterungen > MGD Tools > MichaThemeV5 (Menü kommt aus dem Baukasten 1.30)
+        navigation: [{
+            id: 'michatheme-v5-nav',
+            parent: 'mgd-tools',
+            label: 'michatheme-v5.menuTitle',
+            path: 'michatheme.v5.settings',
+            privilege: 'michatheme_v5.viewer',
+            position: 10
+        }],
+
         // Einstellungen > Erweiterungen
         settingsItem: [{
             name: 'michatheme-v5',

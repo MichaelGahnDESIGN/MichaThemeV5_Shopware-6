@@ -8,15 +8,15 @@
 
     Shopware.Component.register('mt-sw-field', {
         template: `
-<div class="mt-sw-field" :class="{ 'mt-sw-field--wide': wide }">
+<div class="mt-sw-field" :class="{ 'mt-sw-field--wide': wide, 'mt-sw-field--hit': isHit, 'mt-sw-field--toggle': option.type === 'toggle' }">
     <template v-if="option.type === 'toggle'">
         <div class="mt-sw-check">
             <input type="checkbox" :id="fid" :checked="!!value" :disabled="disabled" :aria-describedby="describedBy" @change="$emit('update', $event.target.checked)">
-            <label :for="fid">{{ option.label }}</label>
+            <label :for="fid"><template v-for="(part, i) in labelParts" :key="i"><mark v-if="part.hit">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></label>
         </div>
     </template>
     <template v-else>
-        <label :for="fid">{{ option.label }}</label>
+        <label :for="fid"><template v-for="(part, i) in labelParts" :key="i"><mark v-if="part.hit">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></label>
         <select v-if="option.type === 'select' || option.type === 'font'" class="mt-sw-select" :id="fid" :value="value" :disabled="disabled" :aria-describedby="describedBy" @change="$emit('update', $event.target.value)">
             <option v-for="(label, key) in option.choices" :key="key" :value="key" :selected="String(value) === String(key)">{{ label }}</option>
         </select>
@@ -51,11 +51,21 @@
             value: { required: false, default: '' },
             dirty: { type: Boolean, default: false },
             corrected: { type: Boolean, default: false },
-            disabled: { type: Boolean, default: false }
+            disabled: { type: Boolean, default: false },
+            query: { type: String, default: '' }
         },
 
         computed: {
             fid: function () { return 'mt-f-' + this.option.id; },
+            // Treffer im Namen markieren, nur Text-Teile
+            labelParts: function () {
+                var label = String(this.option.label || '');
+                var q = String(this.query || '').trim().toLowerCase();
+                var i = q ? label.toLowerCase().indexOf(q) : -1;
+                if (i < 0) { return [{ text: label, hit: false }]; }
+                return [{ text: label.slice(0, i), hit: false }, { text: label.slice(i, i + q.length), hit: true }, { text: label.slice(i + q.length), hit: false }];
+            },
+            isHit: function () { return String(this.query || '').trim() !== '' && this.labelParts.length > 1; },
             wide: function () { return this.option.input === 'textarea'; },
             describedBy: function () {
                 var ids = [];

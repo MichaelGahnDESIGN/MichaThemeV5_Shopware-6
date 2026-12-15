@@ -61,7 +61,8 @@
       "expert": "Experte",
       "onlyChanged": "Nur geänderte",
       "results": "Keine Einstellung gefunden | 1 Treffer | {count} Treffer",
-      "simpleHint": "Im Modus „Einfach“ sehen Sie die wichtigsten Einstellungen. „Experte“ zeigt alle."
+      "simpleHint": "Im Modus „Einfach“ sehen Sie die wichtigsten Einstellungen. „Experte“ zeigt alle.",
+      "reset": "Suche zurücksetzen"
     },
     "field": {
       "reset": "Zurücksetzen",
