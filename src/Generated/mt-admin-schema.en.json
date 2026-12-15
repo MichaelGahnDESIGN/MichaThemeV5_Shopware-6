@@ -1,6 +1,6 @@
 {
     "schemaVersion": 1,
-    "version": "2.5.18",
+    "version": "2.5.19",
     "edition": "free",
     "platform": "shopware",
     "groups": [
@@ -424,6 +424,16 @@
             "label": "Show payment methods in the footer",
             "help": "",
             "default": true
+        },
+        {
+            "id": "footer_payment_list",
+            "key": "mt-footer-payment-list",
+            "group": "footer",
+            "type": "text",
+            "mode": "simple",
+            "label": "Payment methods",
+            "help": "Separate names with commas, e.g. PayPal, Visa, Klarna. Shown as plain labels in the footer. Empty = hidden.",
+            "default": ""
         },
         {
             "id": "footer_trust",

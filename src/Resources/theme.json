@@ -957,6 +957,23 @@
                 "section": "mt-simple",
                 "order": 25
             },
+            "mt-footer-payment-list": {
+                "label": {
+                    "de-DE": "Zahlungsarten",
+                    "en-GB": "Zahlungsarten"
+                },
+                "type": "text",
+                "value": "",
+                "editable": true,
+                "block": "mt-footer",
+                "section": "mt-simple",
+                "order": 25,
+                "helpText": {
+                    "de-DE": "Namen mit Komma trennen, z. B. PayPal, Visa, Klarna. Erscheinen als schlichte Schilder im Footer. Leer = ausgeblendet.",
+                    "en-GB": "Namen mit Komma trennen, z. B. PayPal, Visa, Klarna. Erscheinen als schlichte Schilder im Footer. Leer = ausgeblendet."
+                },
+                "scss": false
+            },
             "mt-footer-trust": {
                 "label": {
                     "de-DE": "Vertrauens-Hinweise zeigen",

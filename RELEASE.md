@@ -1,12 +1,16 @@
-# Version 2.5.18
+# Version 2.5.19
+
+Moderner Footer.
+
+- Footer: ruhige Fläche, Vertrauens-Hinweise als eine Zeile mit feinen Trennlinien und Haken statt einzelner Kästen.
+- Spalten mit fetten Überschriften, Links ruhig in Grau, beim Drüberfahren in Textfarbe.
+- Neue Einstellung „Zahlungsarten“: Namen mit Komma trennen, sie erscheinen als schlichte Schilder im Footer. Leer = ausgeblendet.
+- Handy: Footer-Gruppen klappen per Plus/Minus auf, Vertrauens-Hinweise untereinander.
+- Konto: Der Augen-Knopf am Passwort sitzt jetzt auch in Feldern mittig, die erst beim Aufklappen sichtbar werden.
+
+## Davor: Version 2.5.18
 
 Modernes Konto und Login.
-
-- Anmelden: großes Formular mit großen Feldern, „Anmelden“ in Textfarbe über die ganze Breite, Augen-Knopf zum Anzeigen des Passworts.
-- Neu registrieren auf ruhiger Fläche daneben, Vorteile einer Registrierung als ruhiger Kasten.
-- Konto: schlichte Liste der Bereiche, aktiver Bereich mit zarter Fläche. Übersicht und Bestellungen als ruhige Flächen und Zeilen, Status als neutrales Schild.
-- Handy: Kontobereiche als wischbare Pillen oben.
-- Anmeldung, Registrierung, Passwort-Regeln und Datenschutz bleiben unverändert.
 
 ## Davor: Version 2.5.17
 

@@ -113,6 +113,7 @@
   var eye = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>';
   // Knopf nur daneben legen, Feld bleibt an seinem Platz (Fehlertexte haengen am Feld per ~ Selektor)
   var place = function (input, btn) {
+    if (!input.offsetHeight) { return; } // versteckt (z. B. Konto-Menue zu), spaeter nochmal
     btn.style.top = (input.offsetTop + (input.offsetHeight - 40) / 2) + 'px';
   };
   var all = [];
@@ -134,6 +135,8 @@
     });
     input.insertAdjacentElement('afterend', btn);
     place(input, btn);
+    // versteckte Felder erst beim Aufklappen messen (wie JTL 2.5.13)
+    if (window.ResizeObserver) { new ResizeObserver(function () { place(input, btn); }).observe(input); }
     all.push([input, btn]);
   });
   if (all.length) {

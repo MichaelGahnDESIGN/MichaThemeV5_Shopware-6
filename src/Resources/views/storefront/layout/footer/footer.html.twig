@@ -15,6 +15,19 @@
     {{ parent() }}
 {% endblock %}
 
+{# Zahlungsarten als schlichte Schilder (Text, keine bunten Logos) - Liste aus den Theme-Einstellungen, leer = aus #}
+{% block layout_footer_payment_logos %}
+    {% if theme_config('mt-footer-payment') %}
+        {% set mtPay = theme_config('mt-footer-payment-list')|default('')|split(',')|map(p => p|trim)|filter(p => p) %}
+        {% if mtPay|length > 0 %}
+            <ul class="mt-pay" aria-label="Zahlungsarten">
+                {% for p in mtPay|slice(0, 12) %}<li>{{ p }}</li>{% endfor %}
+            </ul>
+        {% endif %}
+    {% endif %}
+    {{ parent() }}
+{% endblock %}
+
 {# Links Pflichtseiten: Widerruf (eigene Seite, ab 6.7.9 gibt es auch den Shopware Button) + Barrierefreiheit #}
 {% block layout_footer_bottom %}
     {% set mtLinks = [] %}

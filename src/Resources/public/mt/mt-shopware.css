@@ -716,3 +716,40 @@ hr, .border, .border-top, .border-bottom { border-color: var(--mt-border) !impor
 .mt-account-pills::-webkit-scrollbar { display: none; }
 .mt-account-pills a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border: 1px solid var(--mt-border-strong); border-radius: 999px; color: var(--mt-text); text-decoration: none; white-space: nowrap; }
 .mt-account-pills a.is-active { background: var(--mt-text); border-color: var(--mt-text); color: var(--mt-bg); }
+
+/* Footer 2.5.19 - ruhige Flaeche, Vertrauens-Zeile, Spalten, Zahlungsarten als Schilder. Keine Streifen, keine Karten */
+.footer-main { padding-top: 0; }
+/* Vertrauens-Zeile: eine Zeile mit feinen Trennlinien statt einzelner Kaesten */
+.footer-main > .mt-section:first-child { padding-block: 0; margin-bottom: 2rem; }
+.footer-main .mt-trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0; margin: 0; border-bottom: 1px solid var(--mt-border); }
+.footer-main .mt-trust li { display: flex; align-items: center; gap: .625rem; padding: 1rem 1.25rem; border: 0; border-radius: 0; background: none; font-weight: 700; font-size: var(--mt-text-sm); }
+.footer-main .mt-trust li + li { border-left: 1px solid var(--mt-border); }
+.footer-main .mt-trust li::before { content: ""; flex: none; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12 3 3 5-6'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12 3 3 5-6'/%3E%3C/svg%3E") center/contain no-repeat; }
+/* Spalten: Ueberschrift fett, Links ruhig grau, beim Drueberfahren Textfarbe */
+.footer-main .footer-column-headline { font-size: 1rem; margin-bottom: .75rem; }
+.footer-main .footer-column-content a, .footer-main .footer-contact-hotline, .footer-main .footer-contact-form { color: var(--mt-text-muted); }
+.footer-main .footer-column-content a:hover, .footer-main .footer-column-content a:focus-visible { color: var(--mt-text); text-decoration: underline; text-underline-offset: 3px; }
+.footer-main .footer-link-item { margin-bottom: .375rem; }
+.footer-main .footer-contact-hotline a { font-weight: 700; color: var(--mt-text); }
+/* Zahlungsarten: neutrale Schilder mit Namen */
+.footer-logos { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding-block: 1.25rem; }
+.mt-pay { display: flex; flex-wrap: wrap; gap: .375rem; list-style: none; margin: 0; padding: 0; }
+.mt-pay li { display: inline-flex; align-items: center; min-height: 28px; padding: 0 .625rem; border: 1px solid var(--mt-border); border-radius: 6px; background: var(--mt-bg); color: var(--mt-text); font-size: .75rem; font-weight: 700; white-space: nowrap; }
+/* Pflichtlinks und Fusszeile schmal und ruhig */
+.footer-main .mt-legal-links { padding-block: .75rem; border-top: 1px solid var(--mt-border); font-size: var(--mt-text-sm); }
+.footer-main .mt-legal-links a, .footer-bottom a { color: var(--mt-text-muted); }
+.footer-main .mt-legal-links a:hover, .footer-bottom a:hover { color: var(--mt-text); }
+.footer-bottom { padding-block: .75rem 1.25rem; }
+.footer-bottom .footer-service-menu-list:empty { display: none; }
+/* Handy: Gruppen klappen per Plus/Minus, Trennlinien statt Abstand */
+@media (max-width: 767.98px) {
+  .footer-main .mt-trust { grid-template-columns: minmax(0, 1fr); }
+  .footer-main .mt-trust li + li { border-left: 0; border-top: 1px solid var(--mt-border); }
+  .footer-main .footer-column { padding-bottom: 0 !important; border-bottom: 1px solid var(--mt-border); }
+  .footer-main .footer-column-headline { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin: 0; }
+  .footer-main .footer-column-toggle { color: var(--mt-text); }
+  /* .btn .icon (weiter oben) hat Plus UND Minus gezeigt - hier wieder nur eins */
+  .footer-main .footer-column-toggle .icon-footer-minus, .footer-main .footer-column-toggle[aria-expanded="true"] .icon-footer-plus { display: none; }
+  .footer-main .footer-column-toggle[aria-expanded="true"] .icon-footer-minus { display: inline-flex; }
+  .footer-logos { justify-content: flex-start; }
+}

@@ -1,5 +1,13 @@
 # Änderungen
 
+## [2.5.19] - 2026-12-15
+
+- Footer: ruhige Fläche, Vertrauens-Hinweise als eine Zeile mit feinen Trennlinien und Haken statt einzelner Kästen.
+- Spalten mit fetten Überschriften, Links ruhig in Grau, beim Drüberfahren in Textfarbe.
+- Neue Einstellung „Zahlungsarten“: Namen mit Komma trennen, sie erscheinen als schlichte Schilder im Footer. Leer = ausgeblendet.
+- Handy: Footer-Gruppen klappen per Plus/Minus auf, Vertrauens-Hinweise untereinander.
+- Konto: Der Augen-Knopf am Passwort sitzt jetzt auch in Feldern mittig, die erst beim Aufklappen sichtbar werden.
+
 ## [2.5.18] - 2026-12-15
 
 - Anmelden: großes Formular mit großen Feldern, „Anmelden“ in Textfarbe über die ganze Breite, Augen-Knopf zum Anzeigen des Passworts.
