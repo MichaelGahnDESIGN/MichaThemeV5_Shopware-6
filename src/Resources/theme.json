@@ -1693,7 +1693,7 @@
                 },
                 "type": "text",
                 "value": "",
-                "editable": true,
+                "editable": false,
                 "block": "mt-license",
                 "section": "mt-simple",
                 "order": 60,
@@ -2590,6 +2590,21 @@
                     "en-GB": "Pfad oder Adresse, z. B. /barrierefreiheit. Wird im Footer verlinkt."
                 },
                 "scss": false
+            },
+            "sw-logo-favicon": {
+                "label": {
+                    "de-DE": "Favicon",
+                    "en-GB": "Favicon"
+                },
+                "helpText": {
+                    "de-DE": "Ab Werk das Michael-Gahn-DESIGN-Logo. Eigenes Bild hier auswählen. Ohne eigenes Bild erscheint wieder das Logo.",
+                    "en-GB": "Michael Gahn DESIGN logo by default. Choose your own image here. Without your own image the logo is shown again."
+                },
+                "type": "media",
+                "value": "app/storefront/src/assets/mt-favicon-mgd.png",
+                "editable": true,
+                "block": "media",
+                "order": 500
             }
         }
     },
