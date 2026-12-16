@@ -284,7 +284,7 @@ hr, .border, .border-top, .border-bottom { border-color: var(--mt-border) !impor
 .list-price-badge { display: inline-block; width: auto; height: auto; line-height: 1.4; border-radius: 999px; padding: .2rem .65rem; font-size: var(--mt-text-xs); font-weight: 700; margin: 0 .5rem 0 0; vertical-align: middle; }
 .product-badges { top: 12px; left: 12px; gap: .25rem; align-items: flex-start; }
 .product-box .product-badges .badge ~ .badge { display: none; }
-:root[data-mt-badges="0"] .product-badges { display: none; }
+:root[data-mt-badges="0"] .product-badges, :root[data-mt-badges="0"] .card .mt-soldout { display: none; }
 :root[data-mt-filter="top"] .cms-element-sidebar-filter { width: 100%; max-width: 100%; flex: 0 0 100%; }
 
 /* Filter und Sortierung */
@@ -900,14 +900,14 @@ html { background-color: var(--mt-bg); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mt-focus: var(--mt-accent-text); scrollbar-color: var(--mt-border-strong) var(--mt-bg); } }
 /* Bildfläche: weiße Packshots auf hellgrauem Grund, leicht gedimmt (Token aus dem Kit, sonst Rückfallwert).
    Teilen-Plugin: Akzent aufhellen, Farbton aus den Plugin-Einstellungen bleibt. Auswahllisten dunkel, Karten-Hover als Linie statt Schatten */
-:root[data-theme="dark"] .product-image-wrapper, :root[data-theme="dark"] .gallery-slider-item, :root[data-theme="dark"] .gallery-slider-single-image, :root[data-theme="dark"] .line-item-img { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; }
-:root[data-theme="dark"] .product-image-wrapper img, :root[data-theme="dark"] .gallery-slider-item img, :root[data-theme="dark"] .gallery-slider-single-image img, :root[data-theme="dark"] .gallery-slider-thumbnails-image, :root[data-theme="dark"] img.line-item-img, :root[data-theme="dark"] .line-item-img img { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; filter: brightness(.93); }
+:root[data-theme="dark"]:not([data-mt-img-surface="0"]) .product-image-wrapper, :root[data-theme="dark"]:not([data-mt-img-surface="0"]) .gallery-slider-item, :root[data-theme="dark"]:not([data-mt-img-surface="0"]) .gallery-slider-single-image, :root[data-theme="dark"]:not([data-mt-img-surface="0"]) .line-item-img { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; }
+:root[data-theme="dark"]:not([data-mt-img-surface="0"]) .product-image-wrapper img, :root[data-theme="dark"]:not([data-mt-img-surface="0"]) .gallery-slider-item img, :root[data-theme="dark"]:not([data-mt-img-surface="0"]) .gallery-slider-single-image img, :root[data-theme="dark"]:not([data-mt-img-surface="0"]) .gallery-slider-thumbnails-image, :root[data-theme="dark"]:not([data-mt-img-surface="0"]) img.line-item-img, :root[data-theme="dark"]:not([data-mt-img-surface="0"]) .line-item-img img { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; filter: brightness(.93); }
 :root[data-theme="dark"] .mgd-share { --c: color-mix(in srgb, var(--mgd-share-accent, #c8161a) 55%, #fff); --on: var(--mt-bg); }
 :root[data-theme="dark"] select option, :root[data-theme="dark"] select optgroup { background-color: var(--mt-surface); color: var(--mt-text); }
 :root[data-theme="dark"] .product-box .card:hover { box-shadow: 0 0 0 1px var(--mt-border-strong); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .product-image-wrapper, :root:not([data-theme="light"]) .gallery-slider-item, :root:not([data-theme="light"]) .gallery-slider-single-image, :root:not([data-theme="light"]) .line-item-img { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; }
-  :root:not([data-theme="light"]) .product-image-wrapper img, :root:not([data-theme="light"]) .gallery-slider-item img, :root:not([data-theme="light"]) .gallery-slider-single-image img, :root:not([data-theme="light"]) .gallery-slider-thumbnails-image, :root:not([data-theme="light"]) img.line-item-img, :root:not([data-theme="light"]) .line-item-img img { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; filter: brightness(.93); }
+  :root:not([data-theme="light"]):not([data-mt-img-surface="0"]) .product-image-wrapper, :root:not([data-theme="light"]):not([data-mt-img-surface="0"]) .gallery-slider-item, :root:not([data-theme="light"]):not([data-mt-img-surface="0"]) .gallery-slider-single-image, :root:not([data-theme="light"]):not([data-mt-img-surface="0"]) .line-item-img { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; }
+  :root:not([data-theme="light"]):not([data-mt-img-surface="0"]) .product-image-wrapper img, :root:not([data-theme="light"]):not([data-mt-img-surface="0"]) .gallery-slider-item img, :root:not([data-theme="light"]):not([data-mt-img-surface="0"]) .gallery-slider-single-image img, :root:not([data-theme="light"]):not([data-mt-img-surface="0"]) .gallery-slider-thumbnails-image, :root:not([data-theme="light"]):not([data-mt-img-surface="0"]) img.line-item-img, :root:not([data-theme="light"]):not([data-mt-img-surface="0"]) .line-item-img img { background-color: var(--mt-img-surface, #e6e6ea); border-radius: 9px; filter: brightness(.93); }
   :root:not([data-theme="light"]) .mgd-share { --c: color-mix(in srgb, var(--mgd-share-accent, #c8161a) 55%, #fff); --on: var(--mt-bg); }
   :root:not([data-theme="light"]) select option, :root:not([data-theme="light"]) select optgroup { background-color: var(--mt-surface); color: var(--mt-text); }
   :root:not([data-theme="light"]) .product-box .card:hover { box-shadow: 0 0 0 1px var(--mt-border-strong); }

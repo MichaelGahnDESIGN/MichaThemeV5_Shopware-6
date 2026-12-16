@@ -1,10 +1,13 @@
-# Version 2.5.23
+# Version 2.5.24
+
+Einstellungen: jede neue Funktion hat einen Schalter in MGD Tools, ab Werk an.
+
+- Neue Schalter: Vorteils-Leiste, Kategorie-Kacheln, Lieferstatus und Lieferzeit-Text auf der Karte, Varianten als Knöpfe, Kassen-Streifen am Handy, Schrittanzeige in der Kasse, Liste Auf dieser Seite, Bildfläche im Dunkeln.
+- Siegel-Schalter blendet jetzt auch Ausverkauft aus.
+
+## Davor: Version 2.5.23
 
 Dunkelmodus-Feinschliff
-
-- Produktbilder im Dunkeln auf hellgrauer Fläche mit runden Ecken, leicht gedimmt
-- Deutlicher roter Fokus-Rahmen, kein weißes Aufblitzen, dunkle Auswahllisten und Scrollbalken
-- Karten-Hover als feine Linie statt Schatten, Teilen-Knöpfe lesbar, Sprunglinks oben ohne Bootstrap-Blau
 
 ## Davor: Version 2.5.22
 

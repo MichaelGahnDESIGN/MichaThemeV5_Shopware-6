@@ -1,5 +1,10 @@
 # Änderungen
 
+## [2.5.24] - 2026-12-16
+
+- Neue Schalter: Vorteils-Leiste, Kategorie-Kacheln, Lieferstatus und Lieferzeit-Text auf der Karte, Varianten als Knöpfe, Kassen-Streifen am Handy, Schrittanzeige in der Kasse, Liste Auf dieser Seite, Bildfläche im Dunkeln.
+- Siegel-Schalter blendet jetzt auch Ausverkauft aus.
+
 ## [2.5.23] - 2026-12-16
 
 - Produktbilder im Dunkeln auf hellgrauer Fläche mit runden Ecken, leicht gedimmt

@@ -1,6 +1,6 @@
-{# Vorteils-Leiste Startseite - Texte aus den Vertrauens-Hinweisen (Footer), Schalter = Vertrauens-Hinweise zeigen #}
+{# Vorteils-Leiste Startseite - Texte aus den Vertrauens-Hinweisen (Footer), Schalter = Vorteils-Leiste (home_usp) und Vertrauens-Hinweise zeigen #}
 {% set mtUsp = [theme_config('mt-trust-1')|trim, theme_config('mt-trust-2')|trim, theme_config('mt-trust-3')|trim]|filter(t => t) %}
-{% if theme_config('mt-footer-trust') and mtUsp|length %}
+{% if (theme_config('mt-home-usp') ?? true) and theme_config('mt-footer-trust') and mtUsp|length %}
     <section class="container mt-usp mt-usp--strip" aria-label="Ihre Vorteile">
         <ul class="mt-usp__list" role="list">
             {% for t in mtUsp %}

@@ -90,6 +90,18 @@
                     "en-GB": "Recht"
                 }
             },
+            "mt-cart": {
+                "label": {
+                    "de-DE": "Warenkorb und Kasse",
+                    "en-GB": "Warenkorb und Kasse"
+                }
+            },
+            "mt-content": {
+                "label": {
+                    "de-DE": "Inhaltsseiten",
+                    "en-GB": "Inhaltsseiten"
+                }
+            },
             "mt-a11y": {
                 "label": {
                     "de-DE": "Barrierefreiheit",
@@ -309,6 +321,18 @@
                 },
                 "scss": false
             },
+            "mt-dark-image-surface": {
+                "label": {
+                    "de-DE": "Ruhige Bildfläche für Produktbilder im Dunkeln",
+                    "en-GB": "Ruhige Bildfläche für Produktbilder im Dunkeln"
+                },
+                "type": "switch",
+                "value": true,
+                "editable": true,
+                "block": "mt-colors",
+                "section": "mt-simple",
+                "order": 6
+            },
             "mt-font-body": {
                 "label": {
                     "de-DE": "Schrift für Text",
@@ -319,7 +343,7 @@
                 "editable": true,
                 "block": "mt-typography",
                 "section": "mt-simple",
-                "order": 6,
+                "order": 7,
                 "helpText": {
                     "de-DE": "Alle Schriften liegen lokal im Theme, es gibt keinen Abruf bei Google.",
                     "en-GB": "Alle Schriften liegen lokal im Theme, es gibt keinen Abruf bei Google."
@@ -411,7 +435,7 @@
                 "editable": true,
                 "block": "mt-typography",
                 "section": "mt-simple",
-                "order": 7,
+                "order": 8,
                 "custom": {
                     "componentName": "sw-single-select",
                     "options": [
@@ -499,7 +523,7 @@
                 "editable": true,
                 "block": "mt-typography",
                 "section": "mt-simple",
-                "order": 8,
+                "order": 9,
                 "custom": {
                     "componentName": "sw-single-select",
                     "options": [
@@ -538,7 +562,7 @@
                 "editable": true,
                 "block": "mt-shape",
                 "section": "mt-simple",
-                "order": 9,
+                "order": 10,
                 "helpText": {
                     "de-DE": "Rundung von Karten, Buttons und Bildern.",
                     "en-GB": "Rundung von Karten, Buttons und Bildern."
@@ -581,7 +605,7 @@
                 "editable": true,
                 "block": "mt-shape",
                 "section": "mt-simple",
-                "order": 10,
+                "order": 11,
                 "custom": {
                     "componentName": "sw-single-select",
                     "options": [
@@ -620,7 +644,7 @@
                 "editable": true,
                 "block": "mt-shape",
                 "section": "mt-expert",
-                "order": 11,
+                "order": 12,
                 "custom": {
                     "componentName": "sw-single-select",
                     "options": [
@@ -659,7 +683,7 @@
                 "editable": true,
                 "block": "mt-shape",
                 "section": "mt-expert",
-                "order": 12,
+                "order": 13,
                 "custom": {
                     "componentName": "sw-single-select",
                     "options": [
@@ -698,7 +722,7 @@
                 "editable": true,
                 "block": "mt-logo",
                 "section": "mt-simple",
-                "order": 13,
+                "order": 14,
                 "helpText": {
                     "de-DE": "SVG oder PNG, mindestens doppelte Größe für scharfe Darstellung.",
                     "en-GB": "SVG oder PNG, mindestens doppelte Größe für scharfe Darstellung."
@@ -714,7 +738,7 @@
                 "editable": true,
                 "block": "mt-logo",
                 "section": "mt-simple",
-                "order": 14,
+                "order": 15,
                 "helpText": {
                     "de-DE": "Optional. Ohne Angabe wird das helle Logo genutzt.",
                     "en-GB": "Optional. Ohne Angabe wird das helle Logo genutzt."
@@ -730,7 +754,7 @@
                 "editable": true,
                 "block": "mt-logo",
                 "section": "mt-simple",
-                "order": 15,
+                "order": 16,
                 "helpText": {
                     "de-DE": "Wird von Screenreadern vorgelesen. Meist der Shopname.",
                     "en-GB": "Wird von Screenreadern vorgelesen. Meist der Shopname."
@@ -747,7 +771,7 @@
                 "editable": true,
                 "block": "mt-logo",
                 "section": "mt-simple",
-                "order": 16,
+                "order": 17,
                 "custom": {
                     "numberType": "int",
                     "min": 24,
@@ -765,7 +789,7 @@
                 "editable": true,
                 "block": "mt-logo",
                 "section": "mt-expert",
-                "order": 17
+                "order": 18
             },
             "mt-header-layout": {
                 "label": {
@@ -777,7 +801,7 @@
                 "editable": true,
                 "block": "mt-header",
                 "section": "mt-simple",
-                "order": 18,
+                "order": 19,
                 "helpText": {
                     "de-DE": "Aufbau des Kopfbereichs.",
                     "en-GB": "Aufbau des Kopfbereichs."
@@ -820,7 +844,7 @@
                 "editable": true,
                 "block": "mt-header",
                 "section": "mt-simple",
-                "order": 19
+                "order": 20
             },
             "mt-header-search": {
                 "label": {
@@ -832,7 +856,7 @@
                 "editable": true,
                 "block": "mt-header",
                 "section": "mt-simple",
-                "order": 20,
+                "order": 21,
                 "custom": {
                     "componentName": "sw-single-select",
                     "options": [
@@ -871,7 +895,7 @@
                 "editable": true,
                 "block": "mt-header",
                 "section": "mt-simple",
-                "order": 21
+                "order": 22
             },
             "mt-announcement-text": {
                 "label": {
@@ -883,7 +907,7 @@
                 "editable": true,
                 "block": "mt-header",
                 "section": "mt-simple",
-                "order": 22,
+                "order": 23,
                 "helpText": {
                     "de-DE": "Leer = keine Meldung. Bitte nur belegbare Aussagen verwenden (UWG), zum Beispiel eine Versandgrenze nur, wenn sie im Shop wirklich gilt.",
                     "en-GB": "Leer = keine Meldung. Bitte nur belegbare Aussagen verwenden (UWG), zum Beispiel eine Versandgrenze nur, wenn sie im Shop wirklich gilt."
@@ -900,7 +924,7 @@
                 "editable": true,
                 "block": "mt-header",
                 "section": "mt-simple",
-                "order": 23,
+                "order": 24,
                 "helpText": {
                     "de-DE": "Besucher können Artikel mit dem Herz merken. Die Liste liegt nur im eigenen Browser, sie wird nicht an den Shop gesendet. Das Symbol im Header erscheint erst, wenn mindestens ein Favorit gespeichert ist.",
                     "en-GB": "Besucher können Artikel mit dem Herz merken. Die Liste liegt nur im eigenen Browser, sie wird nicht an den Shop gesendet. Das Symbol im Header erscheint erst, wenn mindestens ein Favorit gespeichert ist."
@@ -916,7 +940,7 @@
                 "editable": true,
                 "block": "mt-footer",
                 "section": "mt-simple",
-                "order": 24,
+                "order": 25,
                 "custom": {
                     "componentName": "sw-single-select",
                     "options": [
@@ -955,7 +979,7 @@
                 "editable": true,
                 "block": "mt-footer",
                 "section": "mt-simple",
-                "order": 25
+                "order": 26
             },
             "mt-footer-payment-list": {
                 "label": {
@@ -967,7 +991,7 @@
                 "editable": true,
                 "block": "mt-footer",
                 "section": "mt-simple",
-                "order": 25,
+                "order": 27,
                 "helpText": {
                     "de-DE": "Namen mit Komma trennen, z. B. PayPal, Visa, Klarna. Erscheinen als schlichte Schilder im Footer. Leer = ausgeblendet.",
                     "en-GB": "Namen mit Komma trennen, z. B. PayPal, Visa, Klarna. Erscheinen als schlichte Schilder im Footer. Leer = ausgeblendet."
@@ -984,7 +1008,7 @@
                 "editable": true,
                 "block": "mt-footer",
                 "section": "mt-simple",
-                "order": 26,
+                "order": 28,
                 "helpText": {
                     "de-DE": "Zum Beispiel Rückgabe, Versand, Support. Nur Aussagen eintragen, die stimmen.",
                     "en-GB": "Zum Beispiel Rückgabe, Versand, Support. Nur Aussagen eintragen, die stimmen."
@@ -1000,7 +1024,7 @@
                 "editable": true,
                 "block": "mt-footer",
                 "section": "mt-simple",
-                "order": 27,
+                "order": 29,
                 "helpText": {
                     "de-DE": "Nur eintragen, was im Shop tatsächlich gilt.",
                     "en-GB": "Nur eintragen, was im Shop tatsächlich gilt."
@@ -1017,7 +1041,7 @@
                 "editable": true,
                 "block": "mt-footer",
                 "section": "mt-simple",
-                "order": 28,
+                "order": 30,
                 "scss": false
             },
             "mt-trust-3": {
@@ -1030,7 +1054,7 @@
                 "editable": true,
                 "block": "mt-footer",
                 "section": "mt-simple",
-                "order": 29,
+                "order": 31,
                 "scss": false
             },
             "mt-hero-style": {
@@ -1043,7 +1067,7 @@
                 "editable": true,
                 "block": "mt-hero",
                 "section": "mt-simple",
-                "order": 30,
+                "order": 32,
                 "helpText": {
                     "de-DE": "Großer Einstieg auf der Startseite.",
                     "en-GB": "Großer Einstieg auf der Startseite."
@@ -1086,7 +1110,7 @@
                 "editable": true,
                 "block": "mt-hero",
                 "section": "mt-expert",
-                "order": 31,
+                "order": 33,
                 "custom": {
                     "componentName": "sw-single-select",
                     "options": [
@@ -1125,7 +1149,7 @@
                 "editable": true,
                 "block": "mt-hero",
                 "section": "mt-simple",
-                "order": 32,
+                "order": 34,
                 "scss": false
             },
             "mt-hero-text": {
@@ -1138,7 +1162,7 @@
                 "editable": true,
                 "block": "mt-hero",
                 "section": "mt-simple",
-                "order": 33,
+                "order": 35,
                 "scss": false
             },
             "mt-hero-cta-label": {
@@ -1151,7 +1175,7 @@
                 "editable": true,
                 "block": "mt-hero",
                 "section": "mt-simple",
-                "order": 34,
+                "order": 36,
                 "scss": false
             },
             "mt-hero-cta-url": {
@@ -1164,7 +1188,7 @@
                 "editable": true,
                 "block": "mt-hero",
                 "section": "mt-simple",
-                "order": 35,
+                "order": 37,
                 "helpText": {
                     "de-DE": "Interne Adresse wie /neuheiten oder vollständige Adresse.",
                     "en-GB": "Interne Adresse wie /neuheiten oder vollständige Adresse."
@@ -1181,11 +1205,35 @@
                 "editable": true,
                 "block": "mt-hero",
                 "section": "mt-simple",
-                "order": 36,
+                "order": 38,
                 "helpText": {
                     "de-DE": "Eigenes Bild verwenden, keine Stockfotos ohne Lizenz.",
                     "en-GB": "Eigenes Bild verwenden, keine Stockfotos ohne Lizenz."
                 }
+            },
+            "mt-home-usp": {
+                "label": {
+                    "de-DE": "Vorteils-Leiste auf der Startseite",
+                    "en-GB": "Vorteils-Leiste auf der Startseite"
+                },
+                "type": "switch",
+                "value": true,
+                "editable": true,
+                "block": "mt-hero",
+                "section": "mt-simple",
+                "order": 39
+            },
+            "mt-home-categories": {
+                "label": {
+                    "de-DE": "Runde Kategorie-Kacheln auf der Startseite",
+                    "en-GB": "Runde Kategorie-Kacheln auf der Startseite"
+                },
+                "type": "switch",
+                "value": true,
+                "editable": true,
+                "block": "mt-hero",
+                "section": "mt-simple",
+                "order": 40
             },
             "mt-listing-layout": {
                 "label": {
@@ -1197,7 +1245,7 @@
                 "editable": true,
                 "block": "mt-listing",
                 "section": "mt-simple",
-                "order": 37,
+                "order": 41,
                 "helpText": {
                     "de-DE": "Darstellung in Kategorien und Suche.",
                     "en-GB": "Darstellung in Kategorien und Suche."
@@ -1240,7 +1288,7 @@
                 "editable": true,
                 "block": "mt-listing",
                 "section": "mt-simple",
-                "order": 38,
+                "order": 42,
                 "custom": {
                     "numberType": "int",
                     "min": 2,
@@ -1258,7 +1306,7 @@
                 "editable": true,
                 "block": "mt-listing",
                 "section": "mt-expert",
-                "order": 39,
+                "order": 43,
                 "custom": {
                     "componentName": "sw-single-select",
                     "options": [
@@ -1297,7 +1345,7 @@
                 "editable": true,
                 "block": "mt-listing",
                 "section": "mt-expert",
-                "order": 40,
+                "order": 44,
                 "custom": {
                     "componentName": "sw-single-select",
                     "options": [
@@ -1336,7 +1384,7 @@
                 "editable": true,
                 "block": "mt-listing",
                 "section": "mt-simple",
-                "order": 41
+                "order": 45
             },
             "mt-listing-filter": {
                 "label": {
@@ -1348,7 +1396,7 @@
                 "editable": true,
                 "block": "mt-listing",
                 "section": "mt-simple",
-                "order": 42,
+                "order": 46,
                 "custom": {
                     "componentName": "sw-single-select",
                     "options": [
@@ -1370,6 +1418,35 @@
                 },
                 "scss": false
             },
+            "mt-card-stock": {
+                "label": {
+                    "de-DE": "Lieferstatus auf der Produktkarte",
+                    "en-GB": "Lieferstatus auf der Produktkarte"
+                },
+                "type": "switch",
+                "value": true,
+                "editable": true,
+                "block": "mt-listing",
+                "section": "mt-simple",
+                "order": 47
+            },
+            "mt-card-delivery": {
+                "label": {
+                    "de-DE": "Lieferzeit-Text auf der Produktkarte (optional)",
+                    "en-GB": "Lieferzeit-Text auf der Produktkarte (optional)"
+                },
+                "type": "text",
+                "value": "",
+                "editable": true,
+                "block": "mt-listing",
+                "section": "mt-simple",
+                "order": 48,
+                "helpText": {
+                    "de-DE": "Nur eintragen, was für alle Artikel stimmt, z. B. „Lieferzeit 1–3 Werktage“. Leer = kein Text.",
+                    "en-GB": "Nur eintragen, was für alle Artikel stimmt, z. B. „Lieferzeit 1–3 Werktage“. Leer = kein Text."
+                },
+                "scss": false
+            },
             "mt-detail-layout": {
                 "label": {
                     "de-DE": "Artikelseite",
@@ -1380,7 +1457,7 @@
                 "editable": true,
                 "block": "mt-detail",
                 "section": "mt-simple",
-                "order": 43,
+                "order": 49,
                 "custom": {
                     "componentName": "sw-single-select",
                     "options": [
@@ -1419,7 +1496,7 @@
                 "editable": true,
                 "block": "mt-detail",
                 "section": "mt-expert",
-                "order": 44,
+                "order": 50,
                 "custom": {
                     "componentName": "sw-single-select",
                     "options": [
@@ -1458,7 +1535,7 @@
                 "editable": true,
                 "block": "mt-detail",
                 "section": "mt-simple",
-                "order": 45
+                "order": 51
             },
             "mt-detail-tabs": {
                 "label": {
@@ -1470,7 +1547,7 @@
                 "editable": true,
                 "block": "mt-detail",
                 "section": "mt-expert",
-                "order": 46,
+                "order": 52,
                 "custom": {
                     "componentName": "sw-single-select",
                     "options": [
@@ -1492,6 +1569,18 @@
                 },
                 "scss": false
             },
+            "mt-variant-buttons": {
+                "label": {
+                    "de-DE": "Varianten als Knöpfe statt Auswahlliste",
+                    "en-GB": "Varianten als Knöpfe statt Auswahlliste"
+                },
+                "type": "switch",
+                "value": true,
+                "editable": true,
+                "block": "mt-detail",
+                "section": "mt-simple",
+                "order": 53
+            },
             "mt-legal-price-note": {
                 "label": {
                     "de-DE": "Hinweis neben dem Preis",
@@ -1502,7 +1591,7 @@
                 "editable": true,
                 "block": "mt-legal",
                 "section": "mt-simple",
-                "order": 47,
+                "order": 54,
                 "helpText": {
                     "de-DE": "Pflichtangabe nach PAngV. Der Link zu den Versandkosten bleibt immer erhalten.",
                     "en-GB": "Pflichtangabe nach PAngV. Der Link zu den Versandkosten bleibt immer erhalten."
@@ -1519,7 +1608,7 @@
                 "editable": true,
                 "block": "mt-legal",
                 "section": "mt-simple",
-                "order": 48,
+                "order": 55,
                 "helpText": {
                     "de-DE": "Pflicht, wo die Preisangabenverordnung einen Grundpreis verlangt.",
                     "en-GB": "Pflicht, wo die Preisangabenverordnung einen Grundpreis verlangt."
@@ -1535,7 +1624,7 @@
                 "editable": true,
                 "block": "mt-a11y",
                 "section": "mt-simple",
-                "order": 49,
+                "order": 56,
                 "helpText": {
                     "de-DE": "Sichtbarer Rahmen bei Tastaturbedienung.",
                     "en-GB": "Sichtbarer Rahmen bei Tastaturbedienung."
@@ -1571,7 +1660,7 @@
                 "editable": true,
                 "block": "mt-a11y",
                 "section": "mt-expert",
-                "order": 50
+                "order": 57
             },
             "mt-perf-lazy": {
                 "label": {
@@ -1583,7 +1672,7 @@
                 "editable": true,
                 "block": "mt-performance",
                 "section": "mt-expert",
-                "order": 51
+                "order": 58
             },
             "mt-perf-preload-fonts": {
                 "label": {
@@ -1595,7 +1684,7 @@
                 "editable": true,
                 "block": "mt-performance",
                 "section": "mt-expert",
-                "order": 52
+                "order": 59
             },
             "mt-license-token": {
                 "label": {
@@ -1604,10 +1693,10 @@
                 },
                 "type": "text",
                 "value": "",
-                "editable": false,
+                "editable": true,
                 "block": "mt-license",
                 "section": "mt-simple",
-                "order": 53,
+                "order": 60,
                 "helpText": {
                     "de-DE": "Den Schlüssel finden Sie im Kundenkonto unter https://theme.michael-gahn.de. Zur Prüfung werden nur der Schlüssel und die Domain dieses Shops an den Lizenzserver übertragen (Server-zu-Server, keine Besucherdaten). Ohne Schlüssel läuft das Theme mit allen Free-Funktionen.",
                     "en-GB": "Den Schlüssel finden Sie im Kundenkonto unter https://theme.michael-gahn.de. Zur Prüfung werden nur der Schlüssel und die Domain dieses Shops an den Lizenzserver übertragen (Server-zu-Server, keine Besucherdaten). Ohne Schlüssel läuft das Theme mit allen Free-Funktionen."
@@ -1624,7 +1713,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 54,
+                "order": 61,
                 "helpText": {
                     "de-DE": "Hintergrund der ganzen Seite. Leer = Standard.",
                     "en-GB": "Hintergrund der ganzen Seite. Leer = Standard."
@@ -1643,7 +1732,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 55,
+                "order": 62,
                 "helpText": {
                     "de-DE": "Hintergrund der ganzen Seite. Leer = Standard.",
                     "en-GB": "Hintergrund der ganzen Seite. Leer = Standard."
@@ -1662,7 +1751,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 56,
+                "order": 63,
                 "helpText": {
                     "de-DE": "Karten, Boxen und Felder. Leer = Standard.",
                     "en-GB": "Karten, Boxen und Felder. Leer = Standard."
@@ -1681,7 +1770,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 57,
+                "order": 64,
                 "helpText": {
                     "de-DE": "Karten, Boxen und Felder. Leer = Standard.",
                     "en-GB": "Karten, Boxen und Felder. Leer = Standard."
@@ -1700,7 +1789,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 58,
+                "order": 65,
                 "helpText": {
                     "de-DE": "Zweite Fläche, zum Beispiel für Chips und Tabellenköpfe. Leer = Standard.",
                     "en-GB": "Zweite Fläche, zum Beispiel für Chips und Tabellenköpfe. Leer = Standard."
@@ -1719,7 +1808,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 59,
+                "order": 66,
                 "helpText": {
                     "de-DE": "Zweite Fläche, zum Beispiel für Chips und Tabellenköpfe. Leer = Standard.",
                     "en-GB": "Zweite Fläche, zum Beispiel für Chips und Tabellenköpfe. Leer = Standard."
@@ -1738,7 +1827,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 60,
+                "order": 67,
                 "helpText": {
                     "de-DE": "Haupttext. Muss auf Hintergrund und Flächen gut lesbar sein. Leer = Standard.",
                     "en-GB": "Haupttext. Muss auf Hintergrund und Flächen gut lesbar sein. Leer = Standard."
@@ -1757,7 +1846,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 61,
+                "order": 68,
                 "helpText": {
                     "de-DE": "Haupttext. Muss auf Hintergrund und Flächen gut lesbar sein. Leer = Standard.",
                     "en-GB": "Haupttext. Muss auf Hintergrund und Flächen gut lesbar sein. Leer = Standard."
@@ -1776,7 +1865,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 62,
+                "order": 69,
                 "helpText": {
                     "de-DE": "Hilfetexte und Nebeninfos. Leer = Standard.",
                     "en-GB": "Hilfetexte und Nebeninfos. Leer = Standard."
@@ -1795,7 +1884,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 63,
+                "order": 70,
                 "helpText": {
                     "de-DE": "Hilfetexte und Nebeninfos. Leer = Standard.",
                     "en-GB": "Hilfetexte und Nebeninfos. Leer = Standard."
@@ -1814,7 +1903,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 64,
+                "order": 71,
                 "helpText": {
                     "de-DE": "Rahmen von Feldern und Knöpfen. Für gute Erkennbarkeit mindestens 3:1 Kontrast zur Fläche. Leer = Standard.",
                     "en-GB": "Rahmen von Feldern und Knöpfen. Für gute Erkennbarkeit mindestens 3:1 Kontrast zur Fläche. Leer = Standard."
@@ -1833,7 +1922,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 65,
+                "order": 72,
                 "helpText": {
                     "de-DE": "Rahmen von Feldern und Knöpfen. Für gute Erkennbarkeit mindestens 3:1 Kontrast zur Fläche. Leer = Standard.",
                     "en-GB": "Rahmen von Feldern und Knöpfen. Für gute Erkennbarkeit mindestens 3:1 Kontrast zur Fläche. Leer = Standard."
@@ -1852,7 +1941,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 66,
+                "order": 73,
                 "helpText": {
                     "de-DE": "Farbe der Links im Text. Leer = abgeleitet von der Akzentfarbe. Leer = Standard.",
                     "en-GB": "Farbe der Links im Text. Leer = abgeleitet von der Akzentfarbe. Leer = Standard."
@@ -1871,7 +1960,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 67,
+                "order": 74,
                 "helpText": {
                     "de-DE": "Farbe der Links im Text. Leer = abgeleitet von der Akzentfarbe. Leer = Standard.",
                     "en-GB": "Farbe der Links im Text. Leer = abgeleitet von der Akzentfarbe. Leer = Standard."
@@ -1890,7 +1979,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 68,
+                "order": 75,
                 "helpText": {
                     "de-DE": "Schrift auf Akzent-Buttons. Leer = automatisch (schwarz oder weiß nach Kontrast). Leer = Standard.",
                     "en-GB": "Schrift auf Akzent-Buttons. Leer = automatisch (schwarz oder weiß nach Kontrast). Leer = Standard."
@@ -1909,7 +1998,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 69,
+                "order": 76,
                 "helpText": {
                     "de-DE": "Schrift auf Akzent-Buttons. Leer = automatisch (schwarz oder weiß nach Kontrast). Leer = Standard.",
                     "en-GB": "Schrift auf Akzent-Buttons. Leer = automatisch (schwarz oder weiß nach Kontrast). Leer = Standard."
@@ -1928,7 +2017,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 70,
+                "order": 77,
                 "helpText": {
                     "de-DE": "Kopfbereich. Leer = Fläche. Leer = Standard.",
                     "en-GB": "Kopfbereich. Leer = Fläche. Leer = Standard."
@@ -1947,7 +2036,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 71,
+                "order": 78,
                 "helpText": {
                     "de-DE": "Kopfbereich. Leer = Fläche. Leer = Standard.",
                     "en-GB": "Kopfbereich. Leer = Fläche. Leer = Standard."
@@ -1966,7 +2055,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 72,
+                "order": 79,
                 "helpText": {
                     "de-DE": "Fußbereich. Leer = Fläche 2. Leer = Standard.",
                     "en-GB": "Fußbereich. Leer = Fläche 2. Leer = Standard."
@@ -1985,7 +2074,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 73,
+                "order": 80,
                 "helpText": {
                     "de-DE": "Fußbereich. Leer = Fläche 2. Leer = Standard.",
                     "en-GB": "Fußbereich. Leer = Fläche 2. Leer = Standard."
@@ -2004,7 +2093,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 74,
+                "order": 81,
                 "helpText": {
                     "de-DE": "Hintergrund der Ankündigungsleiste. Leer = Fläche 2. Leer = Standard.",
                     "en-GB": "Hintergrund der Ankündigungsleiste. Leer = Fläche 2. Leer = Standard."
@@ -2023,7 +2112,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 75,
+                "order": 82,
                 "helpText": {
                     "de-DE": "Hintergrund der Ankündigungsleiste. Leer = Fläche 2. Leer = Standard.",
                     "en-GB": "Hintergrund der Ankündigungsleiste. Leer = Fläche 2. Leer = Standard."
@@ -2042,7 +2131,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 76,
+                "order": 83,
                 "helpText": {
                     "de-DE": "Fehlermeldungen und Sale-Hinweise. Leer = Standard.",
                     "en-GB": "Fehlermeldungen und Sale-Hinweise. Leer = Standard."
@@ -2061,7 +2150,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 77,
+                "order": 84,
                 "helpText": {
                     "de-DE": "Fehlermeldungen und Sale-Hinweise. Leer = Standard.",
                     "en-GB": "Fehlermeldungen und Sale-Hinweise. Leer = Standard."
@@ -2080,7 +2169,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 78,
+                "order": 85,
                 "helpText": {
                     "de-DE": "Erfolgsmeldungen. Leer = Standard.",
                     "en-GB": "Erfolgsmeldungen. Leer = Standard."
@@ -2099,7 +2188,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 79,
+                "order": 86,
                 "helpText": {
                     "de-DE": "Erfolgsmeldungen. Leer = Standard.",
                     "en-GB": "Erfolgsmeldungen. Leer = Standard."
@@ -2118,7 +2207,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 80,
+                "order": 87,
                 "helpText": {
                     "de-DE": "Warnhinweise. Leer = Standard.",
                     "en-GB": "Warnhinweise. Leer = Standard."
@@ -2137,7 +2226,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 81,
+                "order": 88,
                 "helpText": {
                     "de-DE": "Warnhinweise. Leer = Standard.",
                     "en-GB": "Warnhinweise. Leer = Standard."
@@ -2156,7 +2245,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 82,
+                "order": 89,
                 "helpText": {
                     "de-DE": "Info-Hinweise. Leer = Standard.",
                     "en-GB": "Info-Hinweise. Leer = Standard."
@@ -2175,7 +2264,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 83,
+                "order": 90,
                 "helpText": {
                     "de-DE": "Info-Hinweise. Leer = Standard.",
                     "en-GB": "Info-Hinweise. Leer = Standard."
@@ -2194,7 +2283,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 84,
+                "order": 91,
                 "helpText": {
                     "de-DE": "Rahmen um das Element, das per Tastatur ausgewählt ist. Mindestens 3:1 Kontrast. Leer = Standard.",
                     "en-GB": "Rahmen um das Element, das per Tastatur ausgewählt ist. Mindestens 3:1 Kontrast. Leer = Standard."
@@ -2213,7 +2302,7 @@
                 "editable": true,
                 "block": "mt-colors_custom",
                 "section": "mt-expert",
-                "order": 85,
+                "order": 92,
                 "helpText": {
                     "de-DE": "Rahmen um das Element, das per Tastatur ausgewählt ist. Mindestens 3:1 Kontrast. Leer = Standard.",
                     "en-GB": "Rahmen um das Element, das per Tastatur ausgewählt ist. Mindestens 3:1 Kontrast. Leer = Standard."
@@ -2232,7 +2321,7 @@
                 "editable": true,
                 "block": "mt-shape",
                 "section": "mt-simple",
-                "order": 86,
+                "order": 93,
                 "helpText": {
                     "de-DE": "Wie Produktkarten und Boxen aussehen: flach, mit Rahmen oder mit Schatten.",
                     "en-GB": "Wie Produktkarten und Boxen aussehen: flach, mit Rahmen oder mit Schatten."
@@ -2275,7 +2364,7 @@
                 "editable": true,
                 "block": "mt-shape",
                 "section": "mt-simple",
-                "order": 87,
+                "order": 94,
                 "helpText": {
                     "de-DE": "Glas: halbtransparente Flächen mit feinem Rand und Weichzeichner. Fällt bei älteren Browsern und bei der Systemeinstellung „Transparenz reduzieren“ auf einfarbige Flächen zurück.",
                     "en-GB": "Glas: halbtransparente Flächen mit feinem Rand und Weichzeichner. Fällt bei älteren Browsern und bei der Systemeinstellung „Transparenz reduzieren“ auf einfarbige Flächen zurück."
@@ -2311,7 +2400,7 @@
                 "editable": true,
                 "block": "mt-shape",
                 "section": "mt-simple",
-                "order": 88,
+                "order": 95,
                 "helpText": {
                     "de-DE": "Maximale Breite des Inhalts auf großen Bildschirmen.",
                     "en-GB": "Maximale Breite des Inhalts auf großen Bildschirmen."
@@ -2344,6 +2433,42 @@
                 },
                 "scss": false
             },
+            "mt-cart-bar": {
+                "label": {
+                    "de-DE": "Fester Kassen-Streifen im Warenkorb am Handy",
+                    "en-GB": "Fester Kassen-Streifen im Warenkorb am Handy"
+                },
+                "type": "switch",
+                "value": true,
+                "editable": true,
+                "block": "mt-cart",
+                "section": "mt-simple",
+                "order": 96
+            },
+            "mt-checkout-steps": {
+                "label": {
+                    "de-DE": "Schrittanzeige in der Kasse",
+                    "en-GB": "Schrittanzeige in der Kasse"
+                },
+                "type": "switch",
+                "value": true,
+                "editable": true,
+                "block": "mt-cart",
+                "section": "mt-simple",
+                "order": 97
+            },
+            "mt-content-toc": {
+                "label": {
+                    "de-DE": "Liste „Auf dieser Seite“ bei langen Texten",
+                    "en-GB": "Liste „Auf dieser Seite“ bei langen Texten"
+                },
+                "type": "switch",
+                "value": true,
+                "editable": true,
+                "block": "mt-content",
+                "section": "mt-simple",
+                "order": 98
+            },
             "mt-legal-warranty": {
                 "label": {
                     "de-DE": "Hinweis zur gesetzlichen Gewährleistung",
@@ -2354,7 +2479,7 @@
                 "editable": true,
                 "block": "mt-legal",
                 "section": "mt-simple",
-                "order": 89,
+                "order": 99,
                 "helpText": {
                     "de-DE": "Auf der Artikelseite und im Warenkorb. Ab Shopware 6.7.14 zeigt die Bestellabschlussseite den Hinweis selbst (Einstellungen › Warenkorb); das Theme ergänzt nur Artikelseite und Warenkorb, damit nichts doppelt erscheint.",
                     "en-GB": "Auf der Artikelseite und im Warenkorb. Ab Shopware 6.7.14 zeigt die Bestellabschlussseite den Hinweis selbst (Einstellungen › Warenkorb); das Theme ergänzt nur Artikelseite und Warenkorb, damit nichts doppelt erscheint."
@@ -2370,7 +2495,7 @@
                 "editable": true,
                 "block": "mt-legal",
                 "section": "mt-simple",
-                "order": 90,
+                "order": 100,
                 "helpText": {
                     "de-DE": "Textvorschlag, rechtlich prüfen lassen.",
                     "en-GB": "Textvorschlag, rechtlich prüfen lassen."
@@ -2390,7 +2515,7 @@
                 "editable": true,
                 "block": "mt-legal",
                 "section": "mt-simple",
-                "order": 91,
+                "order": 101,
                 "helpText": {
                     "de-DE": "Liest die Custom Fields mt_gpsr_manufacturer, mt_gpsr_responsible_person, mt_gpsr_contact und mt_gpsr_safety_info am Produkt (Einstellungen › System › Custom Fields, Typ Text). Ohne Hersteller-Feld wird der Hersteller aus den Stammdaten genutzt. Ohne Werte erscheint nichts.",
                     "en-GB": "Liest die Custom Fields mt_gpsr_manufacturer, mt_gpsr_responsible_person, mt_gpsr_contact und mt_gpsr_safety_info am Produkt (Einstellungen › System › Custom Fields, Typ Text). Ohne Hersteller-Feld wird der Hersteller aus den Stammdaten genutzt. Ohne Werte erscheint nichts."
@@ -2406,7 +2531,7 @@
                 "editable": true,
                 "block": "mt-legal",
                 "section": "mt-simple",
-                "order": 92,
+                "order": 102,
                 "helpText": {
                     "de-DE": "Pfad oder Adresse, z. B. /widerruf. Wird im Footer als „Vertrag widerrufen“ verlinkt. Ab Shopware 6.7.9 gibt es einen eigenen Button (Stammdaten › Widerrufsantrag Seite, Footer-Button einschalten); dann dieses Feld leer lassen. Den Bestellbutton beschriftet Shopware bzw. ein Rechtsplugin (Button-Lösung § 312j BGB), nicht das Theme. Technischer Hinweis, keine Rechtsberatung.",
                     "en-GB": "Pfad oder Adresse, z. B. /widerruf. Wird im Footer als „Vertrag widerrufen“ verlinkt. Ab Shopware 6.7.9 gibt es einen eigenen Button (Stammdaten › Widerrufsantrag Seite, Footer-Button einschalten); dann dieses Feld leer lassen. Den Bestellbutton beschriftet Shopware bzw. ein Rechtsplugin (Button-Lösung § 312j BGB), nicht das Theme. Technischer Hinweis, keine Rechtsberatung."
@@ -2423,7 +2548,7 @@
                 "editable": true,
                 "block": "mt-listing",
                 "section": "mt-simple",
-                "order": 93,
+                "order": 103,
                 "helpText": {
                     "de-DE": "Zeigt „Ausverkauft“ an Listen-Karten und einen deaktivierten Button auf der Artikelseite. Ausblenden stellen Sie in Shopware selbst ein (Verkaufskanal › Listing: Ausverkaufte Produkte ausblenden).",
                     "en-GB": "Zeigt „Ausverkauft“ an Listen-Karten und einen deaktivierten Button auf der Artikelseite. Ausblenden stellen Sie in Shopware selbst ein (Verkaufskanal › Listing: Ausverkaufte Produkte ausblenden)."
@@ -2459,27 +2584,12 @@
                 "editable": true,
                 "block": "mt-a11y",
                 "section": "mt-simple",
-                "order": 94,
+                "order": 104,
                 "helpText": {
                     "de-DE": "Pfad oder Adresse, z. B. /barrierefreiheit. Wird im Footer verlinkt.",
                     "en-GB": "Pfad oder Adresse, z. B. /barrierefreiheit. Wird im Footer verlinkt."
                 },
                 "scss": false
-            },
-            "sw-logo-favicon": {
-                "label": {
-                    "de-DE": "Favicon",
-                    "en-GB": "Favicon"
-                },
-                "helpText": {
-                    "de-DE": "Ab Werk das Michael-Gahn-DESIGN-Logo. Eigenes Bild hier auswählen. Ohne eigenes Bild erscheint wieder das Logo.",
-                    "en-GB": "Michael Gahn DESIGN logo by default. Choose your own image here. Without your own image the logo is shown again."
-                },
-                "type": "media",
-                "value": "app/storefront/src/assets/mt-favicon-mgd.png",
-                "editable": true,
-                "block": "media",
-                "order": 500
             }
         }
     },
