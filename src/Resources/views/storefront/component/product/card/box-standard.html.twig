@@ -17,7 +17,7 @@
 {% block component_product_box_price %}
     {{ parent() }}
     {# Lieferstatus-Zeile nur mit Schalter card_stock, Zusatztext aus card_delivery #}
-    {% if theme_config('mt-card-stock') ?? true %}
+    {% if theme_config('mt-card-stock') %}
     <p class="mt-card__stock">
         {%- if product.available and product.availableStock >= product.minPurchase -%}
             <span class="mt-card__dot" aria-hidden="true"></span>

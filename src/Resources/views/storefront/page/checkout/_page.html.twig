@@ -4,7 +4,7 @@
 {% block page_checkout_container %}
     {% set mtRoute = app.request.attributes.get('_route') %}
     {% set mtStep = mtRoute in ['frontend.checkout.register.page', 'frontend.checkout.confirm.page'] ? 2 : (mtRoute == 'frontend.checkout.finish.page' ? 3 : 0) %}
-    {% if mtStep > 0 and (theme_config('mt-checkout-steps') ?? true) %}
+    {% if mtStep > 0 and theme_config('mt-checkout-steps') %}
         {% set mtDe = (context.languageInfo.localeCode ?? 'de-DE') starts with 'de' %}
         {% set mtSteps = mtDe ? ['Warenkorb', 'Kasse', 'Bestätigung'] : ['Cart', 'Checkout', 'Confirmation'] %}
         <ol class="mt-kprog" aria-label="{{ mtDe ? 'Bestellschritte' : 'Order steps' }}">

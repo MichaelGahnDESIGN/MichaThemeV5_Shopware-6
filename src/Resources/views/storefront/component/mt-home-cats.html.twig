@@ -1,6 +1,6 @@
 {# runde Hauptkategorien > Subscriber/HomeCategoriesSubscriber, max 8, erst ab 2 #}
 {% set mtCats = page.extensions.mtHomeCats.items ?? [] %}
-{% if (theme_config('mt-home-categories') ?? true) and mtCats|length >= 2 %}
+{% if theme_config('mt-home-categories') and mtCats|length >= 2 %}
     <section class="container mt-tiles mt-tiles--round" aria-labelledby="mt-home-cats">
         <h2 id="mt-home-cats">Kategorien</h2>
         <ul class="mt-tiles__grid" role="list">

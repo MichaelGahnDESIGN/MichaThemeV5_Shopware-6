@@ -45,7 +45,7 @@
     {% endif %}
     {{ parent() }}
     {# Handy: fester Streifen mit Gesamt + Zur Kasse, weg sobald der echte Knopf sichtbar ist > mt-buybox.js #}
-    {% if theme_config('mt-cart-bar') ?? true %}
+    {% if theme_config('mt-cart-bar') %}
     <div class="mt-cart-bar" data-mt-cart-bar>
         <div class="mt-cart-bar__sum">
             <span class="mt-cart-bar__label">{{ 'checkout.summaryTotalPrice'|trans|striptags }}</span>

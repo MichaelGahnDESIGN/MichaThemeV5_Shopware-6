@@ -2,7 +2,7 @@
 
 {# Schalter „Varianten als Knöpfe“ aus > jede Gruppe als Auswahlliste (sonst wie im Admin eingestellt) #}
 {% block buy_widget_configurator_group %}
-    {% if (theme_config('mt-variant-buttons') ?? true) == false and group.displayType != 'select' %}
+    {% if not theme_config('mt-variant-buttons') and group.displayType != 'select' %}
         <div class="product-detail-configurator-group mb-3">
             {% sw_include '@Storefront/storefront/component/buy-widget/configurator/select.html.twig' %}
         </div>
