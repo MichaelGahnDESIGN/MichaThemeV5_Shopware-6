@@ -6,8 +6,37 @@ namespace MichaThemeV5\Kit\Platform\Shopware;
 
 // Shopware-Kleber. Nur hier stehen Shopware-Klassen, Typen locker (object), damit die Datei ohne Shopware lintet
 // geprüft gegen shopware/shopware v6.5.8.18, v6.6.10.6, v6.7.16.1
-final class ShopwareServices implements ShopwareApi, CatalogMediaDir
+final class ShopwareServices implements ShopwareApi, CatalogMediaDir, AdminWarn
 {
+    private ?object $mailer = null;
+
+    // per <call> aus services.xml, ohne Mailer gibts nur die Glocke
+    public function setMailer(?object $mailer): void
+    {
+        $this->mailer = $mailer;
+    }
+
+    // Glocke im Admin + Mail an die Shop-Adresse (Grundeinstellungen). Wirft nie
+    public function warnAdmin(string $subject, string $notice, string $body): void
+    {
+        try {
+            $this->db?->executeStatement(
+                'INSERT INTO notification (id, status, message, admin_only, required_privileges, created_at) VALUES (:id, :status, :message, 1, :priv, UTC_TIMESTAMP(3))',
+                ['id' => random_bytes(16), 'status' => 'warning', 'message' => $notice, 'priv' => '[]'],
+            );
+        } catch (\Throwable) {
+        }
+        try {
+            $to = trim((string) $this->config->get('core.basicInformation.email'));
+            if ($this->mailer === null || filter_var($to, FILTER_VALIDATE_EMAIL) === false || !class_exists('\Symfony\Component\Mime\Email')) {
+                return;
+            }
+            $class = '\Symfony\Component\Mime\Email';
+            $this->mailer->send((new $class())->from($to)->to($to)->subject($subject)->text($body));
+        } catch (\Throwable) {
+        }
+    }
+
     public const RUNTIME_PARAM = 'shopware.deployment.runtime_extension_management';
     // Storefront-Typ in sales_channel.type_id
     public const STOREFRONT_TYPE = '8a243080f92e4c719546314b577cf82b';

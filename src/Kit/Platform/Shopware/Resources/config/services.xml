@@ -12,6 +12,8 @@
             <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
             <argument type="service" id="Doctrine\DBAL\Connection"/>
             <argument type="service" id="parameter_bag"/>
+            <!-- Mail bei veränderten Dateien, fehlt der Mailer gibts nur die Glocke -->
+            <call method="setMailer"><argument type="service" id="mailer.mailer" on-invalid="null"/></call>
         </service>
         <!-- Produkt, technischer Name, Anzeigename, Katalog-Kennung, Lizenz (aus) -->
         <service id="MichaThemeV5\Kit\Platform\Shopware\ShopwareKit">

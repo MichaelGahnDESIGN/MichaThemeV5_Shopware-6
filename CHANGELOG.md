@@ -1,5 +1,11 @@
 # Änderungen
 
+## [2.5.25] - 2026-12-16
+
+- Einmal am Tag werden die Dateien mit dem Original verglichen. Weicht etwas ab, gibt es einen Hinweis in der Admin-Glocke und eine E-Mail an die Shop-Adresse.
+- Es wird nichts abgeschaltet und nichts über den Befund gesendet.
+- Neuer Baukasten 1.32.0.
+
 ## [2.5.24] - 2026-12-16
 
 - Neue Schalter: Vorteils-Leiste, Kategorie-Kacheln, Lieferstatus und Lieferzeit-Text auf der Karte, Varianten als Knöpfe, Kassen-Streifen am Handy, Schrittanzeige in der Kasse, Liste Auf dieser Seite, Bildfläche im Dunkeln.

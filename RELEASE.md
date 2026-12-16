@@ -1,9 +1,14 @@
-# Version 2.5.24
+# Version 2.5.25
+
+Manipulationsschutz: Dein Shop merkt, wenn Dateien nicht mehr dem Original entsprechen.
+
+- Einmal am Tag werden die Dateien mit dem Original verglichen. Weicht etwas ab, gibt es einen Hinweis in der Admin-Glocke und eine E-Mail an die Shop-Adresse.
+- Es wird nichts abgeschaltet und nichts über den Befund gesendet.
+- Neuer Baukasten 1.32.0.
+
+## Davor: Version 2.5.24
 
 Einstellungen: jede neue Funktion hat einen Schalter in MGD Tools, ab Werk an.
-
-- Neue Schalter: Vorteils-Leiste, Kategorie-Kacheln, Lieferstatus und Lieferzeit-Text auf der Karte, Varianten als Knöpfe, Kassen-Streifen am Handy, Schrittanzeige in der Kasse, Liste Auf dieser Seite, Bildfläche im Dunkeln.
-- Siegel-Schalter blendet jetzt auch Ausverkauft aus.
 
 ## Davor: Version 2.5.23
 
