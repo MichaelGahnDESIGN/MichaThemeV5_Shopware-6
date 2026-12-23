@@ -1,9 +1,22 @@
+MGD-Lizenzvertrag (Kurzfassung) – Entwurf, anwaltlich zu prüfen
+
+MichaThemeV5 für Shopware 6
 Copyright (c) 2026 Michael Gahn DESIGN. Alle Rechte vorbehalten.
 
-Hinweise:
+Dieses Produkt ist proprietär. Es gilt der MGD-Lizenzvertrag:
+https://theme.michael-gahn.de/lizenzvertrag  (Version lizenzvertrag-v0-entwurf)
 
-- Der eigene Code und die eigenen Gestaltungen dieses Themes sind proprietär
-  (siehe "license": "proprietary" in composer.json).
-- Die enthaltenen Schriften stehen unter der SIL Open Font License (OFL).
-  Die Lizenztexte liegen bei den Schriften: src/Resources/public/mt/fonts/LICENSE-*.txt
-- Enthaltene Plugins und Fremdcode behalten ihre eigenen Lizenzen.
+Kurz gesagt:
+- Du darfst das Produkt kostenlos installieren und nutzen, privat und geschäftlich,
+  in eigenen und in betreuten Kunden-Shops (Anzahl Domains laut Konto).
+- Du darfst es für den Eigengebrauch anpassen. Veränderte Fassungen weitergeben ist nicht erlaubt.
+- Kopieren, Weitergabe, Vermietung und Weiterverkauf sind nicht erlaubt.
+- Hinweise auf Michael Gahn DESIGN, Urheberrechtsvermerke, michael-gahn.de und
+  theme.michael-gahn.de dürfen nicht entfernt oder verändert werden.
+- Updates und Support gibt es über das Konto (Nutzungsbedingungen); die kostenlosen
+  Funktionen laufen auch ohne Konto weiter.
+- Fremdcode und Fremdbibliotheken behalten ihre eigene Lizenz (THIRD-PARTY.md, LICENSE-*.txt).
+- Gesetzliche Rechte (z. B. §§ 69d, 69e UrhG) bleiben unberührt.
+
+Bis zur Veröffentlichung des Lizenzvertrags gilt der bisherige Lizenzhinweis dieses Produkts.
+Keine Rechtsberatung.
