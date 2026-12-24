@@ -1,5 +1,9 @@
 # Änderungen
 
+## [2.5.26] - 2026-12-24
+
+- Baukasten 1.33.0: Die freiwillige Integritätsmeldung sendet nur noch einen Gesamt-Wert der Programmdateien (keine Dateinamen). Neu: Hinweise zu Lizenz und Diensten (MGD-HINWEISE.md). Dein Plugin läuft wie bisher ohne Konto weiter.
+
 ## [2.5.25] - 2026-12-16
 
 - Einmal am Tag werden die Dateien mit dem Original verglichen. Weicht etwas ab, gibt es einen Hinweis in der Admin-Glocke und eine E-Mail an die Shop-Adresse.

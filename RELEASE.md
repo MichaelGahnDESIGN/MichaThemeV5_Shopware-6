@@ -1,4 +1,8 @@
-# Version 2.5.25
+# Version 2.5.26
+
+Baukasten 1.33.0: Die freiwillige Integritätsmeldung sendet nur noch einen Gesamt-Wert der Programmdateien (keine Dateinamen). Neu: Hinweise zu Lizenz und Diensten (MGD-HINWEISE.md). Dein Plugin läuft wie bisher ohne Konto weiter.
+
+## Davor: Version 2.5.25
 
 Manipulationsschutz: Dein Shop merkt, wenn Dateien nicht mehr dem Original entsprechen.
 

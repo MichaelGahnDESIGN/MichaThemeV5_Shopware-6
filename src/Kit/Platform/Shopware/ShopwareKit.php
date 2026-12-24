@@ -129,7 +129,12 @@ final class ShopwareKit
             }
             $check = new \MichaThemeV5\Kit\License\DailyCheck($this->license(), $this->store('mgdKitIntegrity'),
                 $this->http ?? new CurlTransport('MGDKit/1.0 (shopware6)'), $this->integrityKeys);
-            $check->run($this->integritySku, $version, $this->integrityDir);
+            $r = $check->run($this->integritySku, $version, $this->integrityDir);
+            // Befund > Glocke + Mail, einmal je Befund wie bei den Gratis-Plugins
+            if ($r['notify'] && $this->shop instanceof AdminWarn) {
+                $m = \MichaThemeV5\Kit\License\FreeIntegrity::message($this->pluginName, $this->shop->domain(), $version, $r['changed']);
+                $this->shop->warnAdmin($m['subject'], sprintf(\MichaThemeV5\Kit\License\FreeIntegrity::WARN, $this->pluginName), $m['body']);
+            }
         } catch (\Throwable) {
         }
     }
@@ -201,6 +206,8 @@ final class ShopwareKit
         }
         try {
             // wie Install\Platform\Shopware::client, nur mit austauschbarem Transport (Tests)
+            // Befund vom Manipulationsschutz geht beim Update-Check mit (nur ok/verändert + Dateinamen)
+            \MichaThemeV5\Kit\Install\IntegrityReport::provide($this->product, fn (string $v): ?array => \MichaThemeV5\Kit\License\DailyCheck::reportAll([$this->store('mgdKitIntegrity')], $v, time()));
             return new InstallClient($this->http ?? new CurlTransport('MGDInstallClient/' . InstallClient::CLIENT_VERSION . ' (shopware6)'),
                 $this->store('installState'), $this->product, 'shopware6', $version, $this->shop->domain());
         } catch (\Throwable) {
