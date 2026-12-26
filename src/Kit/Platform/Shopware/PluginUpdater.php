@@ -25,6 +25,8 @@ final class PluginUpdater
 
     /** @var \Closure():string */
     private \Closure $tempFile;
+    /** @var array<string,string>|null Prüfdaten des Dienstes bei Wasserzeichen-ZIP */
+    private ?array $mark = null;
 
     public function __construct(
         private readonly ShopwareApi $shop,
@@ -33,6 +35,8 @@ final class PluginUpdater
         private readonly string $technicalName,
         private readonly string $rootDir,
         ?\Closure $tempFile = null,
+        // (Datei, Kopfzeilen, Produkt, Version, Original-SHA) => bool. Standard: MarkedZip mit den festen Plugin-Schlüsseln
+        private readonly ?\Closure $markVerify = null,
     ) {
         $this->tempFile = $tempFile ?? static fn (): string => (string) tempnam(sys_get_temp_dir(), 'mgdkit');
     }
@@ -68,7 +72,7 @@ final class PluginUpdater
 
                 return self::fail('Der Download ' . ($u->platform ? '' : 'von GitHub ') . 'hat nicht geklappt oder kam von einer nicht erlaubten Adresse. Es wurde nichts installiert.', $u);
             }
-            if (!self::verify($tmp, $u) || !ZipCheck::ok($tmp, $this->rootDir, $this->technicalName, $u->version)) {
+            if (!$this->accepts($tmp, $u) || !ZipCheck::ok($tmp, $this->rootDir, $this->technicalName, $u->version)) {
                 return self::fail('Die Prüfung der ZIP-Datei ist fehlgeschlagen (Prüfsumme oder Inhalt passt nicht). Es wurde nichts installiert.', $u);
             }
             try {
@@ -121,6 +125,20 @@ final class PluginUpdater
             && !isset($p['user']) && !isset($p['pass']) && ($p['port'] ?? 443) === 443;
     }
 
+    /** Normal: Größe + SHA-256 der Update-Datei. Mit Wasserzeichen-ZIP: Signatur bindet Original und markiertes ZIP */
+    private function accepts(string $file, UpdateInfo $u): bool
+    {
+        $m = $this->mark;
+        $this->mark = null;
+        if ($m !== null) {
+            return $this->markVerify !== null
+                ? (bool) ($this->markVerify)($file, $m, $u->product, $u->version, $u->sha256)
+                : \MichaThemeV5\Kit\License\MarkedZip::verify($file, $u->product, $u->version, $u->sha256, $m);
+        }
+
+        return self::verify($file, $u);
+    }
+
     public static function verify(string $file, UpdateInfo $u): bool
     {
         clearstatcache(true, $file);
@@ -157,7 +175,11 @@ final class PluginUpdater
                 return 401;
             }
             try {
-                return (int) ($this->http->get($url, $tmp, $u->size, ['Authorization' => 'Bearer ' . $key])['status'] ?? 0);
+                // X-MGD-Mark: Kit 1.34 versteht das Wasserzeichen-ZIP (signierte Bindung an die Original-Prüfsumme)
+                $r = $this->http->get($url, $tmp, $u->size + 65536, ['Authorization' => 'Bearer ' . $key, 'X-MGD-Mark' => '1']);
+                $this->mark = is_array($r['headers'] ?? null) && isset($r['headers']['x-mgd-mark-sig']) ? $r['headers'] : null;
+
+                return (int) ($r['status'] ?? 0);
             } catch (\Throwable) {
                 return 0;
             }

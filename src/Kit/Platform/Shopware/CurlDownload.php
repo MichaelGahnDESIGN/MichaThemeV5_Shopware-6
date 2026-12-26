@@ -24,6 +24,7 @@ final class CurlDownload implements Download
             throw new \RuntimeException('Temporäre Datei nicht schreibbar.');
         }
         $location = '';
+        $seen = [];
         $bytes = 0;
         $ch = curl_init($url);
         curl_setopt_array($ch, [
@@ -35,7 +36,10 @@ final class CurlDownload implements Download
             CURLOPT_SSL_VERIFYPEER => true,
             CURLOPT_SSL_VERIFYHOST => 2,
             CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
-            CURLOPT_HEADERFUNCTION => static function ($c, string $line) use (&$location): int {
+            CURLOPT_HEADERFUNCTION => static function ($c, string $line) use (&$location, &$seen): int {
+                if (preg_match('/^(x-mgd-[a-z0-9-]+|x-checksum-sha256):\s*([^\r\n]{1,400})/i', $line, $m) === 1) {
+                    $seen[strtolower($m[1])] = trim($m[2]);
+                }
                 if (stripos($line, 'location:') === 0) {
                     $location = trim(substr($line, 9));
                 }
@@ -59,6 +63,6 @@ final class CurlDownload implements Download
             throw new \RuntimeException('Download fehlgeschlagen (Code ' . curl_errno($ch) . ').');
         }
 
-        return ['status' => $status, 'location' => $location];
+        return ['status' => $status, 'location' => $location, 'headers' => $seen];
     }
 }
