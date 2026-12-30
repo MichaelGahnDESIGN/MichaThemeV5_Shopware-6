@@ -5,6 +5,6 @@
   <import resource="../../NotificationCenter/Controller/*Controller.php" type="attribute"/>
   <!-- Admin-Modul: Einstellungen, Lizenz, Empfehlungen, Info (Admin-API, ACL) -->
   <import resource="../../Administration/Controller/*Controller.php" type="attribute"/>
-  <!-- Plugin-Baukasten: Updates, Weitere Plugins, Installation melden (Admin-API) -->
+  <!-- Plugin-Baukasten: Updates, Weitere Plugins, Automatische Updates (Admin-API) -->
   <import resource="../../Kit/Platform/Shopware/Resources/config/routes.xml"/>
 </routes>

@@ -7,7 +7,8 @@ namespace MichaThemeV5\Kit\Platform\Shopware;
 use MichaThemeV5\Kit\Install\{InstallClient, Settings, Store};
 use MichaThemeV5\Kit\Account\{Account, AccountTexts};
 use MichaThemeV5\Kit\Catalog\{CatalogItems, MediaCache, Recommendations};
-use MichaThemeV5\Kit\License\{FreeLicense, FreeLicenseTexts, LicenseCardTexts, LicenseClient, LicenseStatus};
+use MichaThemeV5\Kit\License\{BundledLicense, CustomPackage, FreeLicense, FreeLicenseTexts, LegalFeed, LegalTextsTexts, LicenseCardTexts, LicenseChangeView, LicenseClient, LicenseStatus};
+use MichaThemeV5\Kit\Support\ResetTexts;
 
 // Logik hinter den Admin-API-Routen, ohne Symfony testbar. Antwort immer [HTTP-Status, Daten]
 // Rechte werden hier nochmal geprüft (zusätzlich _acl an der Route)
@@ -35,7 +36,27 @@ final class ApiHandler
         // Free-Lizenz (Kit 1.22): Zustand vom Install-Client, ohne Store keine Zeile
         private readonly ?Store $installStore = null,
         private readonly bool $ownPro = false,
+        // Lizenztexte (Kit 1.36), null = keine Karte
+        private readonly ?LegalFeed $legalFeed = null,
+        private readonly string $pluginDir = '',
     ) {
+    }
+
+    // Lizenztexte: eigene Anfrage, damit die Seite nicht auf den Server warten muss
+    /** @return array{0:int,1:array<string,mixed>} */
+    public function legalTexts(object $context): array
+    {
+        if (!Acl::allowed($context, Acl::READ)) {
+            return self::denied();
+        }
+
+        return self::guard(fn (): array => [200, [
+            'texts' => LegalTextsTexts::all(),
+            'installed' => BundledLicense::read($this->pluginDir),
+            'current' => array_map(static fn (array $t): array => $t + ['label' => LegalTextsTexts::version($t)], $this->legalFeed?->load()['texts'] ?? []),
+            'links' => LegalFeed::KINDS,
+            'overview' => LegalFeed::PAGE,
+        ]]);
     }
 
     /** @return array{0:int,1:array<string,mixed>} */
@@ -51,12 +72,15 @@ final class ApiHandler
                 'name' => $this->pluginName,
                 'updates' => $this->updates->status($installed, $today, $fresh),
                 'canUpdate' => $this->updater->canUpdate($context),
+                'reset' => $this->resetData($context, $installed),
                 'fallbackSteps' => PluginUpdater::STEPS,
+                // nach updates, dann ist ein neues Angebot schon gemerkt
+                'licenseChange' => $this->updater->canUpdate($context) ? LicenseChangeView::data($this->install, $this->bundled()) : null,
                 'install' => $this->installData(),
                 'license' => $this->licenseData(),
                 'free' => $this->freeData(),
             ]];
-            // Ersatz falls kein Scheduler läuft: erst NACH der Update-Prüfung (die meldet schon, setzt last_ping) > nie 2 Anfragen
+            // Ersatz falls kein Scheduler läuft: erst NACH der Update-Prüfung (die fragt schon, setzt last_ping) > nie 2 Anfragen
             try {
                 $this->install?->ping();
             } catch (\Throwable) {
@@ -114,6 +138,42 @@ final class ApiHandler
     public function finish(object $context): array
     {
         return self::guard(fn (): array => self::result($this->updater->finish($context)));
+    }
+
+    /** Auf Originalzustand zurücksetzen (Kit 1.35): start | finish | restore @return array{0:int,1:array<string,mixed>} */
+    public function reset(object $context, string $step): array
+    {
+        return self::guard(fn (): array => self::result(match ($step) {
+            'finish' => $this->updater->resetFinish($context),
+            'restore' => $this->updater->restore($context),
+            default => $this->updater->reset($context),
+        }));
+    }
+
+    /** Neue Lizenz (Kit 1.37): accept | keep, gleiche Rechte wie ein Update @return array{0:int,1:array<string,mixed>} */
+    public function licenseChange(object $context, mixed $do, mixed $version, mixed $box): array
+    {
+        if (!Acl::allowed($context, Acl::PLUGIN)) {
+            return self::denied();
+        }
+        if ($this->install === null || !in_array($do, ['accept', 'keep'], true)) {
+            return [400, ['message' => self::ERROR]];
+        }
+
+        return self::guard(function () use ($do, $version, $box): array {
+            $r = LicenseChangeView::handle($this->install, $this->bundled(), $do, $version, $box === true);
+            if ($r['ok']) {
+                $this->updates->forget();
+            }
+
+            return [200, $r];
+        });
+    }
+
+    /** @return array<string,mixed> Lizenzdatei im installierten Paket */
+    private function bundled(): array
+    {
+        return BundledLicense::read($this->pluginDir);
     }
 
     /** @return array{0:int,1:array<string,mixed>} */
@@ -223,7 +283,15 @@ final class ApiHandler
             return [200, ['account' => ['state' => 'none', 'name' => null]] + self::accountTexts()];
         }
 
-        return self::guard(fn (): array => [200, ['account' => $this->account->status($fresh)] + self::accountTexts()]);
+        return self::guard(function () use ($fresh): array {
+            $st = $this->account->status($fresh);
+            if ($st['state'] === 'connected') {
+                // gerade verbunden > automatische Updates sofort statt nach der Wartezeit
+                $this->install?->accountConnected();
+            }
+
+            return [200, ['account' => $st] + self::accountTexts()];
+        });
     }
 
     /** connect > url für den Knopf "Im Konto bestätigen", disconnect > neuer Stand @return array{0:int,1:array<string,mixed>} */
@@ -267,14 +335,29 @@ final class ApiHandler
         return (string) json_encode($data, self::JSON_FLAGS | JSON_PARTIAL_OUTPUT_ON_ERROR);
     }
 
+    // Karte "Auf Originalzustand zurücksetzen", null = keine Rechte / hier nicht möglich
+    private function resetData(object $context, string $installed): ?array
+    {
+        if (!$this->updater->canUpdate($context)) {
+            return null;
+        }
+        $b = $this->updater->backup();
+        $old = $b !== null && $b['version'] === $installed ? sprintf(ResetTexts::BACKUP, gmdate('d.m.Y H:i', $b['time'])) : '';
+
+        return ['backup' => $old, 'texts' => ['title' => ResetTexts::TITLE, 'intro' => ResetTexts::INTRO, 'warn' => trim(ResetTexts::WARN . ' ' . CustomPackage::resetWarn($this->pluginDir)),
+            'box' => ResetTexts::BOX, 'go' => ResetTexts::GO, 'restore' => ResetTexts::RESTORE]];
+    }
+
     private function installData(): ?array
     {
         if ($this->install === null) {
             return null;
         }
 
-        // Text 1:1 aus Settings (von Michael freigegeben)
-        return ['enabled' => $this->install->isEnabled(), 'status' => $this->install->status(), 'label' => Settings::LABEL, 'hint' => Settings::HINT];
+        $contract = $this->install->openContract();
+
+        // Text 1:1 aus Settings
+        return ['contract' => $contract === null ? null : ['text' => sprintf(Settings::CONTRACT, $contract), 'link' => Settings::CONTRACT_LINK, 'url' => Settings::CONTRACT_URL], 'enabled' => $this->install->isEnabled(), 'status' => $this->install->status(), 'label' => Settings::LABEL, 'hint' => Settings::HINT];
     }
 
     // Lizenz aus = gar nix rausgeben. Schlüssel nie, nur die letzten 4 Zeichen

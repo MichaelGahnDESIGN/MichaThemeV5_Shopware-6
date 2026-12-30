@@ -124,7 +124,7 @@ ok(preg_match('/function reportInstall\(object \$\w+\): void\s*\{\s*try \{.*?\} 
 // 6) Verdrahtung, Texte, Version (1.6.0: alter Anschluss abgeschaltet, Baukasten übernimmt > tests/bruecke-baukasten.php)
 $xml = simplexml_load_file($root . '/src/Resources/config/config.xml');
 ok(($xml->xpath('//input-field[name="installReport"]') ?: []) === [], 'config.xml: alter Schalter installReport ist raus (nur noch ein Schalter, kommt vom Baukasten)');
-ok(\MichaThemeV5\Kit\Install\Settings::HINT === Settings::HINT && \MichaThemeV5\Kit\Install\Settings::LABEL === Settings::LABEL, 'Baukasten-Hinweistext = freigegebener Text, wörtlich');
+ok(\MichaThemeV5\Kit\Install\Settings::LABEL === 'Automatische Updates' && str_starts_with(\MichaThemeV5\Kit\Install\Settings::HINT, 'Dafür brauchst du ein Konto auf theme.michael-gahn.de.'), 'Schalter und Hinweistext kommen aus dem Baukasten (Kit 1.37)');
 $services = new SimpleXMLElement((string) file_get_contents($root . '/src/Resources/config/services.xml'));
 $want = ['MichaThemeV5\\ScheduledTask\\InstallPingTaskHandler' => 2, 'MichaThemeV5\\Administration\\Controller\\InfoController' => 2];
 $seen = 0;
@@ -138,7 +138,7 @@ ok(str_contains((string) file_get_contents($root . '/src/ScheduledTask/InstallPi
 ok(!str_contains((string) file_get_contents($root . '/src/Administration/Controller/InfoController.php'), 'ping('), 'Info-Seite meldet nicht mehr selbst (macht der Baukasten)');
 ok(!str_contains((string) file_get_contents($root . '/src/ScheduledTask/InstallPingTaskHandler.php'), 'ping('), 'alter Ping-Handler meldet nicht (sonst doppelt)');
 $composer = json_decode((string) file_get_contents($root . '/composer.json'), true);
-ok(str_ends_with($composer['extra']['description']['de-DE'], 'Meldet sich höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID). Abschaltbar in den Einstellungen.'), 'composer.json: Kurztext wörtlich');
+ok(str_ends_with($composer['extra']['description']['de-DE'], 'Automatische Updates sind ab Werk aus. Nur wenn du sie einschaltest, meldet sich das Plugin höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID).'), 'composer.json: Kurztext wörtlich');
 ok(str_contains($composer['extra']['description']['en-GB'], 'theme.michael-gahn.de'), 'composer.json: Kurztext englisch');
 $v = $composer['version'];
 ok((require $root . '/src/Generated/version.php')['version'] === $v, 'version.php passt zu composer.json');

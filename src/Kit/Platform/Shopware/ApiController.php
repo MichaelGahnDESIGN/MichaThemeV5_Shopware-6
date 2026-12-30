@@ -31,6 +31,13 @@ final class ApiController
         return self::json($this->kit->handler()->recommendations(self::context($request)));
     }
 
+    // Lizenztexte (Kit 1.36): Datei aus dem Paket + aktuelle Texte
+    #[Route(path: self::PREFIX . '/legal-texts', name: 'api.action.mgd_kit.michatheme_v5_shopware.legal_texts', defaults: ['_acl' => ['system_config:read']], methods: ['GET'])]
+    public function legalTexts(Request $request): JsonResponse
+    {
+        return self::json($this->kit->handler()->legalTexts(self::context($request)));
+    }
+
     // Bild nur mit Admin-Login, Name = 32 hex .webp
     #[Route(path: self::PREFIX . '/media/{name}', name: 'api.action.mgd_kit.michatheme_v5_shopware.media', requirements: ['name' => '[a-f0-9]{32}\\.webp'], defaults: ['_acl' => ['system_config:read']], methods: ['GET'])]
     public function media(Request $request, string $name): JsonResponse
@@ -48,6 +55,34 @@ final class ApiController
     public function finish(Request $request): JsonResponse
     {
         return self::json($this->kit->handler()->finish(self::context($request)));
+    }
+
+    // Auf Originalzustand zurücksetzen (Kit 1.35), 2 Schritte wie das Update
+    #[Route(path: self::PREFIX . '/reset', name: 'api.action.mgd_kit.michatheme_v5_shopware.reset', defaults: ['_acl' => ['system.plugin_maintain', 'system.plugin_upload']], methods: ['POST'])]
+    public function reset(Request $request): JsonResponse
+    {
+        return self::json($this->kit->handler()->reset(self::context($request), 'start'));
+    }
+
+    #[Route(path: self::PREFIX . '/reset/finish', name: 'api.action.mgd_kit.michatheme_v5_shopware.reset_finish', defaults: ['_acl' => ['system.plugin_maintain', 'system.plugin_upload']], methods: ['POST'])]
+    public function resetFinish(Request $request): JsonResponse
+    {
+        return self::json($this->kit->handler()->reset(self::context($request), 'finish'));
+    }
+
+    #[Route(path: self::PREFIX . '/reset/restore', name: 'api.action.mgd_kit.michatheme_v5_shopware.reset_restore', defaults: ['_acl' => ['system.plugin_maintain', 'system.plugin_upload']], methods: ['POST'])]
+    public function resetRestore(Request $request): JsonResponse
+    {
+        return self::json($this->kit->handler()->reset(self::context($request), 'restore'));
+    }
+
+    // Neue Lizenz annehmen oder ablehnen (Kit 1.37)
+    #[Route(path: self::PREFIX . '/license-change', name: 'api.action.mgd_kit.michatheme_v5_shopware.license_change', defaults: ['_acl' => ['system.plugin_maintain', 'system.plugin_upload']], methods: ['POST'])]
+    public function licenseChange(Request $request): JsonResponse
+    {
+        $b = self::body($request);
+
+        return self::json($this->kit->handler()->licenseChange(self::context($request), $b['do'] ?? null, $b['version'] ?? null, $b['box'] ?? null));
     }
 
     #[Route(path: self::PREFIX . '/install-report', name: 'api.action.mgd_kit.michatheme_v5_shopware.install_report', defaults: ['_acl' => ['system_config:update']], methods: ['POST'])]

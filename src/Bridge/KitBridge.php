@@ -19,7 +19,7 @@ final class KitBridge
     public const STATE_KEY = 'MichaThemeV5.config.installState';
     // alter Zustand aus 1.5.x, wird einmal rüberkopiert und danach stillgelegt
     public const OLD_STATE_KEY = 'MichaThemeV5.install.state';
-    // Schalter "Installation melden", Baukasten schreibt ihn bei jedem Umlegen mit
+    // Schalter "Automatische Updates", Baukasten schreibt ihn bei jedem Umlegen mit
     public const SWITCH_KEY = 'MichaThemeV5.config.installReport';
 
     /** Lifecycle install/activate/update: erst alte Werte übernehmen, dann melden. Wirft nie */

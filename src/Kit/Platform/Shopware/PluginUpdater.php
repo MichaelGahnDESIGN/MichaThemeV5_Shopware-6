@@ -4,19 +4,20 @@ declare(strict_types=1);
 
 namespace MichaThemeV5\Kit\Platform\Shopware;
 
+use MichaThemeV5\Kit\Support\{FolderBackup, FolderReset, ResetTexts};
 use MichaThemeV5\Kit\Update\UpdateInfo;
 
 // Knopf "Jetzt aktualisieren" (Plan: Shopware so einfach wie möglich). Läuft nur auf Klick, nie automatisch
-// Schritt 1 prepare(): ZIP von GitHub laden, Größe + SHA-256 + Inhalt prüfen, über Shopware entpacken
+// Schritt 1 prepare(): ZIP von der Plattform (oder GitHub) laden, Größe + SHA-256 + Inhalt prüfen, über Shopware entpacken
 // Schritt 2 finish(): eigene Anfrage, damit Shopware den neuen Code lädt > Lifecycle updatePlugin
 // Bei jedem Zweifel abbrechen + Rückfall: Download-Link mit 3 Schritten
 final class PluginUpdater
 {
     public const MAX_HOPS = 3;
-    // github.com leitet auf die Asset-Hosts weiter, mehr nicht (wie WordPress-Updater)
-    public const HOSTS = ['github.com', 'objects.githubusercontent.com', 'release-assets.githubusercontent.com'];
+    // Plattform zuerst, github.com leitet auf die Asset-Hosts weiter, mehr nicht (wie WordPress-Updater)
+    public const HOSTS = ['theme.michael-gahn.de', 'github.com', 'objects.githubusercontent.com', 'release-assets.githubusercontent.com'];
     public const FALLBACK_URL = 'https://theme.michael-gahn.de/plugins';
-    public const NEEDS_LICENSE = 'Lizenz nötig: Für dieses Update braucht der Shop eine gültige Lizenz. Prüfe deine Lizenz und ob „Installation melden“ eingeschaltet ist. Es wurde nichts installiert.';
+    public const NEEDS_LICENSE = 'Lizenz nötig: Für dieses Update braucht der Shop eine gültige Lizenz. Prüfe deine Lizenz, ob „Automatische Updates“ eingeschaltet sind und ob der Shop mit deinem Konto verbunden ist. Es wurde nichts installiert.';
     public const STEPS = [
         'Lade die ZIP-Datei über den Link herunter.',
         'Öffne in Shopware „Erweiterungen > Meine Erweiterungen“ und klicke auf „Erweiterung hochladen“. Wähle die ZIP-Datei aus.',
@@ -37,6 +38,8 @@ final class PluginUpdater
         ?\Closure $tempFile = null,
         // (Datei, Kopfzeilen, Produkt, Version, Original-SHA) => bool. Standard: MarkedZip mit den festen Plugin-Schlüsseln
         private readonly ?\Closure $markVerify = null,
+        // nach dem Zurücksetzen: Befund der Datei-Prüfung vergessen
+        private readonly ?\Closure $forget = null,
     ) {
         $this->tempFile = $tempFile ?? static fn (): string => (string) tempnam(sys_get_temp_dir(), 'mgdkit');
     }
@@ -53,7 +56,12 @@ final class PluginUpdater
         if (!Acl::allowed($context, Acl::PLUGIN)) {
             return self::denied();
         }
-        $u = $this->updates->info(true);
+        // ohne automatische Updates (Schalter, Konto, Originaldateien) nur der Weg von Hand
+        $u = $this->updates->info(true, true);
+        $paused = $this->updates->paused();
+        if ($paused !== '') {
+            return self::fail($paused . ' Es wurde nichts installiert.', $u);
+        }
         $err = $this->precheck($context, $u);
         if ($err !== null) {
             return $err;
@@ -70,7 +78,7 @@ final class PluginUpdater
                     return self::fail(self::NEEDS_LICENSE, $u);
                 }
 
-                return self::fail('Der Download ' . ($u->platform ? '' : 'von GitHub ') . 'hat nicht geklappt oder kam von einer nicht erlaubten Adresse. Es wurde nichts installiert.', $u);
+                return self::fail('Der Download ' . (str_starts_with($u->downloadUrl, 'https://github.com/') ? 'von GitHub ' : '') . 'hat nicht geklappt oder kam von einer nicht erlaubten Adresse. Es wurde nichts installiert.', $u);
             }
             if (!$this->accepts($tmp, $u) || !ZipCheck::ok($tmp, $this->rootDir, $this->technicalName, $u->version)) {
                 return self::fail('Die Prüfung der ZIP-Datei ist fehlgeschlagen (Prüfsumme oder Inhalt passt nicht). Es wurde nichts installiert.', $u);
@@ -115,6 +123,159 @@ final class PluginUpdater
         }
 
         return self::done($u);
+    }
+
+    /**
+     * Auf Originalzustand zurücksetzen (Kit 1.35), Schritt 1: Original holen + prüfen, alten Ordner sichern, über Shopware entpacken
+     * Schritt 2 ist resetFinish() in eigener Anfrage. Einstellungen + Inhalte liegen in der Datenbank und bleiben
+     * @return array<string,mixed>
+     */
+    public function reset(object $context): array
+    {
+        if (!Acl::allowed($context, Acl::PLUGIN)) {
+            return self::denied();
+        }
+        $err = $this->resetCheck($context);
+        if ($err !== null) {
+            return $err;
+        }
+        $u = $this->updates->original();
+        if ($u === null) {
+            return self::no(ResetTexts::NO_ORIGINAL);
+        }
+        $installed = (string) ($this->shop->plugin($this->technicalName, $context)['version'] ?? '');
+        if (version_compare($u->version, $installed, '<')) {
+            return self::no(ResetTexts::OLDER);
+        }
+        $dirs = $this->dirs();
+        if ($dirs === null || !FolderReset::replaceable($dirs['plugin'])) {
+            return self::no(ResetTexts::NO_FILES);
+        }
+        $tmp = ($this->tempFile)();
+        try {
+            $status = $tmp === '' ? 0 : $this->fetch($u, $tmp, true);
+            if ($status !== 200) {
+                return self::no($u->platform && ($status === 401 || $status === 403) ? self::NEEDS_LICENSE : ResetTexts::NO_ORIGINAL);
+            }
+            if (!$this->accepts($tmp, $u) || !ZipCheck::ok($tmp, $this->rootDir, $this->technicalName, $u->version)) {
+                return self::no(ResetTexts::BAD_ZIP);
+            }
+            if ((new FolderBackup($dirs['backup']))->create($dirs['plugin'], $this->rootDir, $installed, FolderBackup::stamp()) === null) {
+                return self::no(ResetTexts::NO_BACKUP);
+            }
+            try {
+                $this->shop->extract($tmp, $context);
+            } catch (\Throwable) {
+                return self::no('Shopware konnte die Originaldateien nicht einspielen. Oft fehlen Schreibrechte im Ordner custom/plugins. Eine Sicherung der alten Dateien ist da.');
+            }
+        } finally {
+            if ($tmp !== '' && is_file($tmp)) {
+                @unlink($tmp);
+            }
+        }
+
+        return ['ok' => true, 'step' => 'uploaded', 'version' => $u->version, 'message' => 'Die Originaldateien (Version ' . $u->version . ') sind eingespielt. Jetzt räumt Shopware noch auf.'];
+    }
+
+    /** Sicherung vom letzten Zurücksetzen einspielen, danach resetFinish(). Nur wenn die Version noch passt @return array<string,mixed> */
+    public function restore(object $context): array
+    {
+        if (!Acl::allowed($context, Acl::PLUGIN)) {
+            return self::denied();
+        }
+        $err = $this->resetCheck($context);
+        if ($err !== null) {
+            return $err;
+        }
+        $installed = (string) ($this->shop->plugin($this->technicalName, $context)['version'] ?? '');
+        $b = $this->backup();
+        $dirs = $this->dirs();
+        if ($b === null || $dirs === null || $b['version'] !== $installed || !ZipCheck::ok($b['file'], $this->rootDir, $this->technicalName, $installed)) {
+            return self::no(ResetTexts::NO_RESTORE);
+        }
+        if (!FolderReset::replaceable($dirs['plugin'])) {
+            return self::no(ResetTexts::NO_FILES);
+        }
+        // Shopware löscht die ZIP nach dem Entpacken > nur eine Kopie hergeben
+        $tmp = ($this->tempFile)();
+        try {
+            if ($tmp === '' || !@copy($b['file'], $tmp)) {
+                return self::no(ResetTexts::RESTORE_FAILED);
+            }
+            $this->shop->extract($tmp, $context);
+        } catch (\Throwable) {
+            return self::no(ResetTexts::RESTORE_FAILED);
+        } finally {
+            if ($tmp !== '' && is_file($tmp)) {
+                @unlink($tmp);
+            }
+        }
+
+        return ['ok' => true, 'step' => 'uploaded', 'version' => $installed, 'message' => ResetTexts::RESTORED];
+    }
+
+    /** Schritt 2: normales Shopware-Update auf die eingespielte Version (geht auch bei gleicher Version, kopiert die Assets neu) @return array<string,mixed> */
+    public function resetFinish(object $context): array
+    {
+        if (!Acl::allowed($context, Acl::PLUGIN)) {
+            return self::denied();
+        }
+        $err = $this->resetCheck($context);
+        if ($err !== null) {
+            return $err;
+        }
+        try {
+            $this->shop->update($this->technicalName, $context);
+        } catch (\Throwable) {
+            return self::no('Die Dateien sind eingespielt, aber Shopware konnte das Plugin nicht aktualisieren. Bitte klicke unter „Erweiterungen > Meine Erweiterungen“ bei diesem Plugin auf „Aktualisieren“.');
+        }
+        try {
+            $this->forget !== null && ($this->forget)();
+        } catch (\Throwable) {
+        }
+        $v = (string) ($this->shop->plugin($this->technicalName, $context)['version'] ?? '');
+
+        return ['ok' => true, 'step' => 'done', 'version' => $v, 'message' => 'Fertig. Die Dateien sind eingespielt (Version ' . $v . '). Deine Einstellungen sind unverändert. Bitte lade die Seite neu.'];
+    }
+
+    /** letzte Sicherung für den Knopf "Sicherung zurückspielen" @return array{file:string,time:int,version:string,stamp:string}|null */
+    public function backup(): ?array
+    {
+        try {
+            $d = $this->dirs();
+
+            return $d === null ? null : (new FolderBackup($d['backup']))->latest($this->rootDir);
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    /** @return array{plugin:string,backup:string}|null */
+    private function dirs(): ?array
+    {
+        $d = $this->shop instanceof ResetDirs ? $this->shop->resetDirs($this->technicalName, $this->updates->product()) : null;
+
+        return $d !== null && basename($d['plugin']) === $this->rootDir ? $d : null;
+    }
+
+    /** @return array<string,mixed>|null null = alles klar */
+    private function resetCheck(object $context): ?array
+    {
+        if (!$this->shop->runtimeAllowed()) {
+            return self::no('In diesem Shop ist das Verwalten von Erweiterungen im Admin abgeschaltet.');
+        }
+        $p = $this->shop->plugin($this->technicalName, $context);
+        if ($p === null || !$p['installed'] || $p['composer'] || !str_starts_with($p['path'], 'custom/plugins/')) {
+            return self::no('Dieses Plugin kann hier nicht automatisch zurückgesetzt werden.');
+        }
+
+        return null;
+    }
+
+    // Fehler beim Zurücksetzen: ohne die 3 Update-Schritte, die passen hier nicht
+    private static function no(string $message): array
+    {
+        return ['ok' => false, 'message' => $message];
     }
 
     public static function allowedUrl(mixed $url): bool
@@ -165,7 +326,7 @@ final class PluginUpdater
     }
 
     // Weiterleitungen selbst folgen, jeder Hop muss auf die Host-Liste. Gibt den HTTP-Status zurück, 0 = kaputt
-    private function fetch(UpdateInfo $u, string $tmp): int
+    private function fetch(UpdateInfo $u, string $tmp, bool $reset = false): int
     {
         $url = $u->downloadUrl;
         if ($u->platform) {
@@ -176,7 +337,7 @@ final class PluginUpdater
             }
             try {
                 // X-MGD-Mark: Kit 1.34 versteht das Wasserzeichen-ZIP (signierte Bindung an die Original-Prüfsumme)
-                $r = $this->http->get($url, $tmp, $u->size + 65536, ['Authorization' => 'Bearer ' . $key, 'X-MGD-Mark' => '1']);
+                $r = $this->http->get($url, $tmp, $u->size + 65536, ['Authorization' => 'Bearer ' . $key, 'X-MGD-Mark' => '1'] + ($reset ? ['X-MGD-Reset' => '1'] : []));
                 $this->mark = is_array($r['headers'] ?? null) && isset($r['headers']['x-mgd-mark-sig']) ? $r['headers'] : null;
 
                 return (int) ($r['status'] ?? 0);

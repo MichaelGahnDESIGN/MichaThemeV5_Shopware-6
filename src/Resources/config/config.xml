@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
-  <!-- Karten "Updates" und "Aktiv-Meldung" sind weg: Updates und der Schalter "Installation melden" stehen jetzt im Admin unter Einstellungen > Erweiterungen (Baukasten) -->
+  <!-- Karten "Updates" und "Aktiv-Meldung" sind weg: Updates und der Schalter "Automatische Updates" stehen jetzt im Admin unter Einstellungen > Erweiterungen (Baukasten) -->
   <card>
     <title lang="de-DE">Benachrichtigungs-Center (Glocke)</title>
     <title lang="en-GB">Notification center (bell)</title>

@@ -6,7 +6,7 @@ namespace MichaThemeV5\Kit\Platform\Shopware;
 
 // Shopware-Kleber. Nur hier stehen Shopware-Klassen, Typen locker (object), damit die Datei ohne Shopware lintet
 // geprüft gegen shopware/shopware v6.5.8.18, v6.6.10.6, v6.7.16.1
-final class ShopwareServices implements ShopwareApi, CatalogMediaDir, AdminWarn
+final class ShopwareServices implements ShopwareApi, CatalogMediaDir, AdminWarn, ResetDirs
 {
     private ?object $mailer = null;
 
@@ -142,6 +142,24 @@ final class ShopwareServices implements ShopwareApi, CatalogMediaDir, AdminWarn
             return rtrim($root, '/') . '/var/mgd-kit/' . $product . '/catalog';
         } catch (\Throwable) {
             return '';
+        }
+    }
+
+    // Sicherungen liegen in var/, das ist nicht über das Web erreichbar
+    public function resetDirs(string $technicalName, string $product): ?array
+    {
+        try {
+            $root = $this->params !== null && $this->params->has('kernel.project_dir') ? rtrim((string) $this->params->get('kernel.project_dir'), '/') : '';
+            $path = trim((string) ($this->plugin($technicalName)['path'] ?? ''), '/');
+            if ($root === '' || preg_match(ShopwareKit::PRODUCT_RE, $product) !== 1 || !is_dir($root . '/var')
+                || preg_match('#^custom/plugins/[A-Za-z0-9_-]+$#D', $path) !== 1 || !is_dir($root . '/' . $path)) {
+                return null;
+            }
+            $backup = \MichaThemeV5\Kit\Support\FolderBackup::folder($root . '/var/mgd-kit/' . $product . '/backup');
+
+            return $backup === null ? null : ['plugin' => $root . '/' . $path, 'backup' => $backup];
+        } catch (\Throwable) {
+            return null;
         }
     }
 

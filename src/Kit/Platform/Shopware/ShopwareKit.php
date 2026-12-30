@@ -7,7 +7,7 @@ namespace MichaThemeV5\Kit\Platform\Shopware;
 use MichaThemeV5\Kit\Install\{CallbackStore, CurlTransport, InstallClient, Transport};
 use MichaThemeV5\Kit\Account\{Account, AccountFiles};
 use MichaThemeV5\Kit\Catalog\{MediaCache, Recommendations};
-use MichaThemeV5\Kit\License\{CurlPost, HttpPost, LicenseClient};
+use MichaThemeV5\Kit\License\{CurlPost, HttpPost, LegalFeed, LicenseClient};
 use MichaThemeV5\Kit\Config\ConfigService;
 
 // Einstieg für Shopware-Plugins (docs/PLUGIN-BAUKASTEN.md, Kapitel Shopware). Wird per services.xml gebaut
@@ -19,7 +19,7 @@ final class ShopwareKit
     public const VERSION_RE = '/^[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}$/D';
 
     // alles was das Kit in der SystemConfig ablegt
-    public const CONFIG_NAMES = ['installState', 'installReport', 'mgdKitUpdates', 'mgdKitRecommendations', 'mgdKitLicense', 'mgdKitAccount', 'mgdKitIntegrity', 'mgdKitConfigSnaps'];
+    public const CONFIG_NAMES = ['installState', 'installReport', 'mgdKitUpdates', 'mgdKitRecommendations', 'mgdKitLicense', 'mgdKitAccount', 'mgdKitIntegrity', 'mgdKitConfigSnaps', 'mgdKitLegal'];
 
     private ?ApiHandler $handler = null;
     // eigener Reiter "Lizenzen" (Theme), kommt per <call> aus services.xml. Konstruktor bleibt wie er ist
@@ -149,8 +149,9 @@ final class ShopwareKit
         if ($dir === '') {
             return;
         }
+        // Liste nur mit eingeschalteten automatischen Updates laden
         $r = \MichaThemeV5\Kit\License\FreeIntegrity::run(\MichaThemeV5\Kit\License\FreeIntegrity::targets($dir, $version), $this->product, $version,
-            fn (int $i): CallbackStore => $this->store('mgdKitIntegrity'), $this->http ?? new CurlTransport('MGDKit/1.0 (shopware6)'));
+            fn (int $i): CallbackStore => $this->store('mgdKitIntegrity'), $this->installClient()?->isEnabled() === true ? ($this->http ?? new CurlTransport('MGDKit/1.0 (shopware6)')) : null);
         if ($r['notify'] && $this->shop instanceof AdminWarn) {
             $m = \MichaThemeV5\Kit\License\FreeIntegrity::message($this->pluginName, $this->shop->domain(), $version, $r['changed']);
             $this->shop->warnAdmin($m['subject'], sprintf(\MichaThemeV5\Kit\License\FreeIntegrity::WARN, $this->pluginName), $m['body']);
@@ -206,8 +207,9 @@ final class ShopwareKit
         }
         try {
             // wie Install\Platform\Shopware::client, nur mit austauschbarem Transport (Tests)
-            // Befund vom Manipulationsschutz geht beim Update-Check mit (nur ok/verändert + Dateinamen)
-            \MichaThemeV5\Kit\Install\IntegrityReport::provide($this->product, fn (string $v): ?array => \MichaThemeV5\Kit\License\DailyCheck::reportAll([$this->store('mgdKitIntegrity')], $v, time()));
+            // Befund der Datei-Prüfung bleibt im Shop: verändert = keine automatischen Updates
+            \MichaThemeV5\Kit\Install\LocalCheck::provide($this->product, fn (string $v): ?array => \MichaThemeV5\Kit\License\DailyCheck::reportAll([$this->store('mgdKitIntegrity')], $v, time()),
+                fn (string $v): bool => \MichaThemeV5\Kit\License\CustomPackage::held($this->pluginDir(), $this->integritySku !== '' ? $this->integritySku : $this->product, $v, $this->integrityKeys !== [] ? $this->integrityKeys : null));
             return new InstallClient($this->http ?? new CurlTransport('MGDInstallClient/' . InstallClient::CLIENT_VERSION . ' (shopware6)'),
                 $this->store('installState'), $this->product, 'shopware6', $version, $this->shop->domain());
         } catch (\Throwable) {
@@ -252,7 +254,7 @@ final class ShopwareKit
         }
     }
 
-    /** sofort melden, nur mit Zustimmung (Schalter Installation melden). Wirft nie */
+    /** sofort anfragen, nur mit eingeschalteten automatischen Updates. Wirft nie */
     public function reportNow(): bool
     {
         try {
@@ -279,12 +281,8 @@ final class ShopwareKit
         try {
             $c = $this->installClient();
             if ($c !== null) {
-                $was = $c->isEnabled();
-                $c->setEnabled(false);
                 // Daten bleiben > Schalter wie vorher, nur ohne alte Anmeldung
-                if ($keep && $was) {
-                    $c->setEnabled(true);
-                }
+                $keep ? $c->signOff() : $c->setEnabled(false);
                 $done = true;
             }
         } catch (\Throwable) {
@@ -359,9 +357,10 @@ final class ShopwareKit
     {
         $client = $this->installClient();
         $updates = new UpdateService($client, $this->store('mgdKitUpdates'), $this->product, $this->rootDir);
-        $updater = new PluginUpdater($this->shop, $updates, $this->download ?? new CurlDownload('MGDKit/1.0 (shopware6)'), $this->technicalName, $this->rootDir);
+        $updater = new PluginUpdater($this->shop, $updates, $this->download ?? new CurlDownload('MGDKit/1.0 (shopware6)'), $this->technicalName, $this->rootDir,
+            forget: fn () => \MichaThemeV5\Kit\License\DailyCheck::forget($this->store('mgdKitIntegrity')));
 
-        return new ApiHandler($this->pluginName, $this->technicalName, $this->shop, $updates, $updater, $this->recommendations(), $client, $this->license(), $this->configKey('installReport'), $this->mediaCache(), $this->account(), $this->store('installState'), $this->ownPro);
+        return new ApiHandler($this->pluginName, $this->technicalName, $this->shop, $updates, $updater, $this->recommendations(), $client, $this->license(), $this->configKey('installReport'), $this->mediaCache(), $this->account(), $this->store('installState'), $this->ownPro, new LegalFeed($this->http ?? new CurlTransport('MGDKit/1.0 (shopware6)'), $this->store('mgdKitLegal')), $this->pluginDir());
     }
 
     // Katalog-Bilder im privaten var/-Ordner, raus nur als data:-URI über die Admin-API

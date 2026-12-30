@@ -126,21 +126,42 @@
         '          <p>Version: {{ updates.installed || "unbekannt" }}</p>',
         '        </sw-card>',
         '        <sw-card title="Updates">',
-        '          <p v-if="!updates.available">Die Update-Prüfung hat gerade nicht geklappt. Versuche es später noch einmal.</p>',
+        '          <p v-if="updates.paused" class="mgd-kit-small">{{ updates.paused }}</p>',
+        '          <p v-if="!updates.available && updates.paused">Mit „Jetzt prüfen“ kannst du einmal nachsehen, ob es eine neue Version gibt.</p>',
+        '          <p v-else-if="!updates.available">Die Update-Prüfung hat gerade nicht geklappt. Versuche es später noch einmal.</p>',
         '          <p v-else-if="!updates.newer">Du hast die aktuelle Version.</p>',
         '          <template v-else>',
         '            <p>Version {{ updates.newest }} ist verfügbar.</p>',
         '            <p v-if="updates.changelog" class="mgd-kit-small">{{ updates.changelog }}</p>',
-        '            <sw-button v-if="status.canUpdate && !fallback" variant="primary" :disabled="isUpdating" :isLoading="isUpdating" @click="runUpdate">Jetzt aktualisieren</sw-button>',
-        '            <p v-if="!status.canUpdate && !fallback" class="mgd-kit-small">Den Knopf „Jetzt aktualisieren“ sehen nur Admins mit dem Recht, Erweiterungen hochzuladen und zu verwalten.</p>',
+        '            <sw-button v-if="status.canUpdate && !updates.paused && !fallback" variant="primary" :disabled="isUpdating" :isLoading="isUpdating" @click="runUpdate">Jetzt aktualisieren</sw-button>',
+        '            <p v-if="!status.canUpdate && !updates.paused && !fallback" class="mgd-kit-small">Den Knopf „Jetzt aktualisieren“ sehen nur Admins mit dem Recht, Erweiterungen hochzuladen und zu verwalten.</p>',
         '          </template>',
         '          <p v-if="updates.notice" class="mgd-kit-note">{{ updates.notice.text }} <a v-if="isLink(updates.notice.url)" :href="updates.notice.url" target="_blank" rel="noopener noreferrer">Zur aktuellen Version</a></p>',
         '          <p v-if="message" :class="messageKey === \'finishMissing\' ? \'mgd-kit-note\' : (messageOk ? \'mgd-kit-ok\' : \'mgd-kit-error\')" role="status">{{ message }}</p>',
-        '          <template v-if="fallback || (updates.newer && !status.canUpdate)">',
+        '          <template v-if="fallback || (updates.newer && (!status.canUpdate || updates.paused))">',
         '            <p>So aktualisierst du von Hand:</p>',
         '            <ol><li v-for="(step, i) in steps" :key="i">{{ step }}</li></ol>',
         '            <p v-if="isLink(downloadLink)"><a :href="downloadLink" target="_blank" rel="noopener noreferrer">ZIP-Datei herunterladen</a></p>',
         '          </template>',
+        '        </sw-card>',
+        '        <sw-card v-if="status.licenseChange" :title="status.licenseChange.title">',
+        '          <p>{{ status.licenseChange.text }}</p>',
+        '          <p><a v-if="isLink(status.licenseChange.url)" :href="status.licenseChange.url" target="_blank" rel="noopener noreferrer">{{ status.licenseChange.read }}</a></p>',
+        '          <p><label><input v-model="licOk" type="checkbox" :disabled="licBusy || isUpdating"> {{ status.licenseChange.box }}</label></p>',
+        '          <sw-button variant="primary" :disabled="!licOk || licBusy || isUpdating" :isLoading="licBusy" @click="answerLicense(\'accept\')">{{ status.licenseChange.accept }}</sw-button>',
+        '          <sw-button v-if="status.licenseChange.keep && !status.licenseChange.declined" :disabled="licBusy || isUpdating" @click="answerLicense(\'keep\')">{{ status.licenseChange.keep }}</sw-button>',
+        '        </sw-card>',
+        '        <p v-if="licMessage" class="mgd-kit-note" role="status">{{ licMessage }}</p>',
+        '        <sw-card v-if="status.reset" :title="status.reset.texts.title">',
+        '          <p>{{ status.reset.texts.intro }}</p>',
+        '          <p class="mgd-kit-note">{{ status.reset.texts.warn }}</p>',
+        '          <p><label><input v-model="resetOk" type="checkbox" :disabled="isResetting"> {{ status.reset.texts.box }}</label></p>',
+        '          <sw-button variant="danger" :disabled="!resetOk || isResetting" :isLoading="isResetting" @click="runReset(false)">{{ status.reset.texts.go }}</sw-button>',
+        '          <template v-if="status.reset.backup">',
+        '            <p class="mgd-kit-small">{{ status.reset.backup }}</p>',
+        '            <sw-button :disabled="isResetting" @click="runReset(true)">{{ status.reset.texts.restore }}</sw-button>',
+        '          </template>',
+        '          <p v-if="resetMessage" :class="resetGood ? \'mgd-kit-ok\' : \'mgd-kit-error\'" role="status">{{ resetMessage }}</p>',
         '        </sw-card>',
         '        <sw-card title="Weitere Plugins">',
         '          <div class="mgd-kit-catalog">',
@@ -226,10 +247,12 @@
         '          </template>',
         '          <p v-if="configMessage" role="status" aria-live="polite">{{ configMessage }}</p>',
         '        </sw-card>',
-        '        <sw-card v-if="status.install" title="Installation melden">',
+        '        <sw-card v-if="status.install" title="Automatische Updates">',
         '          <sw-switch-field :label="status.install.label" :value="status.install.enabled" :disabled="isSaving" @update:value="setInstall" @change="setInstall"></sw-switch-field>',
         '          <p class="mgd-kit-small">{{ status.install.hint }}</p>',
+        '          <p class="mgd-kit-small"><a href="https://theme.michael-gahn.de/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>, <a href="https://theme.michael-gahn.de/nutzungsbedingungen" target="_blank" rel="noopener noreferrer">Nutzungsbedingungen</a></p>',
         '          <p class="mgd-kit-small" role="status">{{ status.install.status }}</p>',
+        '          <p v-if="status.install.contract" class="mgd-kit-small">{{ status.install.contract.text }} <a v-if="isLink(status.install.contract.url)" :href="status.install.contract.url" target="_blank" rel="noopener noreferrer">{{ status.install.contract.link }}</a></p>',
         '        </sw-card>',
         // Free-Lizenz immer (Kit 1.22), Schlüssel verdeckt, voll nur auf Klick (POST /free-key)
         '        <sw-card v-if="status.free" :title="status.free.texts.title">',
@@ -281,6 +304,20 @@
         '          <sw-button variant="primary" :disabled="isSaving" @click="saveLicense(\'save\')">Speichern</sw-button>',
         '          <sw-button v-if="status.license.hasToken" :disabled="isSaving" @click="saveLicense(\'remove\')">Entfernen</sw-button>',
         '          <p class="mgd-kit-small">Zur Prüfung gehen nur der Lizenzschlüssel und die Domain deines Shops an theme.michael-gahn.de.</p>',
+        '        </sw-card>',
+        // Lizenztexte (Kit 1.36): Datei aus dem Paket + aktuelle Texte, nur als Text ausgegeben
+        '        <sw-card v-if="legal" :title="legal.texts.title">',
+        '          <p class="mgd-kit-small">{{ legal.texts.intro }}</p>',
+        '          <h3>{{ legal.texts.installed }}</h3>',
+        '          <p><strong>{{ legal.installed.label }}</strong></p>',
+        '          <p v-if="legal.installed.type === \'none\'">{{ legal.texts.none }}</p>',
+        '          <details v-else class="mgd-kit-fold"><summary>{{ legal.installed.file }}</summary><pre tabindex="0" role="region" :aria-label="legal.installed.file" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:24em;overflow:auto">{{ legal.installed.text }}</pre></details>',
+        '          <details v-if="legal.installed.notes" class="mgd-kit-fold"><summary>{{ legal.texts.notes }}</summary><pre tabindex="0" role="region" :aria-label="legal.texts.notes" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:24em;overflow:auto">{{ legal.installed.notes }}</pre></details>',
+        '          <h3>{{ legal.texts.current }}</h3>',
+        '          <p v-if="!legal.current.length">{{ legal.texts.offline }}</p>',
+        '          <div v-for="t in legal.current" :key="t.url"><p><strong>{{ t.title }}</strong> ({{ t.label }}) <a v-if="isLink(t.url)" :href="t.url" target="_blank" rel="noopener noreferrer" :aria-label="legal.texts.open + \': \' + t.title">{{ legal.texts.open }}</a></p>',
+        '            <details class="mgd-kit-fold"><summary>{{ legal.texts.show }}</summary><pre tabindex="0" role="region" :aria-label="t.title" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:24em;overflow:auto">{{ t.body }}</pre></details></div>',
+        '          <p v-if="isLink(legal.overview)"><a :href="legal.overview" target="_blank" rel="noopener noreferrer">{{ legal.texts.all }}</a></p>',
         '        </sw-card>',
         '        </div>',
         '      </template>',
@@ -383,7 +420,9 @@
                 status: {}, recommendations: [], recStale: false, recCentral: true, recChecked: '',
                 media: {}, search: '', price: 'all', category: 'all', pickedTags: [], dialogItem: null, trigger: null,
                 message: '', messageKey: '', messageOk: false, fallback: null,
-                licenseToken: '', licenseMessage: '',
+                licOk: false, licBusy: false, licMessage: '',
+                resetOk: false, isResetting: false, resetMessage: '', resetGood: false,
+                licenseToken: '', licenseMessage: '', legal: null,
                 freeShown: '', freeMessage: '', proMessage: '',
                 config: null, configBusy: false, configFile: '', configPreview: null, configFields: [], configMessage: '',
                 account: null, accountTexts: {}, accountLinks: {}, accountUrl: '', accountMessage: '',
@@ -610,6 +649,7 @@
                     vm.loadError = false;
                     vm.loadAccount();
                     vm.loadConfig();
+                    vm.loadLegal();
 
                     return vm.http().get(API + '/recommendations', vm.opts()).then(function (r2) {
                         vm.setRecommendations(r2 && r2.data ? r2.data : {});
@@ -680,6 +720,72 @@
                     vm.isUpdating = false;
                 });
             },
+            // Neue Lizenz: annehmen (Haken nötig, dann gleich aktualisieren) oder bei der GPL-Version bleiben
+            answerLicense: function (what) {
+                var vm = this;
+                var lc = vm.status.licenseChange;
+                if (!lc || vm.licBusy || vm.isUpdating || (what === 'accept' && !vm.licOk) || !PLUGIN_PRIVS.every(function (p) { return vm.acl.can(p); })) {
+                    return null;
+                }
+                vm.licBusy = true;
+                vm.licMessage = '';
+
+                return vm.http().post(API + '/license-change', { do: what, version: lc.version, box: vm.licOk }, vm.opts()).then(function (r) {
+                    var d = r && r.data ? r.data : {};
+                    vm.licMessage = typeof d.message === 'string' ? d.message : 'Das hat nicht geklappt.';
+                    vm.licOk = false;
+                    if (d.ok !== true) {
+                        return null;
+                    }
+
+                    return Promise.resolve(vm.checkNow()).then(function () {
+                        return d.update === true ? vm.runUpdate() : null;
+                    });
+                }).catch(function () {
+                    vm.licMessage = 'Das hat nicht geklappt.';
+                }).then(function () {
+                    vm.licBusy = false;
+                });
+            },
+            // Originaldateien holen (oder Sicherung zurück), dann eigener Aufruf fürs Shopware-Update
+            runReset: function (restore) {
+                var vm = this;
+                var fail = 'Das Zurücksetzen hat nicht geklappt.';
+                if (vm.isResetting || vm.isUpdating || (restore !== true && !vm.resetOk) || !PLUGIN_PRIVS.every(function (p) { return vm.acl.can(p); })) {
+                    return null;
+                }
+                var say = function (d) {
+                    vm.resetGood = d.ok === true;
+                    vm.resetMessage = typeof d.message === 'string' ? d.message : fail;
+                };
+                vm.isResetting = true;
+                vm.resetMessage = '';
+
+                return vm.http().post(API + (restore === true ? '/reset/restore' : '/reset'), {}, vm.opts()).then(function (r) {
+                    var d = r && r.data ? r.data : {};
+                    say(d);
+                    if (d.ok !== true || d.step !== 'uploaded') {
+                        return null;
+                    }
+
+                    return vm.http().post(API + '/reset/finish', {}, vm.opts()).then(function (r2) {
+                        say(r2 && r2.data ? r2.data : {});
+                    }).catch(function (e) {
+                        // 404 = Schritt 2 (noch) nicht erreichbar, Dateien sind aber drin
+                        if (e && e.response && e.response.status === 404) {
+                            say({ ok: false, message: TEXTS.finishMissing });
+
+                            return null;
+                        }
+                        throw e;
+                    });
+                }).catch(function (e) {
+                    say(e && e.response && e.response.data ? e.response.data : {});
+                }).then(function () {
+                    vm.isResetting = false;
+                    vm.resetOk = false;
+                });
+            },
             showKey: function (key) {
                 this.messageKey = key;
                 this.messageOk = false;
@@ -711,6 +817,17 @@
                 });
             },
             // Konto-Karte separat laden, Plattform langsam = Seite trotzdem da
+            // Fehler > Karte bleibt weg, Rest der Seite läuft
+            loadLegal: function () {
+                var vm = this;
+
+                return vm.http().get(API + '/legal-texts', vm.opts()).then(function (r) {
+                    var d = r && r.data ? r.data : {};
+                    vm.legal = d.texts && d.installed && Array.isArray(d.current) ? d : null;
+                }).catch(function () {
+                    vm.legal = null;
+                });
+            },
             loadAccount: function (fresh) {
                 var vm = this;
 

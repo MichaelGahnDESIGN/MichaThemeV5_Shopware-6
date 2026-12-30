@@ -114,7 +114,9 @@ ok($s !== null && $s['install_id'] === $ID && $s['key'] === $KEY && $s['report']
 ok(!array_key_exists($OLD, $c->data), 'alter Schlüssel ist stillgelegt (sonst käme nach "Daten löschen" eine abgemeldete ID zurück)');
 // ID bleibt: erste Meldung des Baukasten-Clients nutzt dieselbe ID
 $cl = new InstallClient($fake, new CallbackStore(static fn () => $c->get($NEW), static function (string $v) use ($c, $NEW): void { $c->set($NEW, $v); }), KitBridge::PRODUCT, 'shopware6', '2.5.5', 'shop.example.org');
-ok($cl->ping(true) === true && $fake->calls[0][2]['X-MGD-Install-Id'] === $ID && $fake->calls[0][2]['Authorization'] === 'Bearer ' . $KEY, 'Baukasten-Client meldet mit der alten Install-ID und dem alten Schlüssel');
+ok($cl->isEnabled() === false && $cl->ping(true) === false && $fake->calls === [], 'alter Schalter "an" zählt nicht als Zustimmung zu automatischen Updates (Kit 1.37)');
+$cl->setEnabled(true); // meldet sofort
+ok(count($fake->calls) === 1 && $fake->calls[0][2]['X-MGD-Install-Id'] === $ID && $fake->calls[0][2]['Authorization'] === 'Bearer ' . $KEY, 'Baukasten-Client meldet mit der alten Install-ID und dem alten Schlüssel');
 // zweimal laufen lassen ändert nichts
 $before = $c->data; KitBridge::migrate($c);
 ok($c->data === $before, 'Übernahme ist einmalig (zweiter Lauf ändert nichts)');
@@ -191,9 +193,9 @@ ok(str_contains($plugin, "->installClient()?->ping(true)") && method_exists(Shop
 
 // 9) Version
 $composer = json_decode($read('composer.json'), true);
-ok($composer['version'] === '2.5.27', 'composer.json 2.5.27');
-ok((require $root . '/src/Generated/version.php')['version'] === '2.5.27', 'version.php 2.5.27');
-foreach (['mt-admin-schema.json', 'mt-admin-schema.en.json'] as $sf) { ok(json_decode($read('src/Generated/' . $sf), true)['version'] === '2.5.27', "$sf 2.5.27"); }
-ok(str_starts_with($read('RELEASE.md'), '# Version 2.5.27') && str_contains($read('CHANGELOG.md'), '## [2.5.27]') && str_contains($read('src/Resources/changelog.txt'), '## [2.5.27]'), 'RELEASE.md, CHANGELOG.md, changelog.txt für 2.5.27');
+ok($composer['version'] === '2.5.28', 'composer.json 2.5.28');
+ok((require $root . '/src/Generated/version.php')['version'] === '2.5.28', 'version.php 2.5.28');
+foreach (['mt-admin-schema.json', 'mt-admin-schema.en.json'] as $sf) { ok(json_decode($read('src/Generated/' . $sf), true)['version'] === '2.5.28', "$sf 2.5.28"); }
+ok(str_starts_with($read('RELEASE.md'), '# Version 2.5.28') && str_contains($read('CHANGELOG.md'), '## [2.5.28]') && str_contains($read('src/Resources/changelog.txt'), '## [2.5.28]'), 'RELEASE.md, CHANGELOG.md, changelog.txt für 2.5.28');
 echo "Brückenversion Baukasten geprüft.\n";
 }

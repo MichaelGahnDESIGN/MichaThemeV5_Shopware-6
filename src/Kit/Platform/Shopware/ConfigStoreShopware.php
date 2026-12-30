@@ -18,7 +18,7 @@ final class ConfigStoreShopware implements ConfigStore
         $seen = [];
         foreach ($catalog->exportable() as $id) {
             $name = self::name($id);
-            // Kit-eigene Felder (Schalter Installation melden usw.) sind nie Teil der Konfig
+            // Kit-eigene Felder (Schalter Automatische Updates usw.) sind nie Teil der Konfig
             if (isset($seen[$name]) || str_starts_with($name, 'install') || str_starts_with($name, 'mgdKit')) {
                 throw new \InvalidArgumentException('Option passt nicht zu Shopware: ' . $id);
             }

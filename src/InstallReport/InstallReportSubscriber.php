@@ -7,7 +7,7 @@ namespace MichaThemeV5\InstallReport;
 use Shopware\Core\System\SystemConfig\Event\SystemConfigChangedEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
-// Schalter "Installation melden" umgelegt > sofort abgleichen, aus = Eintrag auf der Plattform weg
+// Schalter "Automatische Updates" umgelegt > sofort abgleichen, aus = Eintrag auf der Plattform weg
 final class InstallReportSubscriber implements EventSubscriberInterface
 {
     public function __construct(private readonly InstallReporter $reporter)

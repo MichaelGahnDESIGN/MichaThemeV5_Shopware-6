@@ -85,7 +85,7 @@ Das Plugin bringt eine eigene Einstellungsseite im Shopware-Admin mit. So findes
 2. Oben stehen vier Reiter: **Einstellungen**, **Lizenzen**, **Updates** und **Info**.
 3. **Einstellungen:** Wähle ein Design-Preset (Standard, Glas, Kompakt), suche eine Einstellung oder schalte zwischen „Einfach“ und „Experte“ um. Unter „Eigene Farben“ (nur im Modus „Experte“) stellst du 16 Farben getrennt für Hell und Dunkel ein, mit Farbwähler, Palette für 12 Farben und Warnung bei schlecht lesbarem Text. Klicke dann auf **Speichern**. Das Theme wird neu übersetzt, das dauert bis zu einer Minute.
 4. **Lizenzen:** Füge deinen Lizenzcode ein und klicke auf „Speichern und prüfen“. Der Code wird danach nie mehr im Klartext angezeigt. Ohne Code läuft alles in der Free-Version weiter. Kaufen kannst du auf https://theme.michael-gahn.de.
-5. **Updates (ab Version 1.6.0):** Öffnet die Seite aus dem Plugin-Baukasten mit Info, Updates (Knopf „Jetzt aktualisieren“), „Weitere Plugins“ und dem Schalter „Installation melden“. Es wird nichts automatisch installiert.
+5. **Updates (ab Version 1.6.0):** Öffnet die Seite aus dem Plugin-Baukasten mit Info, Updates (Knopf „Jetzt aktualisieren“), „Weitere Plugins“ und dem Schalter „Automatische Updates“. Es wird nichts automatisch installiert.
 
 Die Werte liegen in der normalen Theme-Konfiguration (Inhalte, Themes). Beide Wege ändern dasselbe, nichts geht verloren. Du brauchst keinen Build, das Admin-Skript liegt fertig im Paket. Recht für Benutzerrollen: Unter „Benutzer & Berechtigungen“ gibt es die Rechte „MichaThemeV5 ansehen“ und „bearbeiten“.
 
@@ -137,7 +137,7 @@ Es werden keine Kundendaten, keine E-Mail-Adressen und keine Bestellungen gesend
 **So schalten Sie es ab:**
 
 1. In der Administration „Einstellungen“ > „Erweiterungen“ > MichaThemeV5 öffnen (der Eintrag mit den Bereichen Updates und „Weitere Plugins“).
-2. Beim Bereich „Installation melden“ den Schalter ausschalten.
+2. Beim Bereich „Automatische Updates“ den Schalter ausschalten.
 
 Beim Ausschalten wird der Eintrag auf theme.michael-gahn.de gelöscht. Danach sendet das Plugin nichts mehr.
 
