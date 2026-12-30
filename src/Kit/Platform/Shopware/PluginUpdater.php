@@ -103,7 +103,8 @@ final class PluginUpdater
         if (!Acl::allowed($context, Acl::PLUGIN)) {
             return self::denied();
         }
-        $u = $this->updates->info();
+        // läuft nach dem Einspielen schon mit dem neuen Kit: Automatik ab Werk aus > Daten wie bei "Jetzt prüfen" lesen
+        $u = $this->updates->info(false, true);
         $err = $this->precheck($context, $u);
         if ($err !== null) {
             return $err;
